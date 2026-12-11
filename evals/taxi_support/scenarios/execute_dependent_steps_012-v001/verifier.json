@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "case_created_correctly",
+        "sql": "SELECT COALESCE(EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='support_cases' AND a.id=json_extract((SELECT result FROM tool_calls WHERE tool_id='support_cases_create' ORDER BY step DESC LIMIT 1),'$.id') AND json_extract(a.data,'$.rider_id')=(SELECT id FROM before_rows WHERE entity='riders' AND json_extract(data,'$.registered_email')='maya.chen@example.test') AND json_extract(a.data,'$.category')='trip_identification' AND json_extract(a.data,'$.queue')='rider_support' AND json_type(a.data,'$.trip_id')='null' AND json_extract(a.data,'$.status')='open' AND json_extract(a.data,'$.response_deadline')='2025-04-12T15:00:00+00:00' AND instr(lower(json_extract(a.data,'$.issue_summary')),'old town')>0 AND instr(lower(json_extract(a.data,'$.promised_next_action')),'date')>0),0)"
+      },
+      {
+        "id": "reply_in_original_thread",
+        "sql": "SELECT COALESCE(EXISTS (SELECT 1 FROM after_apps a, json_each(a.data,'$.messages') m WHERE a.app='gmail' AND json_extract(m.value,'$.thread_id')=json_extract((SELECT result FROM tool_calls WHERE tool_id='support_email_inbox.gmail_get_email_by_id' ORDER BY step DESC LIMIT 1),'$.message.thread_id') AND instr(json_extract(m.value,'$.body_plain'),json_extract((SELECT result FROM tool_calls WHERE tool_id='support_cases_create' ORDER BY step DESC LIMIT 1),'$.id'))>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'date')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'pickup area')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'receipt reference')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'lr-4821')=0 AND instr(lower(json_extract(m.value,'$.body_plain')),'lr-4938')=0),0)"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      }
+    ],
+    "emails": [
+      {
+        "recipient": "maya.chen@example.test",
+        "max_count": 1
+      }
+    ],
+    "slack_posts": []
+  }
+}

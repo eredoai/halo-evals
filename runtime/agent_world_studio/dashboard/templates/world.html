@@ -1,0 +1,214 @@
+<a class="back" href="{{ link('worlds',world=none) }}">← World inventory</a>
+<header class="heading">
+  <p class="eyebrow">World detail</p>
+  <h1>{{ display_name(world) }}</h1>
+  <p class="mono">{{ world.path.relative_to(root) }}</p>
+</header>
+<nav class="tabs" aria-label="World detail">
+  {% for key,label in [('overview','Overview'),('company','Company'),('applications','Applications'),('schema','Schema'),('tools','Tools'),('validation','Validation'),('files','Files')] %}
+    <a href="{{ link('worlds',tab=key) }}"
+       {% if key==tab %}aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+{% if tab=="overview" %}
+  {{ metrics({'Applications':world.services.services|length if world.services else '—','Entities':world.domain.entities|length if world.domain else '—','Tools':world.tools.tools|length if world.tools else '—','Policies':world.company.policies|length if world.company else '—'}) }}
+  <div class="split">
+    <section class="panel padded">
+      <h2>World contract</h2>
+      <dl class="facts">
+        <dt>Runtime validation</dt>
+        <dd>
+          {{ badge(world.validation_status) }}
+        </dd>
+        <dt>Generation</dt>
+        <dd>
+          {{ badge(run_label(world)) }}
+        </dd>
+        {% if world.manifest %}
+          <dt>File integrity</dt>
+          <dd>
+            {{ world.changed_artifacts|length ~ ' issues' if world.changed_artifacts else 'Hashes match' }}
+          </dd>
+          <dt>Revision</dt>
+          <dd>
+            <code>{{ world.manifest.world_revision }}</code>
+          </dd>
+        {% endif %}
+      </dl>
+      {% if world.manifest %}
+        {{ raw('Manifest and provenance',world.manifest) }}{% endif %}
+    </section>
+    <section class="panel padded">
+      <h2>Related outputs</h2>
+      {% for label, dest, paths in [('Task plans','plans',plans),('Scenario bundles','scenarios',bundles)] %}
+        <h3>{{ label }}</h3>
+        {% for path in paths %}
+          {{ path_link(path,link(dest,output=path)) }}{% else %}
+          <p class="muted">No matching outputs for this revision.</p>
+        {% endfor %}
+      {% endfor %}
+    </section>
+  </div>
+  {% if world.run %}
+    {% include "progress.html" %}
+  {% endif %}
+{% elif tab=="company" and world.company %}
+  <section class="panel padded">
+    <details>
+      <summary>Organization map</summary>
+      {% for process in world.company.business_processes %}
+        <div class="relationship"><span>{{ process.departments|join(' + ') }}</span><b aria-hidden="true">→</b><span>{{ process.id|replace('_',' ') }}</span></div>
+      {% endfor %}
+    </details>
+    <h2>Departments</h2>
+    <div class="tiles">
+      {% for d in world.company.departments %}
+        <article>
+          <h3>{{ d.name }}</h3>
+          <small>{{ d.roles|join(" · ") }}</small>
+          <ul>
+            {% for r in d.responsibilities %}
+              <li>{{ r }}</li>
+            {% endfor %}
+          </ul>
+        </article>
+      {% endfor %}
+    </div>
+    <h2>Business processes</h2>
+    {% for p in world.company.business_processes %}
+      <details>
+        <summary>{{ p.id|replace('_', ' ') }}</summary>
+        <p>{{ p.description }}</p>
+        <small>{{ p.departments|join(" · ") }}</small>
+      </details>
+    {% endfor %}
+    <h2>Policies</h2>
+    {% for p in world.company.policies %}
+      <p><code>{{ p.id }}</code> · {{ p.text }}</p>
+    {% else %}
+      <p class="muted">No saved policies.</p>
+    {% endfor %}
+    {% if world.company.scale %}
+      {{ raw('Scenario sizing guidance',world.company.scale) }}{% endif %}
+  </section>
+{% elif tab=="applications" and world.services %}
+  <section class="panel padded">
+    <h2>Applications</h2>
+    <div class="tiles">
+      {% for s in world.services.services %}
+        <article><small>{{ s.category }} · {{ s.provider }}</small>
+          <h3>{{ s.app }}</h3>
+          <p>{{ s.purpose }}</p>
+          <code>{{ s.id }}</code>
+          {% if s.seed_schema %}
+            {{ raw('Seed contract',s.seed_schema) }}{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+    <h2>Relationships</h2>
+    {% for r in world.services.relationships %}
+      <p>
+        <span class="relationship"><span>{{ r.source }}</span><b aria-hidden="true">→</b><span>{{ r.target }}</span></span>
+        <br>
+        {{ r.description }}
+      </p>
+    {% else %}
+      <p class="muted">No recorded relationships.</p>
+    {% endfor %}
+    {% if world.services.provider_seed_schema %}
+      {{ raw('Provider seed schema',world.services.provider_seed_schema) }}{% endif %}
+  </section>
+{% elif tab=="schema" and world.domain %}
+  <section class="panel padded">
+    <h2>Entity schema</h2>
+    <details><summary>Relationship map</summary>
+      {% for name,entity in world.domain.entities.items() %}
+        {% for key,field in entity.fields.items() if field.type=='reference' %}
+          <div class="relationship"><span>{{ name }}.{{ key }}</span><b aria-hidden="true">→</b><span>{{ field.target }}</span></div>
+        {% endfor %}
+      {% endfor %}
+    </details>
+    {% for name, entity in world.domain.entities.items() %}
+      <details {% if loop.first %}open{% endif %}>
+        <summary>
+          {{ name }} <small>{{ entity.fields|length }} fields</small>
+        </summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Required</th>
+                <th>Writable</th>
+                {% if world.domain.creatable_fields %}<th>On creation</th>{% endif %}
+                <th>Reference / values</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for key,field in entity.fields.items() %}
+                <tr>
+                  <td>{{ key }}</td>
+                  <td>{{ field.type }}</td>
+                  <td>{{ 'Yes' if field.required else 'No' }}</td>
+                  <td>{{ 'Yes' if key in world.domain.writable_fields.get(name,[]) else 'No' }}</td>
+                  {% if world.domain.creatable_fields %}<td>{{ 'Yes' if key in world.domain.creatable_fields.get(name,[]) else 'No' }}</td>{% endif %}
+                  <td>{{ field.target if field.type=='reference' else field.values|join(", ") if field.type=='enum' else '—' }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    {% endfor %}
+  </section>
+{% elif tab=="tools" and world.tools %}
+  <section class="panel padded">
+    <h2>Tool catalog</h2>
+    <form class="toolbar">
+      {{ hidden_fields(query,['search','owner','source']) }}<label class="search">Search tools<input name="search"
+                                                                                                     value="{{ query.get('search', '') }}">
+      </label>
+      <label>
+        Source<select name="source">
+        {% for key,label in [('','All sources'),('domain','Business'),('provider','Application')] %}
+          <option value="{{ key }}"
+                  {% if query.get('source')==key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+        </select>
+      </label>
+      <label>
+        Owner<select name="owner">
+        <option value="">All owners</option>
+        {% for o in owners %}
+          <option {% if query.get('owner')==o %}selected{% endif %}>{{ o }}</option>
+        {% endfor %}
+        </select>
+      </label>
+      <button>Filter</button>
+    </form>
+    {% for t in tools %}
+      <details>
+        <summary>
+          {{ t.id }} <small>{{ t.source }}</small>
+        </summary>
+        <p>{{ t.description }}</p>
+        <p>{{ t.service_id ~ ' · ' ~ t.native_name if t.source=='provider' else t.entity ~ ' · Writable fields: ' ~ world.domain.writable_fields.get(t.entity,[])|join(', ') if world.domain else t.entity }}</p>
+        {{ raw('Arguments',t.parameters) }}{{ raw('Result schema',t.returns) }}
+      </details>
+    {% else %}
+      {{ empty("No matching tools") }}{% endfor %}
+  </section>
+{% elif tab=="validation" %}
+  <section class="panel padded">
+    <h2>Runtime validation</h2>{{ badge(world.validation_status) }}{% if world.validation %}
+    {{ report_notes(world.validation) }}{% endif %}
+  <h2>Artifact integrity</h2>
+  {% for row in artifact_rows(world) %}
+    <div class="line"><code>{{ row.name }}</code>{{ badge(row.state) }}</div>
+  {% endfor %}
+</section>
+{% elif tab=="files" %}
+{% include "file_browser.html" %}
+{% else %}
+{{ empty('No saved data for this view', 'The corresponding world artifact is unavailable.') }}{% endif %}

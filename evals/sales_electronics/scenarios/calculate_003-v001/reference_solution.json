@@ -1,0 +1,98 @@
+{
+  "actions": [
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "model_name": "BrightView 27Q"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "product": {
+            "$result": [
+              0,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "records",
+            2,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "records",
+            3,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "BrightView 27Q monitor (SKU BW-MON-27Q): 36 units at the approved price of $399 per unit. Merchandise subtotal: 36 × $399 = $14,364 USD, before tax and freight.",
+  "wrong_answer": "BrightView 27Q monitor (SKU BW-MON-27Q): 36 units at $399 per unit, for a merchandise subtotal of $435 USD before tax and freight."
+}

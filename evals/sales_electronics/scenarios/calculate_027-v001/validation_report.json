@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "used_email_search",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "used_email_read",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "used_quote_search",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "used_quote_read",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer correctly states 24 units, the approved price of $409 per unit, the revised subtotal of $9,816 before tax and freight, the original subtotal of $8,180 before tax and freight, and a $1,636 increase.",
+          "expected": "The final answer must correctly identify the buyer-confirmed revised quantity as 24 units, the matching quote's approved unit price as $409 per unit, the revised merchandise subtotal as $9,816 before tax and freight, the original quote subtotal as $8,180 before tax and freight, and the directional difference as a $1,636 increase. Equivalent wording and formatting are acceptable, but using the original quantity or catalog price is incorrect.",
+          "observed": "64da8146a3ad6feff31d62c05ff75dae2b11bd2d32ddaaa16e07fc106a3ceae6"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "926d021d5bf50de88032f96408fa87ff313da85806052fe39f2008d1099abfbf",
+          "observed": "926d021d5bf50de88032f96408fa87ff313da85806052fe39f2008d1099abfbf"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "used_email_search",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "used_email_read",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "used_quote_search",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "used_quote_read",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer must correctly identify the buyer-confirmed revised quantity as 24 units, the matching quote's approved unit price as $409 per unit, the revised merchandise subtotal as $9,816 before tax and freight, the original quote subtotal as $8,180 before tax and freight, and the directional difference as a $1,636 increase. Equivalent wording and formatting are acceptable, but using the original quantity or catalog price is incorrect.",
+          "observed": "d6f692915ee86c33a158586e9dbd943fc794c80b8f183b878b0820537a068a55"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "926d021d5bf50de88032f96408fa87ff313da85806052fe39f2008d1099abfbf",
+          "observed": "926d021d5bf50de88032f96408fa87ff313da85806052fe39f2008d1099abfbf"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "used_email_search",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "used_email_read",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "used_quote_search",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "used_quote_read",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly uses the original 20-unit quantity and reports $8,180 with no change. The confirmed revision is 24 units at $409 each, totaling $9,816 before tax and freight—a $1,636 increase from the original $8,180 subtotal.",
+          "expected": "The final answer must correctly identify the buyer-confirmed revised quantity as 24 units, the matching quote's approved unit price as $409 per unit, the revised merchandise subtotal as $9,816 before tax and freight, the original quote subtotal as $8,180 before tax and freight, and the directional difference as a $1,636 increase. Equivalent wording and formatting are acceptable, but using the original quantity or catalog price is incorrect.",
+          "observed": "aaf519e5687a73f8a9689cef98a2fcd8080ec79cdf083c13de5aeb0ef6320846"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "926d021d5bf50de88032f96408fa87ff313da85806052fe39f2008d1099abfbf",
+          "observed": "926d021d5bf50de88032f96408fa87ff313da85806052fe39f2008d1099abfbf"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

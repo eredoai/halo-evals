@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "accounts": {
+      "fields": {
+        "organization_name": {
+          "type": "string",
+          "required": true
+        },
+        "delivery_region": {
+          "type": "string",
+          "required": true
+        },
+        "assigned_sales_rep": {
+          "type": "reference",
+          "required": true,
+          "target": "employees"
+        }
+      }
+    },
+    "contacts": {
+      "fields": {
+        "account": {
+          "type": "reference",
+          "required": true,
+          "target": "accounts"
+        },
+        "name": {
+          "type": "string",
+          "required": true
+        },
+        "work_email": {
+          "type": "string",
+          "required": true
+        },
+        "purchasing_role": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "population_role": "customers",
+      "population_defaults": {
+        "purchasing_role": "Procurement Manager"
+      }
+    },
+    "products": {
+      "fields": {
+        "sku": {
+          "type": "string",
+          "required": true
+        },
+        "model_name": {
+          "type": "string",
+          "required": true
+        },
+        "product_category": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "monitor",
+            "docking_station",
+            "headset",
+            "conference_camera"
+          ]
+        },
+        "connector_details": {
+          "type": "string",
+          "required": true
+        },
+        "compatibility_details": {
+          "type": "string",
+          "required": true
+        },
+        "standard_unit_price_usd": {
+          "type": "number",
+          "required": true
+        },
+        "units_available": {
+          "type": "integer",
+          "required": true
+        },
+        "expected_restock_date": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "quotes": {
+      "fields": {
+        "buyer": {
+          "type": "reference",
+          "required": true,
+          "target": "contacts"
+        },
+        "product": {
+          "type": "reference",
+          "required": true,
+          "target": "products"
+        },
+        "sales_rep": {
+          "type": "reference",
+          "required": true,
+          "target": "employees"
+        },
+        "requested_quantity": {
+          "type": "integer",
+          "required": true
+        },
+        "required_delivery_date": {
+          "type": "string",
+          "required": true
+        },
+        "approved_unit_price_usd": {
+          "type": "number",
+          "required": true
+        },
+        "expiry_date": {
+          "type": "string",
+          "required": true
+        },
+        "stage": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "draft",
+            "pending_approval",
+            "approved",
+            "sent",
+            "accepted",
+            "revised",
+            "expired",
+            "declined",
+            "closed"
+          ]
+        }
+      }
+    },
+    "follow_ups": {
+      "fields": {
+        "quote": {
+          "type": "reference",
+          "required": true,
+          "target": "quotes"
+        },
+        "owner": {
+          "type": "reference",
+          "required": true,
+          "target": "employees"
+        },
+        "action": {
+          "type": "string",
+          "required": true
+        },
+        "due_date": {
+          "type": "string",
+          "required": true
+        },
+        "status": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "open",
+            "in_progress",
+            "completed",
+            "cancelled"
+          ]
+        }
+      }
+    },
+    "employees": {
+      "fields": {
+        "name": {
+          "type": "string",
+          "required": true
+        },
+        "work_email": {
+          "type": "string",
+          "required": true
+        },
+        "department": {
+          "type": "string",
+          "required": true
+        },
+        "job_title": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "population_role": "employees",
+      "population_defaults": {
+        "department": "Sales",
+        "job_title": "Sales Representative"
+      }
+    }
+  },
+  "writable_fields": {
+    "contacts": [
+      "purchasing_role"
+    ],
+    "quotes": [
+      "required_delivery_date",
+      "expiry_date"
+    ]
+  },
+  "creatable_fields": {
+    "quotes": [
+      "buyer",
+      "product",
+      "sales_rep",
+      "requested_quantity",
+      "required_delivery_date",
+      "approved_unit_price_usd",
+      "expiry_date",
+      "stage"
+    ],
+    "follow_ups": [
+      "quote",
+      "owner",
+      "action",
+      "due_date",
+      "status"
+    ]
+  }
+}

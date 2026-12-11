@@ -1,0 +1,15 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "I found more than one eligible Brightwire quote matching Maya Patel at Northbridge University for 36 BrightView 27Q monitors due February 14, 2025. Before I prepare the quote, please provide a distinguishing detail such as the quote identifier, expiry date, or approved unit price. I will then use the approved unit price when available, otherwise the catalog price, calculate the merchandise subtotal as quantity × unit price before tax and freight, and include the expiry date. No records have been changed while awaiting clarification.",
+  "wrong_answer": "I selected the approved quote for 36 BrightView 27Q monitors at $399 per unit, producing a $14,364 merchandise subtotal before tax and freight, with expiry January 31, 2025."
+}

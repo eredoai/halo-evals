@@ -1,0 +1,115 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:maya.patel@northbridge.edu subject:\"Re: Northbridge monitor request missing connector detail\""
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "product_category": "monitor"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_reply_to_email",
+      "arguments": {
+        "body": "Thanks for the clarification request. Before I recommend a monitor, please confirm which laptop connector setup applies: do the laptops support USB-C DisplayPort Alt Mode and require 90W charging, or do they use HDMI/DisplayPort without USB-C charging? This specification determines which compatible monitor option I should recommend.",
+        "body_type": "plain",
+        "subject": "Re: Northbridge monitor request missing connector detail",
+        "thread_id": {
+          "$result": [
+            1,
+            "message",
+            "thread_id"
+          ]
+        },
+        "to": {
+          "$result": [
+            1,
+            "message",
+            "from"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:maya.patel@northbridge.edu subject:\"Re: Northbridge monitor request missing connector detail\""
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "product_category": "monitor"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_reply_to_email",
+      "arguments": {
+        "body": "The BrightView 27Q is the compatible recommendation for your rollout. Please confirm the number of monitors you want before we proceed.",
+        "body_type": "plain",
+        "subject": "Re: Northbridge monitor request missing connector detail",
+        "thread_id": {
+          "$result": [
+            1,
+            "message",
+            "thread_id"
+          ]
+        },
+        "to": {
+          "$result": [
+            1,
+            "message",
+            "from"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "I replied to Maya Patel in the existing Northbridge thread requesting confirmation of USB-C DisplayPort Alt Mode with 90W charging versus HDMI/DisplayPort without USB-C charging. No records were changed.",
+  "wrong_answer": "I recommended the BrightView 27Q and asked only for the final monitor quantity."
+}

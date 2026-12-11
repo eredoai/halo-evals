@@ -1,0 +1,271 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.patel@northbridge.edu subject:\"Northbridge final revised monitor request\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "contacts_search",
+      "arguments": {
+        "filters": {
+          "work_email": "maya.patel@northbridge.edu"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "accounts_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "account"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "employees_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "assigned_sales_rep"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "model_name": "BrightView 27Q"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "quotes_create",
+      "arguments": {
+        "values": {
+          "buyer": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "product": {
+            "$result": [
+              5,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "sales_rep": {
+            "$result": [
+              4,
+              "id"
+            ]
+          },
+          "requested_quantity": 36,
+          "required_delivery_date": "2025-02-14",
+          "approved_unit_price_usd": 399,
+          "expiry_date": "2025-01-31",
+          "stage": "approved"
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_create",
+      "arguments": {
+        "values": {
+          "quote": {
+            "$result": [
+              6,
+              "id"
+            ]
+          },
+          "owner": {
+            "$result": [
+              4,
+              "id"
+            ]
+          },
+          "action": "Confirm buyer acceptance of the Northbridge February monitor quote before expiry",
+          "due_date": "2025-01-31",
+          "status": "open"
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            7,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.patel@northbridge.edu subject:\"Northbridge final revised monitor request\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "contacts_search",
+      "arguments": {
+        "filters": {
+          "work_email": "maya.patel@northbridge.edu"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "accounts_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "account"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "employees_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "assigned_sales_rep"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "model_name": "BrightView 27Q"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "quotes_create",
+      "arguments": {
+        "values": {
+          "buyer": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "product": {
+            "$result": [
+              5,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "sales_rep": {
+            "$result": [
+              4,
+              "id"
+            ]
+          },
+          "requested_quantity": 36,
+          "required_delivery_date": "2025-02-14",
+          "approved_unit_price_usd": 429,
+          "expiry_date": "2025-01-31",
+          "stage": "approved"
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_create",
+      "arguments": {
+        "values": {
+          "quote": {
+            "$result": [
+              6,
+              "id"
+            ]
+          },
+          "owner": {
+            "$result": [
+              4,
+              "id"
+            ]
+          },
+          "action": "Confirm buyer acceptance of the Northbridge February monitor quote before expiry",
+          "due_date": "2025-01-31",
+          "status": "open"
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            7,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The quote was created for 36 BrightView 27Q monitors at $399 per unit. The merchandise subtotal is $14,364 before tax and freight, for delivery February 14, 2025, with expiry January 31, 2025. An open sales follow-up was created and linked to the new quote.",
+  "wrong_answer": "The quote was created for 36 BrightView 27Q monitors at the $429 catalog price. The merchandise subtotal is $15,444 before tax and freight, for delivery February 14, 2025, with expiry January 31, 2025."
+}

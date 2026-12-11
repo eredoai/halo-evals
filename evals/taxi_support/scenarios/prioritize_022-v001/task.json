@@ -1,0 +1,19 @@
+{
+  "scenario_id": "prioritize_022-v001",
+  "task_plan_id": "prioritize_022",
+  "family_id": "family_002",
+  "instruction": "Please review the support inbox for Lily Stone’s request about an Old Town ride and identify all plausible matching trips. Choose which trip should be handled first using this priority order: an exact receipt-reference match outranks a pickup-area match, which outranks a pickup-date match; if candidates remain tied, choose the earliest pickup time. Do not use search-result or email-arrival order. Reply with the selected trip, the matching evidence, and why it outranks every alternative. If the stated priorities and tie-breaker cannot distinguish the candidates, ask for the specific missing receipt reference, pickup area, or date needed to distinguish them.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search"
+  ],
+  "difficulty": "easy"
+}

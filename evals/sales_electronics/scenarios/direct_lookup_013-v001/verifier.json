@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "approved_price_in_answer",
+        "sql": "SELECT CASE WHEN instr(lower(:answer), '$399') > 0 AND EXISTS (SELECT 1 FROM before_rows WHERE entity = 'quotes' AND json_extract(data,'$.buyer') = 'C80c59f3cb5742857' AND json_extract(data,'$.product') = '0e77822412b02a33' AND json_extract(data,'$.requested_quantity') = 36 AND json_extract(data,'$.required_delivery_date') = '2025-02-14' AND json_extract(data,'$.approved_unit_price_usd') = 399.0) THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer states that the approved quote price for Maya Patel's 36 BrightView 27Q monitors due February 14, 2025 is 399 USD per monitor, without substituting the catalog price or reporting a subtotal. Equivalent wording is acceptable.",
+      "evidence_sql": "SELECT json_extract(data,'$.buyer') AS buyer, json_extract(data,'$.product') AS product, json_extract(data,'$.requested_quantity') AS requested_quantity, json_extract(data,'$.required_delivery_date') AS required_delivery_date, json_extract(data,'$.approved_unit_price_usd') AS approved_unit_price_usd FROM before_rows WHERE entity = 'quotes' AND json_extract(data,'$.buyer') = 'C80c59f3cb5742857' AND json_extract(data,'$.product') = '0e77822412b02a33' AND json_extract(data,'$.requested_quantity') = 36 AND json_extract(data,'$.required_delivery_date') = '2025-02-14'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

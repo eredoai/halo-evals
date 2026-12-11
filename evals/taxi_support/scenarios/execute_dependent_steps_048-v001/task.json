@@ -1,0 +1,28 @@
+{
+  "scenario_id": "execute_dependent_steps_048-v001",
+  "task_plan_id": "execute_dependent_steps_048",
+  "family_id": "family_008",
+  "instruction": "Please process the new unread rider-support email about a blue umbrella left in a Lantern Ride from East Village to Tech Park, receipt LR-5402. Identify and verify the matching rider and trip, then create one open lost-property support case routed to Driver Operations with a response deadline of April 11, 2025 at 15:00 UTC. Preserve the item description and last-seen location in the case, and state that Driver Operations will check the trip and report its finding. After the case is created, brief the next shift in the driver-operations Slack channel using the exact newly created case ID. Include the trip reference, blue umbrella description, rear passenger-side-floor location, evidence reviewed, and promised next action in the handoff. Do not include the rider's or driver's personal phone number or email address.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "operations_escalation_messaging.slack_send_channel_message"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "operations_escalation_messaging.slack_send_channel_message",
+    "support_email_inbox.gmail_mark_as_read",
+    "support_cases_get",
+    "trips_get",
+    "riders_get",
+    "operations_escalation_messaging.slack_find_message"
+  ],
+  "difficulty": "easy"
+}

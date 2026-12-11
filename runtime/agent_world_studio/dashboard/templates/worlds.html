@@ -1,0 +1,90 @@
+<header class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">World registry</p>
+    <h1>Worlds</h1>
+    <p>Explore generated environments, inspect revisions, and follow their validation.</p>
+  </div>
+  <div class="orbit-art" aria-hidden="true">
+    <div class="orbit-grid"></div>
+    <div class="globe">
+      <i></i><i></i><b></b><b></b>
+    </div>
+    <div class="ring"></div>
+  </div>
+</header>
+{{ metrics(counts) }}
+<section class="panel">
+  <div class="panel-head">
+    <h2>World inventory</h2>
+    <span class="count">{{ groups|length }} {{ 'entry' if groups|length==1 else 'entries' }}</span>
+  </div>
+  <form action="/" method="get" class="toolbar">
+    <label class="search">
+      <span>Find a world</span><input type="search"
+                                      name="q"
+                                      value="{{ query.get('q', '') }}"
+                                      placeholder="Search name, path, or revision">
+    </label>
+    <label>
+      Validation<select name="validation">
+      {% for key in ['','passed','failed','unverified','skipped','needs inspection'] %}
+        <option value="{{ key }}"
+                {% if query.get('validation','')|lower==key %}selected{% endif %}>{{ key|capitalize or 'All statuses' }}</option>
+      {% endfor %}
+      </select>
+    </label>
+    <button>Filter</button>
+    {% if query.get("q") or query.get("validation") %}
+      <a class="quiet" href="/">Clear</a>
+    {% endif %}
+  </form>
+  {% if groups %}
+    <div class="table-wrap">
+      <table class="inventory">
+        <thead>
+          <tr>
+            <th>World</th>
+            <th>Revision</th>
+            <th>Generation</th>
+            <th>Validation</th>
+            <th>
+              <span class="sr-only">Inspect</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for copies in groups %}
+            {% set w = copies[0] %}
+            <tr>
+              <td>
+                <a class="world-name" href="{{ link('worlds',world=w.path) }}"><span class="world-icon" aria-hidden="true">◎</span>{{ w.name }}</a><small class="row-path">{{ w.path }}</small>
+                {% if copies|length>1 %}
+                  <details class="copies">
+                    <summary>{{ copies|length }} saved locations</summary>
+                    {% for copy in copies %}
+                      <a href="{{ link('worlds',world=copy.path) }}">{{ copy.path }} · {{ copy.generation }}</a>
+                    {% endfor %}
+                  </details>
+                {% endif %}
+              </td>
+              <td data-label="Revision">
+                <code>{{ w.revision[:8] if w.revision else '—' }}</code>
+              </td>
+              <td data-label="Generation">{{ badge(w.generation) }}</td>
+              <td data-label="Validation">{{ badge(w.state) }}{% if w.issues %}
+                <small class="red">{{ w.issues }} integrity issues</small>
+          {% endif %}
+        </td>
+        <td>
+          <a class="arrow"
+             href="{{ link('worlds',world=w.path) }}"
+             aria-label="Inspect {{ w.name }}">→</a>
+        </td>
+      </tr>
+  {% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+{{ empty('No matching worlds' if counts['Saved outputs'] else 'No worlds yet', 'Clear the filters to see all saved worlds.' if counts['Saved outputs'] else 'Point --root at a generated workspace or tests/fixtures/worlds.') }}{% endif %}
+</section>

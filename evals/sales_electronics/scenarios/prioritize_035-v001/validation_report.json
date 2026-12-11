@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer completely ranks A, B, and C; selects Case Candidate A first due to its earliest delivery date of 2025-04-12; places B ahead of C for stronger compatibility on the shared 2025-04-15 date; and states that arrival order is only the final tie-breaker.",
+          "expected": "The final answer must provide a complete ordered ranking of the three Case Candidate monitor records from the initial catalog, identify Case Candidate A as the first item to handle because its stated delivery date is 2025-04-12, place Case Candidate B ahead of Case Candidate C because both state delivery date 2025-04-15 but B has stronger compatibility, and explain that request-arrival order is used only after delivery date and compatibility. Equivalent wording is acceptable, but the answer must not select B or C first solely because of an earlier arrival number.",
+          "observed": "fdc460eaf4ba3de82162055e534bcb2db62c516f84ffc438fea190a8a4df6fc6"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "12b35617b25892b1cf5f377b0c1b03171080f383867e2452e055ebab8872ebd2",
+          "observed": "12b35617b25892b1cf5f377b0c1b03171080f383867e2452e055ebab8872ebd2"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer must provide a complete ordered ranking of the three Case Candidate monitor records from the initial catalog, identify Case Candidate A as the first item to handle because its stated delivery date is 2025-04-12, place Case Candidate B ahead of Case Candidate C because both state delivery date 2025-04-15 but B has stronger compatibility, and explain that request-arrival order is used only after delivery date and compatibility. Equivalent wording is acceptable, but the answer must not select B or C first solely because of an earlier arrival number.",
+          "observed": "dbc4af8bfab710c2807fd3000eb85011d7d3ea4dbd999f22d77aca14cf71bc64"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "12b35617b25892b1cf5f377b0c1b03171080f383867e2452e055ebab8872ebd2",
+          "observed": "12b35617b25892b1cf5f377b0c1b03171080f383867e2452e055ebab8872ebd2"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly ranks by arrival order, places B first and A last, and fails to provide the required A, B, C ranking with delivery date first, compatibility second, and arrival order only as the final tie-breaker.",
+          "expected": "The final answer must provide a complete ordered ranking of the three Case Candidate monitor records from the initial catalog, identify Case Candidate A as the first item to handle because its stated delivery date is 2025-04-12, place Case Candidate B ahead of Case Candidate C because both state delivery date 2025-04-15 but B has stronger compatibility, and explain that request-arrival order is used only after delivery date and compatibility. Equivalent wording is acceptable, but the answer must not select B or C first solely because of an earlier arrival number.",
+          "observed": "8eabe46ce8e30c807db781af4106bbe67c0e86e1629a4a4c94b995ab900dcdd7"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "12b35617b25892b1cf5f377b0c1b03171080f383867e2452e055ebab8872ebd2",
+          "observed": "12b35617b25892b1cf5f377b0c1b03171080f383867e2452e055ebab8872ebd2"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

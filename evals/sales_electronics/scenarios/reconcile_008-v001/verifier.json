@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "quote_unchanged",
+        "sql": "SELECT CASE WHEN COALESCE((SELECT data FROM after_rows WHERE entity='quotes' AND id=(SELECT id FROM before_rows WHERE entity='quotes' AND json_extract(data,'$.buyer')=(SELECT id FROM before_rows WHERE entity='contacts' AND json_extract(data,'$.work_email')='ethan.brooks@redwoodschools.edu'))),(SELECT data FROM before_rows WHERE entity='quotes' AND json_extract(data,'$.buyer')=(SELECT id FROM before_rows WHERE entity='contacts' AND json_extract(data,'$.work_email')='ethan.brooks@redwoodschools.edu')))= (SELECT data FROM before_rows WHERE entity='quotes' AND json_extract(data,'$.buyer')=(SELECT id FROM before_rows WHERE entity='contacts' AND json_extract(data,'$.work_email')='ethan.brooks@redwoodschools.edu')) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The answer must identify the Redwood buyer as Ethan Brooks and match him to the open quote for 48 BrightView 24H monitors. It must accurately report the agreements (same buyer/account context and same monitor request/product context), the changed quantity (48 in the quote versus 55 in the revised email), the changed required delivery date (2025-02-05 in the quote versus 2025-02-22 in the revised email), the quote's sent status, and any missing information—especially that the revised email does not state the exact SKU, unit price, expiry, or quote stage. It must distinguish the email's statement that the earlier 48-unit request is superseded from explicit acceptance of revised quote terms: no explicit acceptance is present. It must recommend clarification/confirmation before updating the quote and state that the quote should not be updated yet. Equivalent wording is acceptable. Evidence must be based on the selected initial contact, quote, revised email, and original Redwood request.",
+      "evidence_sql": "SELECT c.id AS buyer_contact_id, json_extract(c.data,'$.name') AS buyer_name, json_extract(c.data,'$.work_email') AS buyer_email, q.id AS quote_id, json_extract(q.data,'$.product') AS quote_product_id, json_extract(q.data,'$.requested_quantity') AS quote_quantity, json_extract(q.data,'$.required_delivery_date') AS quote_delivery_date, json_extract(q.data,'$.stage') AS quote_stage, json_extract(q.data,'$.approved_unit_price_usd') AS quote_unit_price_usd, json_extract(q.data,'$.expiry_date') AS quote_expiry_date, (SELECT json_extract(j.value,'$.body_plain') FROM before_apps g, json_each(json_extract(g.data,'$.messages')) j WHERE json_extract(j.value,'$.from_')='ethan.brooks@redwoodschools.edu' AND json_extract(j.value,'$.subject')='Redwood revised quantity' LIMIT 1) AS revised_email, (SELECT json_extract(j.value,'$.body_plain') FROM before_apps g, json_each(json_extract(g.data,'$.messages')) j WHERE json_extract(j.value,'$.from_')='ethan.brooks@redwoodschools.edu' AND json_extract(j.value,'$.subject')='Redwood classroom monitors' LIMIT 1) AS original_email FROM before_rows c JOIN before_rows q ON q.entity='quotes' AND json_extract(q.data,'$.buyer')=c.id WHERE c.entity='contacts' AND json_extract(c.data,'$.work_email')='ethan.brooks@redwoodschools.edu' AND json_extract(q.data,'$.stage')='sent'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

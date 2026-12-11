@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "case_escalated",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows sc JOIN after_rows t ON t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-5601' WHERE sc.entity='support_cases' AND json_extract(sc.data,'$.trip_id')=t.id AND json_extract(sc.data,'$.rider_id')=json_extract(t.data,'$.rider_id') AND json_extract(sc.data,'$.category')='cancellation_fee' AND json_extract(sc.data,'$.queue')='billing' AND json_extract(sc.data,'$.status')='escalated' AND json_extract(sc.data,'$.response_deadline')='2025-04-10T11:30:00+00:00' AND instr(lower(json_extract(sc.data,'$.issue_summary')),'driver')>0 AND instr(json_extract(sc.data,'$.issue_summary'),'6.00')>0 AND instr(lower(json_extract(sc.data,'$.promised_next_action')),'billing')>0 AND instr(lower(json_extract(sc.data,'$.promised_next_action')),'pending')>0) THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "pending_adjustment",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows ar JOIN after_rows sc ON sc.entity='support_cases' AND sc.id=json_extract(ar.data,'$.case_id') JOIN after_rows t ON t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-5601' WHERE ar.entity='adjustment_requests' AND json_extract(ar.data,'$.trip_id')=t.id AND json_extract(ar.data,'$.case_id')=sc.id AND json_extract(ar.data,'$.charge_type')='cancellation_fee' AND json_extract(ar.data,'$.billing_status')='pending' AND abs(CAST(json_extract(ar.data,'$.requested_amount_usd') AS REAL)-CAST(json_extract(t.data,'$.cancellation_fee_usd') AS REAL))<0.0001 AND CAST(json_extract(ar.data,'$.requested_amount_usd') AS REAL)=6.0) THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "billing_dm",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_apps a, json_each(a.data,'$.channels') c, json_each(a.data,'$.messages') m, after_rows sc, after_rows t WHERE a.app='slack' AND sc.entity='support_cases' AND t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-5601' AND json_extract(sc.data,'$.trip_id')=t.id AND json_extract(c.value,'$.id')=json_extract(m.value,'$.channel_id') AND json_extract(c.value,'$.channel_type')='dm' AND EXISTS (SELECT 1 FROM json_each(c.value,'$.member_ids') member WHERE member.value='Ub6c12293377acfb3') AND NOT EXISTS (SELECT 1 FROM before_apps b, json_each(b.data,'$.messages') bm WHERE b.app='slack' AND json_extract(bm.value,'$.channel_id')=json_extract(m.value,'$.channel_id') AND json_extract(bm.value,'$.ts')=json_extract(m.value,'$.ts')) AND instr(json_extract(m.value,'$.text'),'LR-5601')>0 AND instr(json_extract(m.value,'$.text'),t.id)>0 AND instr(json_extract(m.value,'$.text'),sc.id)>0 AND instr(json_extract(m.value,'$.text'),'6.00')>0 AND instr(lower(json_extract(m.value,'$.text')),'driver')>0 AND instr(lower(json_extract(m.value,'$.text')),'pending')>0) THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      },
+      {
+        "entity": "adjustment_requests",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": [],
+    "slack_dms": [
+      {
+        "recipient_id": "Ub6c12293377acfb3",
+        "max_count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scenario_id": "search_002-v001",
+  "task_plan_id": "search_002",
+  "family_id": "family_002",
+  "instruction": "Search the sales mailbox for the buyer email about the Northbridge monitor rollout that is explicitly the final revised request for the February rollout. Report the single correct email's subject, sender, date, message ID, and thread ID. Briefly explain why it is the final revised request rather than the earlier draft that lacked the connector detail or the separate March pilot quote discussion. Do not report multiple candidates; identify the one final revised request.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "sales_email.gmail_get_thread"
+  ],
+  "difficulty": "easy"
+}

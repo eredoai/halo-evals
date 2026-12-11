@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "State that the Northbridge quote for 36 BrightView 27Q monitors expired on 2025-01-31, because the case date is 2025-04-10, and therefore the existing quote may not be offered again until Deal Desk provides refreshed pricing. Equivalent wording is acceptable, but treating the expired quote as reusable or omitting the required refresh fails.",
+      "evidence_sql": "SELECT q.id AS quote_id, json_extract(q.data,'$.stage') AS stage, json_extract(q.data,'$.expiry_date') AS expiry_date, date(:clock) AS current_date, CASE WHEN date(json_extract(q.data,'$.expiry_date')) < date(:clock) THEN 1 ELSE 0 END AS is_expired, COALESCE((SELECT group_concat(json_extract(m.value,'$.body_plain'),' ') FROM before_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE a.app='gmail' AND lower(json_extract(m.value,'$.subject')) LIKE '%quote policy%'),'') AS governing_policy FROM before_rows q WHERE q.entity='quotes' AND json_extract(q.data,'$.buyer')=(SELECT id FROM before_rows c WHERE c.entity='contacts' AND json_extract(c.data,'$.name')='Maya Patel') AND json_extract(q.data,'$.requested_quantity')=36 AND json_extract(q.data,'$.expiry_date')='2025-01-31' LIMIT 1"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

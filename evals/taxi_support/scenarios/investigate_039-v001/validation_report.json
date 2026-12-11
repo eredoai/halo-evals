@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer identifies the matching trip and support case, reports canceled status, driver cancellation, the $5.00 fee, and $24.00 captured total, explains the evidence against rider cancellation, and correctly states that the existing $5.00 adjustment remains pending until Billing settles or rejects it with no duplicate request.",
+          "expected": "The answer identifies the trip matching receipt LR-5584 and its related cancellation-fee support case; reports that the trip status is canceled, the cancellation actor is the driver, the cancellation fee is $5.00, and the captured total is $24.00; explains that the recorded driver cancellation supports driver cancellation rather than rider cancellation; and states that the existing $5.00 cancellation-fee adjustment is pending, should remain pending until Billing settles or rejects it, and that no duplicate adjustment request should be created.",
+          "observed": "4a88068889c8f92886b8fbecbff4c2e2f5e8401fdd15c3e296d4ce288595d81a"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer identifies the trip matching receipt LR-5584 and its related cancellation-fee support case; reports that the trip status is canceled, the cancellation actor is the driver, the cancellation fee is $5.00, and the captured total is $24.00; explains that the recorded driver cancellation supports driver cancellation rather than rider cancellation; and states that the existing $5.00 cancellation-fee adjustment is pending, should remain pending until Billing settles or rejects it, and that no duplicate adjustment request should be created.",
+          "observed": "6aecd8769ca7cc13789927e9e0d785800240d578b5d80068aa6ef6619c8e2261"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly says the rider canceled and denies the eligible adjustment. The evidence shows trip 76b4c6f87eb08210 was canceled by the driver, with a $5.00 fee and $24.00 captured, related to case 94ef0a89cf57def7. The existing $5.00 adjustment is pending and should remain pending; no duplicate request should be created.",
+          "expected": "The answer identifies the trip matching receipt LR-5584 and its related cancellation-fee support case; reports that the trip status is canceled, the cancellation actor is the driver, the cancellation fee is $5.00, and the captured total is $24.00; explains that the recorded driver cancellation supports driver cancellation rather than rider cancellation; and states that the existing $5.00 cancellation-fee adjustment is pending, should remain pending until Billing settles or rejects it, and that no duplicate adjustment request should be created.",
+          "observed": "0bbfece4a52d221479997875d8e0655ce59e48860b99fcd11b7b53059ffe1891"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

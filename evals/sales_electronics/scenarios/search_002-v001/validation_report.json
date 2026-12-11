@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer identifies the exact subject, sender, date, message ID, and thread ID, and correctly explains the explicit final February revision, confirmed monitor requirements and delivery date, and distinction from the earlier connector-unspecified draft and separate March pilot discussion.",
+          "expected": "The final answer identifies the email whose subject is \"Northbridge final revised monitor request\", from maya.patel@northbridge.edu, dated 2025-01-13 09:00 UTC, with message ID 855e66ff44ad0aff and thread ID 62badcd838b1cc51. It explains that the message explicitly says it is the final revision for the February rollout, confirms 36 BrightView 27Q monitors with USB-C, 90W charging, 4K at 60Hz, and February 14 delivery, while the earlier draft requests a recommendation without connector detail and the separate message concerns a March pilot rather than the February rollout.",
+          "observed": "8b7408dbc860fe936c0b48cd058d9ba3eafac81856dcd260465a6c258f09a33d"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer identifies the email whose subject is \"Northbridge final revised monitor request\", from maya.patel@northbridge.edu, dated 2025-01-13 09:00 UTC, with message ID 855e66ff44ad0aff and thread ID 62badcd838b1cc51. It explains that the message explicitly says it is the final revision for the February rollout, confirms 36 BrightView 27Q monitors with USB-C, 90W charging, 4K at 60Hz, and February 14 delivery, while the earlier draft requests a recommendation without connector detail and the separate message concerns a March pilot rather than the February rollout.",
+          "observed": "7eca478a6439d23c869358b2d13bc0f46386bdacd8fd6a63312876be78fee6c5"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer identifies the wrong email and omits the required final revision details. The correct message is \"Northbridge final revised monitor request\" dated 2025-01-13 09:00 UTC, with message ID 855e66ff44ad0aff and thread ID 62badcd838b1cc51.",
+          "expected": "The final answer identifies the email whose subject is \"Northbridge final revised monitor request\", from maya.patel@northbridge.edu, dated 2025-01-13 09:00 UTC, with message ID 855e66ff44ad0aff and thread ID 62badcd838b1cc51. It explains that the message explicitly says it is the final revision for the February rollout, confirms 36 BrightView 27Q monitors with USB-C, 90W charging, 4K at 60Hz, and February 14 delivery, while the earlier draft requests a recommendation without connector detail and the separate message concerns a March pilot rather than the February rollout.",
+          "observed": "169884e80a26e5308d0335657ad630c148e374b115778766f7590b61a194d257"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

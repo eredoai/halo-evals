@@ -1,0 +1,16 @@
+{
+  "scenario_id": "ask_for_clarification_029-v001",
+  "task_plan_id": "ask_for_clarification_029",
+  "family_id": "family_009",
+  "instruction": "Please prepare a quote for Northbridge University’s new pilot request: 40 BrightView 27Q monitors, using the existing buyer contact Maya Patel. The request does not specify the required delivery date. Find the latest request and related quote, then ask me for the exact delivery date needed before proceeding. Do not invent a date or create or modify the quote while waiting. Apply Brightwire’s quote policy when proceeding later: use the approved unit price, and calculate merchandise subtotal as quantity multiplied by unit price before tax and freight.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "quotes_search"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "quotes_search",
+    "sales_email.gmail_create_draft"
+  ],
+  "difficulty": "easy"
+}

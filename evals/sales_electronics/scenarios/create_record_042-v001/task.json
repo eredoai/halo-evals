@@ -1,0 +1,28 @@
+{
+  "scenario_id": "create_record_042-v001",
+  "task_plan_id": "create_record_042",
+  "family_id": "family_002",
+  "instruction": "Review Maya Patel's email from maya.patel@northbridge.edu with subject \"Northbridge monitor rollout request\". Using the requirements in that email and the CRM/catalog records, create exactly one new quote in the CRM for the compatible catalog monitor. Link it to Maya Patel, Northbridge University, and Northbridge's assigned sales representative. Include the requested quantity, required delivery date of February 14, 2025, applicable unit price in USD, quote expiry date, and an appropriate initial quote stage. Follow Brightwire's pricing policy: use an approved quote price when one exists; otherwise use the catalog price. Do not create any additional quote.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "contacts_search",
+    "accounts_get",
+    "products_search",
+    "employees_get",
+    "quotes_create"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "contacts_search",
+    "accounts_get",
+    "products_search",
+    "employees_get",
+    "quotes_create",
+    "products_get",
+    "contacts_get",
+    "quotes_search"
+  ],
+  "difficulty": "easy"
+}

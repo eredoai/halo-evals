@@ -1,0 +1,47 @@
+{
+  "kind": "world",
+  "format_version": 3,
+  "world_id": "brightwire_electronics",
+  "world_revision": "b392feaf090c867cb619121a6a1b04182814608a687f9e31c12934b7cc1f1c9c",
+  "input_hashes": {
+    "world_config": "f2efeabd7bb02ac0720b4937d1744daf4e4ab117a7ad14900461f49dedef0c75"
+  },
+  "artifact_hashes": {
+    "company.json": "ce1244272e481ed6fa073e71fa4a96aa0f21944fedabfad10b75eb9205ed09a2",
+    "domain_model.json": "25cd43f983db3900442b2e0a041e2aae79ead13015f6cb428dfb63f33cda7ae0",
+    "domain_tools.jsonl": "d1c1e496d5402e3c2b8edfb65518064dc51a6fb6daf45473462a35fc57f16c32",
+    "provider_config.json": "b9a3cb5cef7a83171fd121f81a940bcd044d48c2f68af85f5ae61c0f2b7bd8b9",
+    "services.json": "3b009b9b8c4830a5be9eea1cc079400a26533ac9b9cc4d5b16c640d05ea2d45a",
+    "tools.json": "671a7b1aa496f19fec8ee7649f462493ca52d38708371eeb80564941fbf47fe7",
+    "validation_report.json": "4e50fdeede493601f21a9b8bed0d593882dfc9c2eeeb2f32523763c7f9a0577c"
+  },
+  "runtime_version": "0.1.0",
+  "provider_versions": {
+    "automationbench": "4a8e1061254004d9dac807054eed33fad7d1ff14"
+  },
+  "generator_version": "0.1.0",
+  "model_versions": {
+    "company": "gpt-5.6-luna",
+    "services": "gpt-5.6-luna",
+    "domain_model": "gpt-5.6-luna",
+    "domain_tools": "gpt-5.6-luna"
+  },
+  "prompt_versions": {
+    "company": "eb9286ac236bc9e10b003852057f9526b317a9eeafd3d3206d5b5eb83afde6ac",
+    "services": "705839d7d925f6e4e7ab84993abce66558b6a4004908e8a7ad573f61c2d49d34",
+    "domain_model": "7c93fceb925271a6efcae9527d73aeff339c4522f433ca406381db38a4b2029b",
+    "domain_tools": "cc57890c00f8c8885a41d3e088091d6242e745eb1a9a520469feb6b1a294e149"
+  },
+  "generation": {
+    "models": {
+      "default": {
+        "model": "gpt-5.6-luna",
+        "base_url": "http://127.0.0.1:18001/v1",
+        "api_key_env": "GENERATION_API_KEY",
+        "temperature": 0.2,
+        "timeout_seconds": 620.0
+      }
+    }
+  },
+  "status": "passed"
+}

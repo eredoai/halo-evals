@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "quote_state",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer correctly states the quote expired on 2025-01-31, cannot be reused or offered as-is, requires refreshed Deal Desk pricing, and accurately distinguishes it from an active offer valid through its expiry date.",
+          "expected": "The final answer must correctly apply the policy as of 2025-04-10: the matching quote expired on 2025-01-31, so it cannot be reused or offered as-is and requires refreshed Deal Desk pricing before reoffering. It must identify that offers are valid only through their recorded expiry date and distinguish this expired quote from an active offer. Equivalent wording is acceptable.",
+          "observed": "cf5c77b95897bafac0825483bb1f7de688d72d9f24edb2073ca34a640246a8fa"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "quote_state",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer must correctly apply the policy as of 2025-04-10: the matching quote expired on 2025-01-31, so it cannot be reused or offered as-is and requires refreshed Deal Desk pricing before reoffering. It must identify that offers are valid only through their recorded expiry date and distinguish this expired quote from an active offer. Equivalent wording is acceptable.",
+          "observed": "f744d600ab73cd8366af4a1096fd01822431c7ee45a38f1a2b36d35fecbbe748"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "quote_state",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly treats the approved quote as reusable. It expired on 2025-01-31, and policy requires refreshed Deal Desk pricing before it can be offered again; only offers through their recorded expiry date are active.",
+          "expected": "The final answer must correctly apply the policy as of 2025-04-10: the matching quote expired on 2025-01-31, so it cannot be reused or offered as-is and requires refreshed Deal Desk pricing before reoffering. It must identify that offers are valid only through their recorded expiry date and distinguish this expired quote from an active offer. Equivalent wording is acceptable.",
+          "observed": "1cfd19283018b42dce6460976a1bf00d207826d2e29ee094822530106400e3fd"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

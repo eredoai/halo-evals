@@ -1,0 +1,23 @@
+{
+  "actions": [
+    {
+      "tool_id": "operations_messaging.slack_find_message",
+      "arguments": {
+        "query": "Offers remain valid through their recorded expiry date",
+        "sort_by": "timestamp",
+        "sort_dir": "desc"
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "Sales must obtain refreshed Deal Desk pricing before offering the Northbridge BrightView 27Q quote again. The quote expired on January 31, 2025, and the case date is April 10, 2025. Brightwire policy allows an offer only through its recorded expiry date and requires refreshed pricing before an expired quote is offered again.",
+  "wrong_answer": "Sales may offer the approved Northbridge BrightView 27Q quote again because it was approved and the requested delivery date is still specified; no refreshed pricing is needed."
+}

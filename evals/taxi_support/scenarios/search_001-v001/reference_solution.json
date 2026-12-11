@@ -1,0 +1,67 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.chen@example.test \"February 10\" \"Old Town\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "maya.chen@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              1,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "The matching trip is 888d24e49a0eb094, receipt LR-4821. It belongs to Maya Chen and was picked up in Old Town on February 10, 2025 at 08:40 UTC. The other Maya trip, LR-4938 (trip d8ce0cb431af4267), also picked up in Old Town but occurred on March 2, 2025, so it does not match the emailed February 10 clue.",
+  "wrong_answer": "The matching trip is d8ce0cb431af4267, receipt LR-4938. It was Maya Chen’s Old Town trip, so it is the requested receipt."
+}

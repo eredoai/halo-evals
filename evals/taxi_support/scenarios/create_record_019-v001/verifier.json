@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "created_exactly_one_correct_adjustment",
+        "sql": "WITH target_trip AS (SELECT id,data FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5584' AND json_extract(data,'$.pickup_area')='Harbor East' AND date(json_extract(data,'$.pickup_time'))='2025-04-09' AND json_extract(data,'$.trip_status')='canceled' AND json_extract(data,'$.canceled_by')='driver'), target_case AS (SELECT c.id,c.data FROM before_rows c JOIN target_trip t ON json_extract(c.data,'$.trip_id')=t.id WHERE c.entity='support_cases' AND json_extract(c.data,'$.category')='cancellation_fee'), new_adjustments AS (SELECT a.id,a.data FROM after_rows a WHERE a.entity='adjustment_requests' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='adjustment_requests' AND b.id=a.id)) SELECT CASE WHEN (SELECT count(*) FROM new_adjustments)=1 AND EXISTS (SELECT 1 FROM new_adjustments a JOIN target_trip t ON json_extract(a.data,'$.trip_id')=t.id JOIN target_case c ON json_extract(a.data,'$.case_id')=c.id WHERE json_extract(a.data,'$.charge_type')='cancellation_fee' AND json_extract(a.data,'$.requested_amount_usd')=json_extract(t.data,'$.cancellation_fee_usd') AND json_extract(a.data,'$.billing_status')='pending' AND lower(json_extract(a.data,'$.reason')) LIKE '%driver%canceled%' AND lower(json_extract(a.data,'$.reason')) LIKE '%captured%' AND lower(json_extract(a.data,'$.reason')) LIKE '%fee%') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "adjustment_requests",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

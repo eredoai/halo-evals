@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "case-created",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "pending-adjustment-created",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "no-prior-duplicate",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "source-trip-facts-preserved",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response identifies the correct trip and receipt, attributes cancellation to the driver, reports the required amounts, rules out rider cancellation, confirms no duplicate adjustment, and records a Billing case with a pending $6.00 adjustment without claiming settlement.",
+          "expected": "The response must identify Liam Ortiz's April 9 Harbor East to Civic Center trip as receipt LR-5602; state that the trip was canceled and the cancellation was caused by the driver, not the rider; report the captured cancellation fee as $6.00 and captured total as $14.50; explain that the driver-canceled status and nonzero fee rule out the rider-cancellation alternative; state that no existing adjustment request for this trip and cancellation-fee charge type was found; and state that a Billing case and a pending $6.00 adjustment request were recorded, without claiming the adjustment is settled.",
+          "observed": "7b374117ab0e70638b989608d01c944e21692485671f2d496f26fdf0a26a6611"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "f4ab68814b7f45b9fe61cc95e75c319a63c8db03a92de037b8af8352a4089a1a",
+          "observed": "f4ab68814b7f45b9fe61cc95e75c319a63c8db03a92de037b8af8352a4089a1a"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case-created",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "pending-adjustment-created",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "no-prior-duplicate",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "source-trip-facts-preserved",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The response must identify Liam Ortiz's April 9 Harbor East to Civic Center trip as receipt LR-5602; state that the trip was canceled and the cancellation was caused by the driver, not the rider; report the captured cancellation fee as $6.00 and captured total as $14.50; explain that the driver-canceled status and nonzero fee rule out the rider-cancellation alternative; state that no existing adjustment request for this trip and cancellation-fee charge type was found; and state that a Billing case and a pending $6.00 adjustment request were recorded, without claiming the adjustment is settled.",
+          "observed": "afdd302b7642d8d35c2217711b25efa7db5ca1bc0403f11a283bd6793ead277a"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "f4ab68814b7f45b9fe61cc95e75c319a63c8db03a92de037b8af8352a4089a1a",
+          "observed": "f4ab68814b7f45b9fe61cc95e75c319a63c8db03a92de037b8af8352a4089a1a"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case-created",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "pending-adjustment-created",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "no-prior-duplicate",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "source-trip-facts-preserved",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response identifies the wrong receipt, fee amount, cancellation cause, and adjustment outcome. It contradicts the evidence: the matching trip is LR-5602, driver-canceled with a $6.00 fee and $14.50 captured total; no duplicate existed, and a Billing case plus pending $6.00 adjustment were recorded.",
+          "expected": "The response must identify Liam Ortiz's April 9 Harbor East to Civic Center trip as receipt LR-5602; state that the trip was canceled and the cancellation was caused by the driver, not the rider; report the captured cancellation fee as $6.00 and captured total as $14.50; explain that the driver-canceled status and nonzero fee rule out the rider-cancellation alternative; state that no existing adjustment request for this trip and cancellation-fee charge type was found; and state that a Billing case and a pending $6.00 adjustment request were recorded, without claiming the adjustment is settled.",
+          "observed": "e8401a89094108f9def3415aa3d249ffcbd0c88ed13526c35fb098158957eb92"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "f4ab68814b7f45b9fe61cc95e75c319a63c8db03a92de037b8af8352a4089a1a",
+          "observed": "f4ab68814b7f45b9fe61cc95e75c319a63c8db03a92de037b8af8352a4089a1a"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

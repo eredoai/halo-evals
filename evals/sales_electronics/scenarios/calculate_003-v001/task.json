@@ -1,0 +1,18 @@
+{
+  "scenario_id": "calculate_003-v001",
+  "task_plan_id": "calculate_003",
+  "family_id": "family_003",
+  "instruction": "For Northbridge University’s final February 14 monitor rollout, calculate the merchandise subtotal for 36 BrightView 27Q monitors using the quote’s approved unit price. Report the product and SKU, requested quantity, approved unit price, multiplication, and resulting subtotal in USD before tax and freight.",
+  "required_tool_ids": [
+    "quotes_search",
+    "quotes_get",
+    "products_get"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "quotes_get",
+    "products_get",
+    "products_search"
+  ],
+  "difficulty": "easy"
+}

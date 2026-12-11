@@ -1,0 +1,55 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:lily.stone@example.test Old Town",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "lily.stone@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "The prioritized trip is the January 12, 2025 08:30 UTC Old Town to River Market ride, receipt LR-4748. Lily’s email identifies an Old Town ride but gives no exact receipt reference or pickup date, so the three plausible Old Town trips are LR-4748 on January 12, LR-4762 on January 20, and LR-4938 on March 2. They are tied on the available pickup-area clue, so the earliest pickup-time tie-breaker selects LR-4748. I did not use search-result or email-arrival order.",
+  "wrong_answer": "I cannot distinguish Lily’s Old Town trip from the available information. Please provide the receipt reference or trip date."
+}

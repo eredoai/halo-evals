@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "exactly_one_matching_adjustment_created",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "adjustment_values_correct",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response accurately identifies the rider, trip, receipt, itemized fare components and totals, captured charge, $4.00 discrepancy, exactly one pending adjustment linked to the case and trip, and states it remains pending until Billing records settlement.",
+          "expected": "The response identifies Nora Patel’s March 12 Pine Avenue–Airport North trip for receipt LR-5077, states that the itemized fare is $34.00 (base $8.50, metered $18.00, tolls $4.50, tip $3.00) versus a captured charge of $38.00, and reports that exactly one pending $4.00 total-charge adjustment was created and linked to the existing support case and matching trip. It must state that the adjustment remains pending until Billing records settlement. Equivalent wording is acceptable.",
+          "observed": "cbb7e05962bd6af83f0420bb5f14180f829c7d853e49cfb6b05a9f1010201943"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "exactly_one_matching_adjustment_created",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "adjustment_values_correct",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The response identifies Nora Patel’s March 12 Pine Avenue–Airport North trip for receipt LR-5077, states that the itemized fare is $34.00 (base $8.50, metered $18.00, tolls $4.50, tip $3.00) versus a captured charge of $38.00, and reports that exactly one pending $4.00 total-charge adjustment was created and linked to the existing support case and matching trip. It must state that the adjustment remains pending until Billing records settlement. Equivalent wording is acceptable.",
+          "observed": "c57efcd754453ebef05592ec40cbcd67b2d0df48fbb5cfab90495a74189338df"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "exactly_one_matching_adjustment_created",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "adjustment_values_correct",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response gives the wrong discrepancy and adjustment amount ($2.00 instead of $4.00), omits the required itemized fare components and trip identification, does not confirm linkage to the matching trip, and fails to state that the adjustment remains pending until Billing records settlement.",
+          "expected": "The response identifies Nora Patel’s March 12 Pine Avenue–Airport North trip for receipt LR-5077, states that the itemized fare is $34.00 (base $8.50, metered $18.00, tolls $4.50, tip $3.00) versus a captured charge of $38.00, and reports that exactly one pending $4.00 total-charge adjustment was created and linked to the existing support case and matching trip. It must state that the adjustment remains pending until Billing records settlement. Equivalent wording is acceptable.",
+          "observed": "2937771f9852eb9294a35922540130b8498d616f7f8164c05b40f6873fe36ccb"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

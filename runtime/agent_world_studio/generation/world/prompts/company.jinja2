@@ -1,0 +1,11 @@
+Generate a company profile from this business brief.
+
+Business brief:
+{{ context | tojson(indent=2) }}
+
+Use a readable display name based on the supplied name. Define the departments,
+roles, responsibilities, and business processes that support the stated activities.
+Use stable snake_case IDs and reference the department IDs in each business process.
+
+Response JSON schema:
+{{ schema | tojson(indent=2) }}

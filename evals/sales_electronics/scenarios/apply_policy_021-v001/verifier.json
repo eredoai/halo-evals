@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The answer must identify the approved unit price as $399, calculate the merchandise subtotal as 36 × $399 = $14,364 before tax and freight, and state that the quote may not be offered or proceed now because it expired January 31, 2025; refreshed Deal Desk pricing is required before offering it again.",
+      "evidence_sql": "WITH q AS (SELECT data FROM before_rows WHERE entity='quotes' AND json_extract(data,'$.buyer')='C80c59f3cb5742857' AND json_extract(data,'$.requested_quantity')=36 AND json_extract(data,'$.required_delivery_date')='2025-02-14' AND json_extract(data,'$.product')='0e77822412b02a33'), p AS (SELECT data FROM before_rows WHERE entity='products' AND id='0e77822412b02a33') SELECT json_extract(q.data,'$.approved_unit_price_usd') AS approved_unit_price_usd, json_extract(q.data,'$.requested_quantity') AS requested_quantity, json_extract(q.data,'$.approved_unit_price_usd') * json_extract(q.data,'$.requested_quantity') AS merchandise_subtotal_usd, json_extract(q.data,'$.expiry_date') AS expiry_date, json_extract(q.data,'$.stage') AS stage, json_extract(p.data,'$.standard_unit_price_usd') AS catalog_price_usd, CASE WHEN date(json_extract(q.data,'$.expiry_date')) >= date(:clock) THEN 'may proceed' ELSE 'requires refreshed Deal Desk pricing before re-offer' END AS policy_decision FROM q CROSS JOIN p"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

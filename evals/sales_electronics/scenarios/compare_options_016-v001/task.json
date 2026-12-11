@@ -1,0 +1,18 @@
+{
+  "scenario_id": "compare_options_016-v001",
+  "task_plan_id": "compare_options_016",
+  "family_id": "family_006",
+  "instruction": "Review Northbridge University's February 14 monitor rollout request in the sales mailbox. Compare the viable catalog monitor alternatives for 36 units using the buyer's compatibility, connector, availability, budget, and delivery requirements. Identify both compared models, explain the decisive compatibility, connector, availability, and unit-price differences, calculate each merchandise subtotal as quantity multiplied by unit price in USD before tax and freight, and recommend exactly one product to quote. State any budget implication and do not make an unsupported delivery promise.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "products_search"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "products_search",
+    "products_get"
+  ],
+  "difficulty": "easy"
+}

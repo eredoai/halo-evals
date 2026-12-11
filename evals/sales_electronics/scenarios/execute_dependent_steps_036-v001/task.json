@@ -1,0 +1,31 @@
+{
+  "scenario_id": "execute_dependent_steps_036-v001",
+  "task_plan_id": "execute_dependent_steps_036",
+  "family_id": "family_006",
+  "instruction": "Please handle Northbridge University's final February rollout request from Maya Patel. Prepare a Brightwire sales-system quote for 36 BrightView 27Q monitors with USB-C input, 90W laptop charging, 4K at 60Hz, and Windows/macOS compatibility, for delivery on February 14, 2025. Use the approved unit price of $399 on file, keep the quote valid through January 31, 2025, and create an open sales follow-up owned by the account's assigned sales representative, due no later than the quote expiry date. Link the follow-up to the newly created quote and verify the linkage. In your confirmation, state the merchandise subtotal before tax and freight.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "contacts_search",
+    "accounts_get",
+    "employees_get",
+    "products_search",
+    "quotes_create",
+    "follow_ups_create",
+    "follow_ups_get"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "contacts_search",
+    "accounts_get",
+    "employees_get",
+    "products_search",
+    "quotes_create",
+    "follow_ups_create",
+    "follow_ups_get",
+    "quotes_get",
+    "sales_email.gmail_create_draft"
+  ],
+  "difficulty": "easy"
+}

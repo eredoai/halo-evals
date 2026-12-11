@@ -1,0 +1,19 @@
+{
+  "scenario_id": "calculate_027-v001",
+  "task_plan_id": "calculate_027",
+  "family_id": "family_007",
+  "instruction": "Please find the buyer-confirmed revised purchase request for Oakridge Academy in the sales email inbox, identify the matching open quote for the same buyer, and calculate the merchandise subtotal for the confirmed revised quantity and the dollar change versus the original quote. Report the revised quantity, the approved unit price in USD per unit, the revised merchandise subtotal, the original quote subtotal, and whether the change is an increase or decrease, with all amounts clearly labeled as before tax and freight. Use the quote's approved unit price—not the catalog price—and calculate each subtotal as quantity multiplied by approved unit price before tax and freight.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "quotes_get"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "quotes_get"
+  ],
+  "difficulty": "easy"
+}

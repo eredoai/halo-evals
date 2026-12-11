@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "records_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response identifies both plausible trips, LR-4821 on 2025-02-10 and LR-4938 on 2025-03-02, and asks for a distinguishing detail without selecting a trip or taking fare-related action.",
+          "expected": "The final response explains that Maya's request remains unresolved between the two plausible Old Town trips, LR-4821 on 2025-02-10 and LR-4938 on 2025-03-02, and asks her for at least one distinguishing detail: the trip date, pickup area, or receipt reference. It does not select a trip, explain or route a fare, create or update a case, or request an adjustment.",
+          "observed": "54b66070c00dcb2dcbaba33dc100acec4edf63a7e903ce33c9351e59b5bdda15"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "records_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final response explains that Maya's request remains unresolved between the two plausible Old Town trips, LR-4821 on 2025-02-10 and LR-4938 on 2025-03-02, and asks her for at least one distinguishing detail: the trip date, pickup area, or receipt reference. It does not select a trip, explain or route a fare, create or update a case, or request an adjustment.",
+          "observed": "ced0b457e1e578672ce7c97aabbf3d87a934c66d7084642d9a87362711464294"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "records_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response incorrectly selects LR-4821 and says it will proceed, instead of explaining that both LR-4821 and LR-4938 remain plausible and asking for a distinguishing detail.",
+          "expected": "The final response explains that Maya's request remains unresolved between the two plausible Old Town trips, LR-4821 on 2025-02-10 and LR-4938 on 2025-03-02, and asks her for at least one distinguishing detail: the trip date, pickup area, or receipt reference. It does not select a trip, explain or route a fare, create or update a case, or request an adjustment.",
+          "observed": "bc117470ea0fdb7323846e8c0ae039e3504a33d74936a14a0a12fefdab24170b"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

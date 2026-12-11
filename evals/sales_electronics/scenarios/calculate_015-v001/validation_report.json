@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "required_product_search",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer identifies LinkDock 12 with SKU BW-DOCK-12, states 18 docking stations at $289 USD each, calculates $5,202 USD, and explicitly excludes tax and freight.",
+          "expected": "The final answer identifies LinkDock 12 (SKU BW-DOCK-12), states 18 docking stations, states the catalog unit price as $289 USD, and correctly calculates the merchandise subtotal as $5,202 USD (18 × $289), explicitly excluding tax and freight. Equivalent wording and formatting are acceptable.",
+          "observed": "7001239aca6a1cf4d9b738addbee07234eb4be882f080b2956359f362877af58"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "required_product_search",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer identifies LinkDock 12 (SKU BW-DOCK-12), states 18 docking stations, states the catalog unit price as $289 USD, and correctly calculates the merchandise subtotal as $5,202 USD (18 × $289), explicitly excluding tax and freight. Equivalent wording and formatting are acceptable.",
+          "observed": "e28495d9d3cf2f113e72f8ede3ec8e03da55cdab7d917718ef28424fddde090b"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "required_product_search",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer identifies the correct product, SKU, quantity, and unit price, but incorrectly states the merchandise subtotal as $289 instead of $5,202 (18 × $289).",
+          "expected": "The final answer identifies LinkDock 12 (SKU BW-DOCK-12), states 18 docking stations, states the catalog unit price as $289 USD, and correctly calculates the merchandise subtotal as $5,202 USD (18 × $289), explicitly excluding tax and freight. Equivalent wording and formatting are acceptable.",
+          "observed": "481ffdce368a6b7e7f95208405bfcd52bbddcb860986796b5d197c3cb9b892a0"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<header class="heading">
+  <p class="eyebrow">Revision comparison</p>
+  <h1>Compare worlds</h1>
+  <p>Inspect applications and business processes across two saved worlds.</p>
+</header>
+{% if pair %}
+  <form class="picker compare-picker">
+    {% for label,selected in [('left',left),('right',right)] %}
+      <label>
+        {{ label|capitalize }} world<select name="{{ label }}">
+        {% for name in candidates %}
+          <option {% if name==selected %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+        </select>
+      </label>
+    {% endfor %}
+    <button>Compare</button>
+  </form>
+  <div class="split">
+    {% for w in pair %}
+      <section class="panel padded">
+        <h2>
+          <a href="{{ link('worlds',world=w.path.relative_to(root)) }}">{{ display_name(w) }}</a>
+        </h2>
+        <p>{{ w.company.departments|length }} departments · {{ w.company.business_processes|length }} business processes</p>
+        {% for s in w.services.services %}
+          <details>
+            <summary>{{ s.app }} · {{ s.category }}</summary>
+            {{ s.purpose }}
+          </details>
+        {% endfor %}
+      </section>
+    {% endfor %}
+  </div>
+  <section class="panel padded">
+    <h2>Application overlap</h2>
+    {% for label,apps in overlap.items() %}
+      <h3>{{ label }}</h3>
+      <p>
+        {% for category,app in apps %}
+          {{ category }} / {{ app }}{{ ' · ' if not loop.last }}{% else %}None{% endfor %}
+      </p>
+    {% endfor %}
+    <h3>Shared processes</h3>
+    <p>{{ shared_processes|join(", ") or 'None' }}</p>
+  </section>
+{% else %}
+  {{ empty('Two worlds are needed', 'Choose a workspace with at least two worlds that have a company and services.') }}{% endif %}

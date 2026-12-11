@@ -1,0 +1,22 @@
+{
+  "scenario_id": "search_025-v001",
+  "task_plan_id": "search_025",
+  "family_id": "family_005",
+  "instruction": "As of April 10, 2025 at 09:30 UTC, locate Liam Ortiz’s emailed complaint about being charged a cancellation fee on a driver-canceled Lantern Ride. Identify the single matching trip using the email and trip records, then report the complaint email’s sender, subject, and substance; the trip’s receipt reference, pickup date/time, pickup and drop-off areas, cancellation actor, cancellation fee, and captured total; and whether a matching cancellation-fee adjustment request already exists, including its current billing status. Do not choose an older fare complaint or an unrelated trip.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "adjustment_requests_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "adjustment_requests_search",
+    "support_cases_search"
+  ],
+  "difficulty": "easy"
+}

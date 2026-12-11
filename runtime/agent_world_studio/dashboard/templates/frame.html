@@ -1,0 +1,54 @@
+{% if partial %}
+  <title>{{ title }} · Agent World Studio</title>
+{% endif %}
+{% from "macros.html" import badge, empty, raw, report_notes, metrics, hidden_fields, path_link %}
+{% set glyph = {
+  "worlds": "◎",
+  "plans": "▤",
+  "scenarios": "◇",
+  "evaluations": "▥",
+  "activity": "∿",
+  "compare": "⇄",
+  "files": "▱"
+} %}
+{% macro navigation() %}
+  {% for group, keys in [('Workspace',['worlds','plans','scenarios','evaluations']),('Inspect',['activity','compare','files'])] %}
+    <div class="nav-group">
+      <p>{{ group }}</p>
+      {% for key in keys %}
+        <a href="{{ link('worlds',world=none) if key=='worlds' else link(key) }}"
+           {% if key==page %}aria-current="page"{% endif %}><span aria-hidden="true">{{ glyph[key] }}</span>{{ nav[key] }}</a>
+      {% endfor %}
+    </div>
+  {% endfor %}
+{% endmacro %}
+<div id="workspace">
+  <aside class="rail">
+    <a href="/" class="brand"><span class="brandmark"
+                                    aria-hidden="true"></span><span>Agent World<span class="brand-light">Studio</span></span></a>
+    <nav aria-label="Workspace navigation">
+      {{ navigation() }}
+    </nav>
+    <div class="rail-footer">
+      <span class="led"></span><span>Local workspace<small>Read-only</small></span>
+    </div>
+  </aside>
+  <div class="surface">
+    <header class="topbar">
+      <details class="mobile-nav">
+        <summary aria-label="Open navigation">☰</summary>
+        <nav aria-label="Mobile navigation">
+          {{ navigation() }}
+        </nav>
+      </details>
+      <span class="crumb-root">Workspace</span><span class="slash">/</span><a href="{{ link(page, world=none) }}">{{ nav[page] }}</a>
+      {% if world %}
+        <span class="slash">/</span><a class="crumb-world" href="{{ link('worlds') }}">{{ display_name(world) }}</a>
+      {% endif %}
+      <div class="root-label" title="{{ root }}"><span aria-hidden="true">⌑</span> {{ root.name or root }}</div>
+    </header>
+    <main id="main">
+      {% include template %}
+    </main>
+  </div>
+</div>

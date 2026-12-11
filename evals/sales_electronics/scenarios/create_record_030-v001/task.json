@@ -1,0 +1,19 @@
+{
+  "scenario_id": "create_record_030-v001",
+  "task_plan_id": "create_record_030",
+  "family_id": "family_010",
+  "instruction": "Find the Deal Desk approval for Harborview Nonprofit’s ClearTalk 40 headset request. Create exactly one new open follow-up linked to the matching approved quote for 60 units, assigned to that quote’s sales representative. The follow-up action must direct the representative to contact the Harborview buyer with the approved $109-per-unit quote before the quote expires, and its due date must be February 3, 2025. Preserve the quote and its approved pricing unchanged. Brightwire policy requires use of approved unit pricing instead of catalog pricing and prohibits offering an expired quote without refreshed Deal Desk pricing.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "quotes_search",
+    "follow_ups_create"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "quotes_search",
+    "follow_ups_create",
+    "quotes_get",
+    "employees_get"
+  ],
+  "difficulty": "easy"
+}

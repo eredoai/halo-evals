@@ -1,0 +1,165 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:liam.ortiz@example.test cancellation fee"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            2,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "liam.ortiz@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_reply_to_email",
+      "arguments": {
+        "body": "Hi Liam, we found more than one plausible trip associated with your recent records, so we do not want to guess. Please reply with the trip date, pickup area, or receipt reference so we can review the cancellation fee accurately.",
+        "body_type": "plain",
+        "thread_id": {
+          "$result": [
+            1,
+            "message",
+            "thread_id"
+          ]
+        },
+        "to": "liam.ortiz@example.test"
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:liam.ortiz@example.test cancellation fee"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "liam.ortiz@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_reply_to_email",
+      "arguments": {
+        "body": "Hi Liam, we identified the trip as the canceled ride and will proceed with the cancellation-fee review. No further trip detail is needed.",
+        "body_type": "plain",
+        "thread_id": {
+          "$result": [
+            1,
+            "message",
+            "thread_id"
+          ]
+        },
+        "to": "liam.ortiz@example.test"
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "I reviewed the email and the available rider, trip, and case records. The trip is not uniquely identifiable, so I sent a clarification reply to Liam in the original thread asking for the trip date, pickup area, or receipt reference. No trip or support case was changed.",
+  "wrong_answer": "I identified the canceled trip from Liam's records and proceeded with the cancellation-fee review without requesting any additional detail."
+}

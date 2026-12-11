@@ -1,0 +1,12 @@
+Propose exactly {{ context.settings.families }} distinct task families. Each family must support at least {{ context.settings.plans_per_family }} cases. Return a JSON object with a families array. Use business_process_id from processes; use exact keys from the provided services and entities. Use the configured target workflows and capabilities when present. Required entities and services must actually participate in every case.
+
+Use the available tools to plan field updates, creation of authorized records, Gmail sends and replies, and Slack channel posts and thread replies. A workflow may combine several writes. A value can be copied from a readable field or calculated by adding, subtracting or multiplying two numeric fields. For email, use either a standalone answer with an optional greeting and sign-off or an explicitly verbatim body. Choose which facts to use from business records, seeded email or Slack history. A plan may branch on a readable business field. Choose families with materially different sources, writes and decisions.
+When reply_email is available, design a reply-only workflow that reads a seeded message and responds within its existing thread. Such a workflow excludes new-message composition from its tool scope.
+
+For five or more families, set conditional_family_id to a proposed family that can use a readable business field to choose between two different observable text sources.
+
+World and available operations
+{{ context | tojson(indent=2) }}
+
+JSON response schema
+{{ schema | tojson(indent=2) }}

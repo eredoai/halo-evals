@@ -1,0 +1,74 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.patel@northbridge.edu",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            4,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "product"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "Sales should present the standard-price quote. Both options are for 36 BrightView 27Q monitors: the standard option is $429 per unit, for a $15,444 merchandise subtotal before tax and freight; it is sent and valid through April 20, 2025. The special-price option is $399 per unit, for a $14,364 subtotal; it was approved but expired on January 31, 2025. The special option is $1,080 cheaper for the complete order, but it cannot be offered on April 10 without refreshed Deal Desk pricing, so the currently valid standard option is the proper recommendation.",
+  "wrong_answer": "Sales should present the special-price quote because its $399 unit price is lower than the standard $429 price, saving $1,080 on the 36-monitor order. The special quote is approved, so it should be preferred."
+}

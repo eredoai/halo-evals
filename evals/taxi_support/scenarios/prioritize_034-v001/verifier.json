@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The answer identifies every eligible emailed fare-dispute case in the initial state, ranks them by earliest response deadline, uses earliest rider-email arrival as the tie-breaker when needed, identifies the first case to handle, and states the relevant deadlines and arrival ordering. Equivalent wording and receipt references are acceptable.",
+      "evidence_sql": "SELECT json_extract(sc.data,'$.id') AS case_id, json_extract(t.data,'$.receipt_reference') AS receipt_reference, json_extract(sc.data,'$.response_deadline') AS response_deadline, MIN(json_extract(m.value,'$.date')) AS rider_email_arrival_ms FROM before_rows sc JOIN before_rows t ON t.entity='trips' AND json_extract(t.data,'$.id')=json_extract(sc.data,'$.trip_id') JOIN before_rows r ON r.entity='riders' AND json_extract(r.data,'$.id')=json_extract(sc.data,'$.rider_id') JOIN before_apps g ON g.app='gmail' JOIN json_each(g.data,'$.messages') m ON json_extract(m.value,'$.from_')=json_extract(r.data,'$.registered_email') AND instr(lower(json_extract(m.value,'$.body_plain')),lower(json_extract(t.data,'$.receipt_reference')))>0 WHERE sc.entity='support_cases' AND json_extract(sc.data,'$.category')='fare_dispute' AND json_extract(sc.data,'$.status') IN ('open','in_progress','escalated','waiting_on_rider') GROUP BY json_extract(sc.data,'$.id'),json_extract(t.data,'$.receipt_reference'),json_extract(sc.data,'$.response_deadline') ORDER BY json_extract(sc.data,'$.response_deadline'),rider_email_arrival_ms"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

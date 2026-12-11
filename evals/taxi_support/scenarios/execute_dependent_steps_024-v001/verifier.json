@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "new_case_created",
+        "sql": "SELECT CASE WHEN COUNT(*)=1 THEN 1 ELSE 0 END FROM after_rows a JOIN before_rows t ON t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-5601' JOIN before_rows r ON r.entity='riders' AND r.id=json_extract(t.data,'$.rider_id') WHERE a.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity=a.entity AND b.id=a.id) AND json_extract(a.data,'$.rider_id')=r.id AND json_extract(a.data,'$.trip_id')=t.id AND json_extract(a.data,'$.category')='fare_dispute' AND json_extract(a.data,'$.queue')='billing' AND json_extract(a.data,'$.status')='open' AND instr(json_extract(a.data,'$.issue_summary'),'4.00')>0"
+      },
+      {
+        "id": "linked_adjustment_created",
+        "sql": "SELECT CASE WHEN COUNT(*)=1 THEN 1 ELSE 0 END FROM after_rows a JOIN after_rows c ON c.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity=c.entity AND b.id=c.id) JOIN before_rows t ON t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-5601' WHERE a.entity='adjustment_requests' AND NOT EXISTS (SELECT 1 FROM before_rows b2 WHERE b2.entity=a.entity AND b2.id=a.id) AND json_extract(a.data,'$.trip_id')=t.id AND json_extract(a.data,'$.case_id')=c.id AND json_extract(a.data,'$.charge_type')='total_charge' AND json_extract(a.data,'$.requested_amount_usd')=4.0 AND json_extract(a.data,'$.billing_status')='pending'"
+      },
+      {
+        "id": "no_duplicate_adjustment",
+        "sql": "SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM before_rows b JOIN before_rows t ON t.entity='trips' AND t.id=json_extract(b.data,'$.trip_id') WHERE b.entity='adjustment_requests' AND json_extract(t.data,'$.receipt_reference')='LR-5601' AND json_extract(b.data,'$.charge_type')='total_charge') AND (SELECT COUNT(*) FROM after_rows a JOIN before_rows t2 ON t2.entity='trips' AND t2.id=json_extract(a.data,'$.trip_id') WHERE a.entity='adjustment_requests' AND json_extract(t2.data,'$.receipt_reference')='LR-5601' AND json_extract(a.data,'$.charge_type')='total_charge')=1 THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "reported_details",
+        "sql": "SELECT CASE WHEN instr(lower(:answer),'lr-5601')>0 AND instr(:answer,'30.25')>0 AND instr(:answer,'34.25')>0 AND instr(:answer,'4.00')>0 AND (instr(lower(:answer),'total_charge')>0 OR instr(lower(:answer),'total-charge')>0) AND instr(lower(:answer),'pending')>0 AND EXISTS (SELECT 1 FROM after_rows c WHERE c.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity=c.entity AND b.id=c.id) AND instr(:answer,c.id)>0) AND EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='adjustment_requests' AND NOT EXISTS (SELECT 1 FROM before_rows b2 WHERE b2.entity=a.entity AND b2.id=a.id) AND instr(:answer,a.id)>0) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final response correctly identifies Maya Chen’s April 8, 2025 Old Town-to-Central Station trip for receipt LR-5601; states the itemized components total $30.25 versus $34.25 captured; identifies a $4.00 total-charge adjustment; reports pending billing status; and includes the exact newly created support-case and adjustment-request identifiers. Equivalent wording and currency formatting are acceptable.",
+      "evidence_sql": "SELECT json_extract(t.data,'$.receipt_reference') AS receipt_reference,json_extract(t.data,'$.pickup_time') AS pickup_time,json_extract(t.data,'$.pickup_area') AS pickup_area,json_extract(t.data,'$.dropoff_area') AS dropoff_area,json_extract(t.data,'$.base_fare_usd') AS base_fare_usd,json_extract(t.data,'$.metered_fare_usd') AS metered_fare_usd,json_extract(t.data,'$.tolls_usd') AS tolls_usd,json_extract(t.data,'$.tip_usd') AS tip_usd,json_extract(t.data,'$.total_captured_usd') AS total_captured_usd,json_extract(r.data,'$.name') AS rider_name,json_extract(r.data,'$.registered_email') AS registered_email,COALESCE((SELECT COUNT(*) FROM before_rows a WHERE a.entity='adjustment_requests' AND json_extract(a.data,'$.trip_id')=t.id AND json_extract(a.data,'$.charge_type')='total_charge'),0) AS existing_total_charge_adjustments FROM before_rows t JOIN before_rows r ON r.entity='riders' AND r.id=json_extract(t.data,'$.rider_id') WHERE t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-5601'"
+    },
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      },
+      {
+        "entity": "adjustment_requests",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scenario_id": "direct_update_007-v001",
+  "task_plan_id": "direct_update_007",
+  "family_id": "family_007",
+  "instruction": "Update quote 645ee2d6bb462211 for Oakridge Academy. The buyer has confirmed a revised required delivery date of 2025-02-27. Change only the quote's required_delivery_date to 2025-02-27; preserve the product, quantity, approved unit price, expiry date, stage, buyer, sales representative, and every unrelated quote record. Do not change expiry_date or any other field. Confirm completion after the update.",
+  "required_tool_ids": [
+    "quotes_get",
+    "quotes_update_dates"
+  ],
+  "allowed_tool_ids": [
+    "quotes_get",
+    "quotes_update_dates"
+  ],
+  "difficulty": "easy"
+}

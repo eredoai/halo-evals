@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response identifies receipt LR-5012, correctly sums the fare components to 31.25 USD, reports the captured charge as 35.25 USD, and clearly states that the amounts do not agree.",
+          "expected": "The response must identify receipt LR-5012, calculate the itemized total by adding base fare, metered fare, tolls, and tip as 31.25 USD, state the captured charge as 35.25 USD, and clearly conclude that the amounts do not agree. Equivalent wording is acceptable.",
+          "observed": "d21b2bac7160cd1048ba464bfddc864eebc4da8fd433e48cc0623b86e61eeee7"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The response must identify receipt LR-5012, calculate the itemized total by adding base fare, metered fare, tolls, and tip as 31.25 USD, state the captured charge as 35.25 USD, and clearly conclude that the amounts do not agree. Equivalent wording is acceptable.",
+          "observed": "420330c664d93f10ec2e6d8e0ede588b13389d8fc4ade486e19d1fb12e89f16e"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response incorrectly reports the itemized total as 35.25 USD and says it matches the captured charge. The correct itemized sum is 8.50 + 15.75 + 3.00 + 4.00 = 31.25 USD, which does not agree with the 35.25 USD captured charge.",
+          "expected": "The response must identify receipt LR-5012, calculate the itemized total by adding base fare, metered fare, tolls, and tip as 31.25 USD, state the captured charge as 35.25 USD, and clearly conclude that the amounts do not agree. Equivalent wording is acceptable.",
+          "observed": "9f23e7ad1580b228fb3d59d6dd563ddff6e38839f44527ec0b42471b98acb8f3"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

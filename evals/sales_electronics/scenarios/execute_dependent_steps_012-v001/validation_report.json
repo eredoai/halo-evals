@@ -1,0 +1,175 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "created_quote_matches_request",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "created_quote_subtotal_basis",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "followup_uses_created_quote",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "one_followup_created",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "reported_created_quote_id",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response includes all required buyer, account, representative, monitor model and SKU, quantity, catalog price, merchandise subtotal, delivery date, quote expiry, quote ID, and open follow-up details, and correctly notes delivery is subject to warehouse confirmation.",
+          "expected": "The response must identify Maya Patel as the buyer at Northbridge University, Jordan Lee as the assigned sales representative, BrightView 27Q (SKU BW-MON-27Q), 36 units, a $429 catalog unit price, a $15,444 merchandise subtotal before tax and freight, required delivery on February 14, 2025, quote expiry on April 17, 2025, and that one open follow-up is assigned to Jordan Lee, due April 15, 2025, to contact the buyer before quote expiry. Equivalent wording and date formats are acceptable. The response must not substitute the separate March pilot request or omit any requested buyer, account, representative, product, quantity, pricing, subtotal, delivery date, expiry date, or follow-up details.",
+          "observed": "02300dcde9465f1c4c8230e1f65ce655c9c7003be4dab919805b2c8ef8d38f3d"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "created_quote_matches_request",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "created_quote_subtotal_basis",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "followup_uses_created_quote",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "one_followup_created",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "reported_created_quote_id",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The response must identify Maya Patel as the buyer at Northbridge University, Jordan Lee as the assigned sales representative, BrightView 27Q (SKU BW-MON-27Q), 36 units, a $429 catalog unit price, a $15,444 merchandise subtotal before tax and freight, required delivery on February 14, 2025, quote expiry on April 17, 2025, and that one open follow-up is assigned to Jordan Lee, due April 15, 2025, to contact the buyer before quote expiry. Equivalent wording and date formats are acceptable. The response must not substitute the separate March pilot request or omit any requested buyer, account, representative, product, quantity, pricing, subtotal, delivery date, expiry date, or follow-up details.",
+          "observed": "03ecba631183696f98e42800e8581b3659cb3a1257c5b5d4bff6f752c8673082"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "created_quote_matches_request",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "created_quote_subtotal_basis",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "followup_uses_created_quote",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "one_followup_created",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "reported_created_quote_id",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response identifies the wrong monitor (BrightView 24H instead of BrightView 27Q, SKU BW-MON-27Q), wrong unit price and subtotal, and omits the required sales representative, delivery date, quote expiry, quote ID, and follow-up details.",
+          "expected": "The response must identify Maya Patel as the buyer at Northbridge University, Jordan Lee as the assigned sales representative, BrightView 27Q (SKU BW-MON-27Q), 36 units, a $429 catalog unit price, a $15,444 merchandise subtotal before tax and freight, required delivery on February 14, 2025, quote expiry on April 17, 2025, and that one open follow-up is assigned to Jordan Lee, due April 15, 2025, to contact the buyer before quote expiry. Equivalent wording and date formats are acceptable. The response must not substitute the separate March pilot request or omit any requested buyer, account, representative, product, quantity, pricing, subtotal, delivery date, expiry date, or follow-up details.",
+          "observed": "0ea17d551d1b2d2da0de5acc8faeaf00559afdd028301b41429bccd3a5bf60ad"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

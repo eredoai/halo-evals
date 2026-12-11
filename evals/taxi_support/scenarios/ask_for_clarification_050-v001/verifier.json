@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "case_unchanged",
+        "sql": "SELECT CASE WHEN (SELECT data FROM after_rows WHERE entity='support_cases' AND id='433f3718cff84dd6')=(SELECT data FROM before_rows WHERE entity='support_cases' AND id='433f3718cff84dd6') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "email_unchanged",
+        "sql": "SELECT CASE WHEN (SELECT data FROM after_apps WHERE app='gmail')=(SELECT data FROM before_apps WHERE app='gmail') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final response correctly explains that Maya’s request remains ambiguous between the February 10 Old Town trip (receipt LR-4821) and the March 2 Old Town trip (receipt LR-4938), and asks for an actionable distinguishing detail such as the receipt reference, pickup date, pickup time, or pickup area. It must not claim that either trip is confirmed or imply that a case was updated or handed off.",
+      "evidence_sql": "SELECT (SELECT json_extract(m.value,'$.body_plain') FROM before_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE a.app='gmail' AND json_extract(m.value,'$.id')='abf623a59f36f1a7') AS latest_request, (SELECT group_concat(json_extract(r.data,'$.id')||'|'||json_extract(r.data,'$.issue_summary'),' || ') FROM before_rows r WHERE r.entity='support_cases' AND json_extract(r.data,'$.rider_id')='C0d4ec065c1dc5c26' AND json_extract(r.data,'$.status') IN ('open','waiting_on_rider','in_progress','escalated')) AS candidate_cases, (SELECT group_concat(json_extract(t.data,'$.receipt_reference')||'|'||json_extract(t.data,'$.pickup_time')||'|'||json_extract(t.data,'$.pickup_area'),' || ') FROM before_rows t WHERE t.entity='trips' AND json_extract(t.data,'$.rider_id')='C0d4ec065c1dc5c26') AS possible_trips"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

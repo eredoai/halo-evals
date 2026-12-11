@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "target_date_and_fields",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "control_preserved",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer states the date was changed to March 14, 2025 and confirms preservation of the target quote’s other fields and the separate Oakridge quote.",
+          "expected": "The final answer states that the required delivery date was changed to March 14, 2025 and confirms that the target quote’s other fields and the separate Oakridge quote were preserved.",
+          "observed": "cad5cc839e4640fac4b282c6eadc890e86d046d4603c49c327349fdc0aaa018c"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "target_date_and_fields",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "control_preserved",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer states that the required delivery date was changed to March 14, 2025 and confirms that the target quote’s other fields and the separate Oakridge quote were preserved.",
+          "observed": "71c118a69b0aadfe110703373f293bd1ded37b0492184043424411e4d9a25f64"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "target_date_and_fields",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "control_preserved",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer reports March 21, 2025 instead of the required March 14, 2025 and does not confirm that the separate Oakridge quote was preserved.",
+          "expected": "The final answer states that the required delivery date was changed to March 14, 2025 and confirms that the target quote’s other fields and the separate Oakridge quote were preserved.",
+          "observed": "6248c6ffaa8d8b80f8f5b6b57e19335f32f8ae27c0497d0f87292f3f42bd6411"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

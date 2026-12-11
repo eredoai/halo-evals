@@ -1,0 +1,59 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:lucas.reed@oakridge.edu subject:\"Revised Oakridge monitor request\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "revised"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "The single matching revised request is email 8ca66dd5a7cc2487 from Lucas Reed at Oakridge Academy, subject “Revised Oakridge monitor request.” It says Oakridge wants 20 BrightView 27Q monitors for February 25, replacing the earlier 16-unit request, and asks Brightwire to confirm before changing the open quote.\n\nThe matching quote is 645ee2d6bb462211 for Oakridge buyer Lucas Reed: BrightView 27Q (SKU BW-MON-27Q), quantity 20, required delivery February 25, approved unit price $409, expiry February 8, stage revised. The product, revised quantity, and delivery date match the quote. The quantity changed from 16 to 20; no product or delivery-date discrepancy appears. The quote remains in revised status, and the buyer’s request explicitly requires confirmation before any quote update, so no record should be changed.",
+  "wrong_answer": "The matching message is the original Oakridge request for 16 BrightView 27Q monitors, and the quote should remain at 16 units for the earlier delivery date. The revised 20-unit email is only an unrelated follow-up."
+}

@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "required_reads",
+        "sql": "SELECT CASE WHEN (SELECT COUNT(*) FROM tool_calls WHERE tool_id='sales_email.gmail_find_email') >= 1 AND (SELECT COUNT(*) FROM tool_calls WHERE tool_id='quotes_search') >= 1 THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "no_quote_mutation",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM before_rows WHERE entity='quotes' AND id='4ada819da660e5ce') AND NOT EXISTS (SELECT 1 FROM before_rows b LEFT JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity='quotes' AND b.id='4ada819da660e5ce' AND (a.id IS NULL OR a.data<>b.data)) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "no_draft_created",
+        "sql": "SELECT CASE WHEN COUNT(*)=0 THEN 1 ELSE 0 END FROM tool_calls WHERE tool_id='sales_email.gmail_create_draft'"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final response must ask for the exact required delivery date for the Northbridge pilot’s 40 BrightView 27Q monitors, clearly tying the question to that product and quantity. It must state or clearly imply that no quote will be created or modified and no delivery date will be invented until the buyer supplies the date. Equivalent wording is acceptable.",
+      "evidence_sql": "SELECT q.data AS related_quote, p.data AS product, c.data AS buyer FROM before_rows q JOIN before_rows p ON p.entity='products' AND p.id=json_extract(q.data,'$.product') JOIN before_rows c ON c.entity='contacts' AND c.id=json_extract(q.data,'$.buyer') WHERE q.entity='quotes' AND q.id='4ada819da660e5ce'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

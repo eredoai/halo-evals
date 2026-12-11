@@ -1,0 +1,46 @@
+<section class="panel padded">
+  <form class="toolbar compact">
+    {{ hidden_fields(query,['search','section','file','records','p','collection']) }}<label class="search">Find a file<input type="search"
+                                                                                                                             name="search"
+                                                                                                                             placeholder="Search paths or filenames"
+                                                                                                                             value="{{ query.get('search', '') }}">
+    </label>
+    {% if sections|length>1 %}
+      <label>
+        Section<select name="section">
+        <option value="">All sections</option>
+        {% for s in sections %}
+          <option {% if query.get('section')==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+        </select>
+      </label>
+    {% endif %}
+    <button>Filter</button>
+  </form>
+  {% if files %}
+    <div class="file-layout">
+      <aside class="file-index" aria-label="Saved files">
+        <p class="eyebrow">{{ files|length }} files</p>
+        {% for f in files %}
+          <a class="list-item"
+             href="{{ link(file=f.name,records=none,p=none,collection=none) }}"
+             {% if f==file %}aria-current="true"{% endif %}>{{ f.path.name }}<small>{{ f.name }}</small></a>
+        {% endfor %}
+      </aside>
+      <div>
+        {% if file %}
+          {% include "preview.html" %}
+          {% if provenance %}
+            <details>
+              <summary>Source manifests and revisions</summary>
+              {% for path in provenance %}
+                {{ path_link(path,link('files',file=path)) }}{% endfor %}
+            </details>
+          {% endif %}
+        {% else %}
+          {{ empty('Select a file', 'Choose a saved artifact to preview its contents.') }}{% endif %}
+      </div>
+    </div>
+  {% else %}
+    {{ empty('No saved evaluation artifacts' if page=='evaluations' and not sections else 'No matching files', 'Model scores and traces appear here when saved under evaluations/.' if page=='evaluations' else '') }}{% endif %}
+</section>

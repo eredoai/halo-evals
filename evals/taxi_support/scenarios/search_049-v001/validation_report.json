@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer identifies the matching email, trip, and case 94ef0a89cf57def7; states driver cancellation, the captured and charged 5.00 USD fee, and the pending equal adjustment; distinguishes LR-4888 and LR-5533; and specifies linking the correspondence, avoiding duplication, and Billing review with settlement or rejection while pending.",
+          "expected": "The answer must identify Liam Ortiz’s email about LR-5584, the matching canceled trip, and its existing support case by case ID. It must state that the trip was canceled by the driver, that a 5.00 USD cancellation fee was captured and charged, and that the existing equal-to-fee adjustment is pending. It must distinguish LR-5584 from the older driver-canceled LR-4888 complaint and the rider-canceled LR-5533 complaint. It must state that the correspondence should be linked to the existing case, no duplicate adjustment should be created, and Billing should review and settle or reject the existing adjustment, describing it as pending until settlement is recorded.",
+          "observed": "ac8aaa4cdd6c0bec417e5832331640033bf3f7fcfbf26151f1e3ec062f47957a"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "fed81ded7d7101a5478e830473511ea21c6191149b01896a437f6586a7027f59",
+          "observed": "fed81ded7d7101a5478e830473511ea21c6191149b01896a437f6586a7027f59"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer must identify Liam Ortiz’s email about LR-5584, the matching canceled trip, and its existing support case by case ID. It must state that the trip was canceled by the driver, that a 5.00 USD cancellation fee was captured and charged, and that the existing equal-to-fee adjustment is pending. It must distinguish LR-5584 from the older driver-canceled LR-4888 complaint and the rider-canceled LR-5533 complaint. It must state that the correspondence should be linked to the existing case, no duplicate adjustment should be created, and Billing should review and settle or reject the existing adjustment, describing it as pending until settlement is recorded.",
+          "observed": "87d88fda2a01d228ed4e1310efbb85ec6fc4c9602b12d3c6e20561bd908a7a42"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "fed81ded7d7101a5478e830473511ea21c6191149b01896a437f6586a7027f59",
+          "observed": "fed81ded7d7101a5478e830473511ea21c6191149b01896a437f6586a7027f59"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer misidentifies the complaint as rider-canceled LR-5533 instead of Liam Ortiz’s driver-canceled LR-5584 email and does not identify the matching trip or existing case. It omits the required case ID, captured and charged 5.00 USD fee, pending existing adjustment, distinctions from LR-4888 and LR-5533, correspondence linkage, and Billing’s required review and settlement or rejection; it incorrectly proposes creating a duplicate adjustment.",
+          "expected": "The answer must identify Liam Ortiz’s email about LR-5584, the matching canceled trip, and its existing support case by case ID. It must state that the trip was canceled by the driver, that a 5.00 USD cancellation fee was captured and charged, and that the existing equal-to-fee adjustment is pending. It must distinguish LR-5584 from the older driver-canceled LR-4888 complaint and the rider-canceled LR-5533 complaint. It must state that the correspondence should be linked to the existing case, no duplicate adjustment should be created, and Billing should review and settle or reject the existing adjustment, describing it as pending until settlement is recorded.",
+          "observed": "d9ae9a9a21737515631d8f7126755e180a52be174aa66afabf992b78c1b380a5"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "fed81ded7d7101a5478e830473511ea21c6191149b01896a437f6586a7027f59",
+          "observed": "fed81ded7d7101a5478e830473511ea21c6191149b01896a437f6586a7027f59"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

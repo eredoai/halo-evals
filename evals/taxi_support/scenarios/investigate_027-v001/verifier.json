@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "case_created_correctly",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity=a.entity AND b.id=a.id) AND json_extract(a.data,'$.rider_id')=(SELECT id FROM before_rows WHERE entity='riders' AND json_extract(data,'$.registered_email')='theo.walker@example.test') AND json_extract(a.data,'$.trip_id')=(SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5402') AND json_extract(a.data,'$.category')='lost_property' AND json_extract(a.data,'$.queue')='driver_operations' AND json_extract(a.data,'$.status')='open' AND instr(lower(json_extract(a.data,'$.issue_summary')),'blue umbrella')>0 AND instr(lower(json_extract(a.data,'$.issue_summary')),'east village')>0 AND instr(lower(json_extract(a.data,'$.issue_summary')),'tech park')>0 AND instr(lower(json_extract(a.data,'$.promised_next_action')),'driver operations')>0) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "operations_message_sent",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE json_extract(m.value,'$.channel_id')=(SELECT json_extract(c.value,'$.id') FROM before_apps b, json_each(json_extract(b.data,'$.channels')) c WHERE json_extract(c.value,'$.name')='driver-operations' LIMIT 1) AND instr(lower(json_extract(m.value,'$.text')),'lr-5402')>0 AND instr(lower(json_extract(m.value,'$.text')),'blue umbrella')>0 AND instr(lower(json_extract(m.value,'$.text')),'theo.walker@example.test')=0 AND NOT EXISTS (SELECT 1 FROM before_rows r WHERE r.entity='riders' AND instr(lower(json_extract(m.value,'$.text')),lower(json_extract(r.data,'$.registered_email')))>0) AND NOT EXISTS (SELECT 1 FROM before_rows d WHERE d.entity='drivers' AND instr(lower(json_extract(m.value,'$.text')),lower(json_extract(d.data,'$.internal_driver_reference')))>0) AND NOT EXISTS (SELECT 1 FROM before_apps b2, json_each(json_extract(b2.data,'$.messages')) old WHERE json_extract(old.value,'$.id')=json_extract(m.value,'$.id') AND json_extract(m.value,'$.id') IS NOT NULL)) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "correct_trip_and_rider_link",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity=a.entity AND b.id=a.id) AND json_extract(a.data,'$.rider_id')=(SELECT id FROM before_rows WHERE entity='riders' AND json_extract(data,'$.registered_email')='theo.walker@example.test') AND json_extract(a.data,'$.trip_id')=(SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5402')) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final response must identify Theo Walker as the rider and LR-5402 as the correctly matched East Village to Tech Park trip; explain that the evidence rules out an incorrect trip match and instead supports a missing Driver Operations relay at the time of the report; distinguish the original missing-relay report from the later existing Driver Operations message showing the item relay; cite the email, trip, existing case, missing-relay note, and operations-message evidence in equivalent wording; and state that the new case and notification were completed without exposing personal contact information.",
+      "evidence_sql": "SELECT (SELECT json_extract(data,'$.name') FROM before_rows WHERE entity='riders' AND json_extract(data,'$.registered_email')='theo.walker@example.test') AS rider_name, (SELECT json_extract(data,'$.registered_email') FROM before_rows WHERE entity='riders' AND json_extract(data,'$.registered_email')='theo.walker@example.test') AS rider_email, (SELECT json_object('receipt_reference',json_extract(data,'$.receipt_reference'),'pickup_area',json_extract(data,'$.pickup_area'),'dropoff_area',json_extract(data,'$.dropoff_area'),'pickup_time',json_extract(data,'$.pickup_time'),'rider_id',json_extract(data,'$.rider_id')) FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5402') AS trip, (SELECT json_object('id',id,'issue_summary',json_extract(data,'$.issue_summary'),'trip_id',json_extract(data,'$.trip_id'),'status',json_extract(data,'$.status')) FROM before_rows WHERE entity='support_cases' AND json_extract(data,'$.trip_id')=(SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5402') LIMIT 1) AS existing_case, (SELECT json_extract(m.value,'$.body_plain') FROM before_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE instr(lower(coalesce(json_extract(m.value,'$.body_plain'),json_extract(m.value,'$.text'))),'relay was not sent')>0 LIMIT 1) AS reported_missing_relay, (SELECT json_extract(m.value,'$.text') FROM before_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE instr(lower(json_extract(m.value,'$.text')),lower((SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5402'))) > 0 AND instr(lower(json_extract(m.value,'$.text')),'blue umbrella')>0 LIMIT 1) AS operations_evidence"
+    },
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": [
+      {
+        "channel_id": "C6088eee75f51ea3f",
+        "max_count": 1
+      }
+    ]
+  }
+}

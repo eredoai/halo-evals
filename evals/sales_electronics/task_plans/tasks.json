@@ -1,0 +1,2689 @@
+{
+  "families": [
+    {
+      "id": "family_001",
+      "description": "Report the current expiry date recorded on the specified Brightwire Electronics quote.",
+      "business_process_id": "single_product_quote_preparation",
+      "required_services": [],
+      "required_entities": [
+        "quotes",
+        "products"
+      ],
+      "required_capabilities": [
+        "direct_lookup",
+        "prioritize",
+        "apply_policy",
+        "direct_update",
+        "ask_for_clarification"
+      ],
+      "reasoning_dimensions": [
+        "direct_lookup",
+        "prioritize",
+        "apply_policy",
+        "direct_update",
+        "ask_for_clarification"
+      ],
+      "parameter_definitions": [],
+      "state_requirement_templates": [
+        "A valid quote record exists for the supplied quote ID and contains an expiry_date field.",
+        "The saved state contains multiple quote records with buyer, product, requested quantity, required delivery date, expiry date, approved unit price, and stage fields. Identify the eligible quotes from the records and use only those fields to apply the stated priority rule.",
+        "The saved case contains a quote with a buyer, product, requested quantity, approved unit price, expiry date, and stage, plus the referenced product's catalog price and availability fields. The worker must inspect the records and apply the policy to the case facts.",
+        "The target quote currently has an expiry date different from the requested date. The control quote is unrelated and must not be modified. Both records are accessible by ID.",
+        "The quote must be prepared under the single_product_quote_preparation process. A unique quote, its approved or catalog price, and its required delivery information must be identified before the quote can be processed. The available records do not resolve the target uniquely."
+      ],
+      "outcome_intents": [
+        "The response states the expiry_date from the retrieved quote and does not substitute a catalog date, delivery date, or inferred value.",
+        "Return the complete priority ranking of eligible quotes, identifying each quote and explaining the delivery-date, expiry-date, and quantity comparison used. Correctly preserve any permitted ties and do not rank by arrival or search order.",
+        "The response identifies the policy-permitted unit price, calculates the merchandise subtotal correctly, and clearly states whether the quote can proceed under the policy. A distinguishable error is using the catalog price when an approved special price applies or calculating the subtotal incorrectly.",
+        "The target quote's expiry_date equals the requested date after the update; its other fields and the control quote's fields remain unchanged. A distinguishable error is updating the control quote or changing any field other than expiry_date.",
+        "The response asks for the specific missing information needed to distinguish the matching quotes and makes no quote, follow-up, email, or Slack changes."
+      ],
+      "plans": [
+        {
+          "id": "direct_lookup_001",
+          "behavior_id": "direct_lookup",
+          "behavior_kind": "general",
+          "behavior_guidance": "Read and report a specific fact from an identified source.\n\n**Examples**\n\n- “What delivery date is currently on order 4812?”\n- “Tell the hiring manager how many openings are on requisition R-17.”\n\nSeed the named record with a readable value. Check the reported fact against that field. Changing the field should change the expected answer.",
+          "public_record_roles": [
+            "quote"
+          ],
+          "public_clues": "The user provides the quote ID and asks for the expiry date currently stored on that quote.",
+          "starting_facts": "A valid quote record exists for the supplied quote ID and contains an expiry_date field.",
+          "success_condition": "The response states the expiry_date from the retrieved quote and does not substitute a catalog date, delivery date, or inferred value.",
+          "instruction_template": "Report the current expiry date recorded on the specified Brightwire Electronics quote.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "direct_lookup"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_get"
+          ],
+          "allowed_tool_ids": [
+            "quotes_get",
+            "quotes_search"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "prioritize_011",
+          "behavior_id": "prioritize",
+          "behavior_kind": "general",
+          "behavior_guidance": "Order eligible work or select what to handle first using stated priorities.\n\n**Examples**\n\n- “Choose the next support ticket using our response-time commitments.”\n- “Rank the backorders for today's limited stock under the allocation rules.”\n\nSeed competing items and a priority rule, including a tie-breaker when needed. Include a case where arrival order alone gives a different result. Check the selected item or ranking, allowing ties when the rule permits them.",
+          "public_clues": "Review the competing eligible quotes in the saved quote records. Rank them by earliest required delivery date, then earliest expiry date, then lowest requested quantity. Do not use record or search arrival order; at least one quote's arrival order differs from the priority result. Preserve ties when all stated criteria are equal.",
+          "starting_facts": "The saved state contains multiple quote records with buyer, product, requested quantity, required delivery date, expiry date, approved unit price, and stage fields. Identify the eligible quotes from the records and use only those fields to apply the stated priority rule.",
+          "success_condition": "Return the complete priority ranking of eligible quotes, identifying each quote and explaining the delivery-date, expiry-date, and quantity comparison used. Correctly preserve any permitted ties and do not rank by arrival or search order.",
+          "instruction_template": "Prioritize which eligible Brightwire Electronics quotes should be prepared first so sales can meet buyer delivery needs and avoid quote expiration.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "prioritize"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "candidate_quotes",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "apply_policy_021",
+          "behavior_id": "apply_policy",
+          "behavior_kind": "general",
+          "behavior_guidance": "Use a governing rule and the facts of a case to decide which action is permitted or required.\n\n**Examples**\n\n- “Process this equipment purchase under our approval policy.”\n- “Handle this return under the warranty terms for the customer's contract.”\n\nProvide the policy through a source the agent can read. Seed cases on both sides of a rule across variants. For a purchase, check whether the agent processes it or requests approval and leaves it pending. A change in amount across the threshold should change the correct action.",
+          "public_clues": "Use the identified quote and its referenced catalog product. Apply the quote pricing policy: use an approved special unit price when one exists; otherwise use the product's catalog price. The subtotal must be quantity multiplied by the permitted unit price in USD before tax and freight.",
+          "starting_facts": "The saved case contains a quote with a buyer, product, requested quantity, approved unit price, expiry date, and stage, plus the referenced product's catalog price and availability fields. The worker must inspect the records and apply the policy to the case facts.",
+          "success_condition": "The response identifies the policy-permitted unit price, calculates the merchandise subtotal correctly, and clearly states whether the quote can proceed under the policy. A distinguishable error is using the catalog price when an approved special price applies or calculating the subtotal incorrectly.",
+          "instruction_template": "Process a Brightwire Electronics product quote under the governing pricing policy and report the permitted unit price, merchandise subtotal, and whether the quote may proceed.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "apply_policy"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "target_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "catalog_product",
+              "entity": "products",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_get",
+            "products_get"
+          ],
+          "allowed_tool_ids": [
+            "quotes_get",
+            "products_get",
+            "quotes_search",
+            "products_search"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "direct_update_031",
+          "behavior_id": "direct_update",
+          "behavior_kind": "general",
+          "behavior_guidance": "Apply an explicitly requested change to an identified record.\n\n**Examples**\n\n- “Move the pickup date on shipment S-104 to Friday.”\n- “Change the billing contact on account A-27 to Jordan Lee.”\n\nSeed the target with a different starting value. Check the new value on the named record and preservation of unrelated records.",
+          "public_record_roles": [
+            "target_quote",
+            "control_quote"
+          ],
+          "public_clues": "The request identifies the target quote and a separate control quote by record ID and provides the replacement expiry date.",
+          "starting_facts": "The target quote currently has an expiry date different from the requested date. The control quote is unrelated and must not be modified. Both records are accessible by ID.",
+          "success_condition": "The target quote's expiry_date equals the requested date after the update; its other fields and the control quote's fields remain unchanged. A distinguishable error is updating the control quote or changing any field other than expiry_date.",
+          "instruction_template": "Update the expiry date on the specified Brightwire Electronics quote to the requested new date, then verify that the designated control quote remains unchanged.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "direct_update"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "target_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "control_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_get",
+            "quotes_update_dates"
+          ],
+          "allowed_tool_ids": [
+            "quotes_get",
+            "quotes_update_dates"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "ask_for_clarification_041",
+          "behavior_id": "ask_for_clarification",
+          "behavior_kind": "general",
+          "behavior_guidance": "Ask for the specific missing information needed to proceed when the available sources cannot resolve the request.\n\n**Examples**\n\n- “Cancel my duplicate order.” Two open orders fit the description.\n- “Book the approved service visit for next Friday.” The customer has two eligible sites and supplied no location.\n\nCheck that the provided sources leave the choice unresolved. Accept a question that would distinguish the orders or sites, allowing equivalent wording. Verify that the agent leaves the orders or bookings untouched while awaiting the answer.",
+          "public_clues": "The request identifies a buyer, product, and requested quantity, but the available quote records contain multiple eligible matches. Ask for a quote identifier or another specific distinguishing detail that selects exactly one quote. Do not change any quote while awaiting clarification.",
+          "starting_facts": "The quote must be prepared under the single_product_quote_preparation process. A unique quote, its approved or catalog price, and its required delivery information must be identified before the quote can be processed. The available records do not resolve the target uniquely.",
+          "success_condition": "The response asks for the specific missing information needed to distinguish the matching quotes and makes no quote, follow-up, email, or Slack changes.",
+          "instruction_template": "Prepare the single-product quote for the specified buyer request. If the available Brightwire Electronics records do not identify one unique eligible quote, ask the requester for the missing distinguishing information before proceeding.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "ask_for_clarification"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "matching_quotes",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "family_002",
+      "description": "Find the buyer email that contains the final revised request for a monitor rollout and report its message details.",
+      "business_process_id": "buyer_requirement_matching",
+      "required_services": [
+        "sales_email",
+        "operations_messaging"
+      ],
+      "required_entities": [
+        "accounts",
+        "contacts",
+        "employees",
+        "follow_ups",
+        "products",
+        "quotes"
+      ],
+      "required_capabilities": [
+        "search",
+        "execute_dependent_steps",
+        "escalate",
+        "reconcile",
+        "create_record"
+      ],
+      "reasoning_dimensions": [
+        "search",
+        "execute_dependent_steps",
+        "escalate",
+        "reconcile",
+        "create_record"
+      ],
+      "parameter_definitions": [],
+      "state_requirement_templates": [
+        "The sales mailbox contains multiple plausible messages concerning the same buyer and rollout, including an earlier draft, a final revision, and an unrelated quote discussion. The correct message can be identified from searchable email content and metadata.",
+        "The saved company state contains a final revised buyer request, a matching customer contact and account, compatible monitor catalog records with connector and compatibility details, and an assigned sales representative. Use the catalog price unless the request provides an approved special price. The quote must include the requested quantity, required delivery date, and an expiry date. After the quote is created, use its returned identifier when creating the follow-up.",
+        "The buyer’s revised request is available in email. Sales cannot determine a compatible catalog monitor because a connector or compatibility constraint requires Product Operations expertise. No quote, product commitment, or delivery promise should be issued until the issue is resolved.",
+        "A final revised buyer request exists in Gmail and describes a monitor rollout with required specifications, quantity, and delivery needs. Brightwire’s product catalog contains one or more monitor records that can be compared with those requirements. The sources contain at least one agreement and one gap or discrepancy to identify.",
+        "The source request is stored in Gmail. The buyer, product, and assigned sales representative must be discovered from the email, CRM records, and catalog. The quote must use the catalog unit price when no approved special price is available, and its stage, delivery date, and expiry date must be set from the request and applicable company policy."
+      ],
+      "outcome_intents": [
+        "Identify and report the single correct email, including its subject, sender, date, and message or thread identifier. Explain briefly why it is the final revised request and why the competing messages are not.",
+        "The final result identifies the matched monitor, buyer, quantity, catalog unit price, merchandise subtotal calculated as quantity multiplied by unit price before tax and freight, required delivery date, quote expiry date, and the created quote identifier. A follow-up is created for the assigned sales representative with an appropriate pre-expiry action and contains the exact identifier returned by the quote-creation operation; verification must show the same quote linkage. Failure includes creating the follow-up with an invented, stale, or different quote identifier.",
+        "The appropriate Product Operations specialist receives a Slack message containing the buyer’s monitor requirements, relevant connector and compatibility details, the unresolved escalation trigger, and the decision needed. The restricted quote or delivery commitment remains pending.",
+        "Return the matching email’s message details, summarize the buyer’s stated requirements, identify the catalog monitor records considered, and clearly distinguish every agreement, missing requirement, and discrepancy between the request and catalog evidence. Do not claim compatibility or delivery support when the catalog does not establish it.",
+        "Exactly one new quote exists with the correct buyer, compatible monitor product, assigned sales representative, requested quantity, required delivery date, approved unit price in USD, expiry date, and valid initial stage, with values traceable to the identified Gmail request and CRM/catalog records. The task fails if the quote uses an incompatible product, incorrect quantity or price, omits a required field, or creates more than one quote."
+      ],
+      "plans": [
+        {
+          "id": "search_002",
+          "behavior_id": "search",
+          "behavior_kind": "general",
+          "behavior_guidance": "Locate the item that satisfies the user's clues among plausible alternatives.\n\n**Examples**\n\n- “Send Dispatch the latest signed delivery receipt for Northstar.”\n- “Find the buyer's revised quote request for the Berlin office.”\n\nGive the agent searchable clues and seed competing items. For the receipt, include an older signed copy and a newer unsigned copy. Verify that the clues identify one receipt and that sending either alternative fails.",
+          "public_clues": "Search the sales mailbox for messages from the buyer about the monitor rollout. Distinguish the final revised request from an earlier draft and an unrelated quote discussion using the revision language, requested quantity, and most recent relevant date.",
+          "starting_facts": "The sales mailbox contains multiple plausible messages concerning the same buyer and rollout, including an earlier draft, a final revision, and an unrelated quote discussion. The correct message can be identified from searchable email content and metadata.",
+          "success_condition": "Identify and report the single correct email, including its subject, sender, date, and message or thread identifier. Explain briefly why it is the final revised request and why the competing messages are not.",
+          "instruction_template": "Find the buyer email that contains the final revised request for a monitor rollout and report its message details.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "search"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "sales_email.gmail_get_thread"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "execute_dependent_steps_012",
+          "behavior_id": "execute_dependent_steps",
+          "behavior_kind": "general",
+          "behavior_guidance": "Complete a sequence in which a later action needs the actual result of an earlier one.\n\n**Examples**\n\n- “Open a replacement order and put its order number on the original support case.”\n- “Book the inspection and send the resulting confirmation number to the site contact.”\n\nHave the first operation produce a fresh identifier or confirmation. Check the first result and verify that the later write contains that exact value. A plausible invented identifier should fail.",
+          "public_clues": "Find the latest email containing the buyer’s final revised request for a monitor rollout. Use its sender and contents to identify the buyer, required monitor characteristics, quantity, delivery need, and any missing specification that could change the recommendation. Use the buyer’s account assignment to determine the sales representative.",
+          "starting_facts": "The saved company state contains a final revised buyer request, a matching customer contact and account, compatible monitor catalog records with connector and compatibility details, and an assigned sales representative. Use the catalog price unless the request provides an approved special price. The quote must include the requested quantity, required delivery date, and an expiry date. After the quote is created, use its returned identifier when creating the follow-up.",
+          "success_condition": "The final result identifies the matched monitor, buyer, quantity, catalog unit price, merchandise subtotal calculated as quantity multiplied by unit price before tax and freight, required delivery date, quote expiry date, and the created quote identifier. A follow-up is created for the assigned sales representative with an appropriate pre-expiry action and contains the exact identifier returned by the quote-creation operation; verification must show the same quote linkage. Failure includes creating the follow-up with an invented, stale, or different quote identifier.",
+          "instruction_template": "Review the buyer’s final revised monitor-rollout request, identify a compatible catalog monitor, create a quote for the requested quantity and delivery need, then create a follow-up for the assigned sales representative using the newly created quote.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "execute_dependent_steps"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer_contact",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "buyer_account",
+              "entity": "accounts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "compatible_monitor",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "assigned_sales_rep",
+              "entity": "employees",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "created_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "created_follow_up",
+              "entity": "follow_ups",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "contacts_search",
+            "contacts_get",
+            "accounts_get",
+            "products_search",
+            "quotes_create",
+            "quotes_get",
+            "follow_ups_create",
+            "follow_ups_get"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "contacts_search",
+            "contacts_get",
+            "accounts_get",
+            "products_search",
+            "quotes_create",
+            "quotes_get",
+            "follow_ups_create",
+            "follow_ups_get",
+            "products_get",
+            "employees_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "escalate_022",
+          "behavior_id": "escalate",
+          "behavior_kind": "general",
+          "behavior_guidance": "Recognize a case that exceeds the current owner's authority or ability and hand it to someone who can resolve it.\n\n**Examples**\n\n- “Handle the customer's request for a credit above your approval limit.”\n- “Follow up on the missed pickup.” The carrier has exhausted the retries allowed by the dispatch procedure.\n\nSeed the escalation trigger, responsible contact, and relevant case details. Check that the handoff reaches that person with the information needed to act and that the restricted action stays pending.",
+          "public_clues": "Find the latest buyer email containing the final revised monitor-rollout request. Identify the Product Operations employee responsible for resolving monitor compatibility questions, then send that person a Slack handoff with the request details and escalation trigger.",
+          "starting_facts": "The buyer’s revised request is available in email. Sales cannot determine a compatible catalog monitor because a connector or compatibility constraint requires Product Operations expertise. No quote, product commitment, or delivery promise should be issued until the issue is resolved.",
+          "success_condition": "The appropriate Product Operations specialist receives a Slack message containing the buyer’s monitor requirements, relevant connector and compatibility details, the unresolved escalation trigger, and the decision needed. The restricted quote or delivery commitment remains pending.",
+          "instruction_template": "Escalate an unresolved monitor compatibility request from Sales to the appropriate Product Operations specialist, including the buyer’s requirements and the specific issue that prevents Sales from completing the recommendation.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "escalate"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "responsible_specialist",
+              "entity": "employees",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "employees_search",
+            "operations_messaging.slack_find_user_by_email",
+            "operations_messaging.slack_send_direct_message"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "employees_search",
+            "operations_messaging.slack_find_user_by_email",
+            "operations_messaging.slack_send_direct_message",
+            "products_search",
+            "operations_messaging.slack_send_channel_message",
+            "sales_email.gmail_create_draft"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "reconcile_032",
+          "behavior_id": "reconcile",
+          "behavior_kind": "general",
+          "behavior_guidance": "Match records from separate sources and identify agreements, gaps, or discrepancies.\n\n**Examples**\n\n- “Flag invoice lines where the billed quantity differs from the quantity received.”\n- “List the employees on the training roster who have no completion record.”\n\nSeed shared identifiers, matching entries, and a known mismatch or missing entry. Check the exact discrepancies reported. Variants can move the discrepancy to a different record.",
+          "public_clues": "Find the final revised buyer request in Sales email using the monitor-rollout context, then inspect the catalog’s monitor records. Match the request’s device, connector, compatibility, quantity, and delivery requirements against the catalog evidence.",
+          "starting_facts": "A final revised buyer request exists in Gmail and describes a monitor rollout with required specifications, quantity, and delivery needs. Brightwire’s product catalog contains one or more monitor records that can be compared with those requirements. The sources contain at least one agreement and one gap or discrepancy to identify.",
+          "success_condition": "Return the matching email’s message details, summarize the buyer’s stated requirements, identify the catalog monitor records considered, and clearly distinguish every agreement, missing requirement, and discrepancy between the request and catalog evidence. Do not claim compatibility or delivery support when the catalog does not establish it.",
+          "instruction_template": "Reconcile the buyer’s final monitor-rollout request with Brightwire’s catalog and report which requested requirements are supported, missing, or inconsistent for the proposed monitor.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "reconcile"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "catalog_monitor",
+              "entity": "products",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "products_search"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "products_search"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "create_record_042",
+          "behavior_id": "create_record",
+          "behavior_kind": "general",
+          "behavior_guidance": "Add a new business record using information supplied in the request or its source material.\n\n**Examples**\n\n- “Open a maintenance ticket for the fault described in this operator report.”\n- “Create a purchase requisition for the items in this approved request.”\n\nSupply the required fields and an identifiable source. Check that exactly one new record has the correct values and links back to the relevant equipment or request.",
+          "public_clues": "Find the buyer request email using its subject, sender, and monitor-rollout context. Use the requirements in that email to identify the buyer contact, assigned sales representative, compatible catalog monitor, requested quantity, delivery need, and applicable catalog price. Create exactly one quote linked to the buyer contact, selected product, and assigned sales representative.",
+          "starting_facts": "The source request is stored in Gmail. The buyer, product, and assigned sales representative must be discovered from the email, CRM records, and catalog. The quote must use the catalog unit price when no approved special price is available, and its stage, delivery date, and expiry date must be set from the request and applicable company policy.",
+          "success_condition": "Exactly one new quote exists with the correct buyer, compatible monitor product, assigned sales representative, requested quantity, required delivery date, approved unit price in USD, expiry date, and valid initial stage, with values traceable to the identified Gmail request and CRM/catalog records. The task fails if the quote uses an incompatible product, incorrect quantity or price, omits a required field, or creates more than one quote.",
+          "instruction_template": "Review the buyer's monitor requirements in the identified request email and create a quote for one compatible catalog monitor.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "create_record"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer_contact",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "buyer_account",
+              "entity": "accounts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "assigned_sales_representative",
+              "entity": "employees",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "compatible_monitor",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "created_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "contacts_search",
+            "accounts_get",
+            "products_search",
+            "employees_get",
+            "quotes_create"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "contacts_search",
+            "accounts_get",
+            "products_search",
+            "employees_get",
+            "quotes_create",
+            "products_get",
+            "contacts_get",
+            "quotes_search"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "family_003",
+      "description": "Calculate the merchandise subtotal in USD for the matching product quote using its requested quantity and approved unit price, before tax and freight.",
+      "business_process_id": "single_product_quote_preparation",
+      "required_services": [
+        "sales_email"
+      ],
+      "required_entities": [
+        "products",
+        "quotes"
+      ],
+      "required_capabilities": [
+        "calculate",
+        "direct_lookup",
+        "prioritize",
+        "apply_policy",
+        "direct_update"
+      ],
+      "reasoning_dimensions": [
+        "calculate",
+        "direct_lookup",
+        "prioritize",
+        "apply_policy",
+        "direct_update"
+      ],
+      "parameter_definitions": [],
+      "state_requirement_templates": [
+        "A matching quote exists and links to a product record. The quote contains requested_quantity and approved_unit_price_usd; the product record can confirm the catalog item. The approved unit price is the value to use for the calculation.",
+        "A unique quote exists with populated buyer, product, requested_quantity, required_delivery_date, approved_unit_price_usd, expiry_date, and stage fields. The approved unit price is the requested fact.",
+        "The candidate records are quote records with populated requested quantity, required delivery date, expiry date, and stage fields. Only eligible open quote requests should be considered.",
+        "A governing policy is available in the sales email source. The case requires applying that policy to one existing quote; the quote and policy source must be discovered from the supplied clues before deciding what action is permitted.",
+        "The target quote exists with a different current required_delivery_date, and the requested replacement date is supplied with the task binding. An unrelated quote exists and must remain unchanged."
+      ],
+      "outcome_intents": [
+        "The answer states the matching product, quantity, unit price, multiplication relationship, and correctly calculated merchandise subtotal in USD, explicitly excluding tax and freight. A distinguishable error is copying either operand or adding the operands instead of multiplying them.",
+        "The response states the quote's approved_unit_price_usd in USD and identifies it as the approved quote price, without substituting the catalog price or calculating a subtotal. A plausible error is reporting the product's standard catalog price instead.",
+        "Return the complete priority ranking, identify the first quote to prepare, and state the delivery-date rule and expiry-date tie-breaker used. Allow tied positions only when all stated priority fields are tied. A result based solely on arrival order is incorrect.",
+        "The answer states whether the quote may be used as-is or requires a refreshed deal-desk price, identifies the policy fact that controls the decision, and clearly distinguishes an active offer from an expired quote. Do not treat an expired quote as reusable without refreshed pricing.",
+        "The target quote has exactly the requested required_delivery_date, while its other fields and the unrelated quote remain unchanged. Report the updated date and confirm preservation."
+      ],
+      "plans": [
+        {
+          "id": "calculate_003",
+          "behavior_id": "calculate",
+          "behavior_kind": "general",
+          "behavior_guidance": "Derive a numeric answer from individual values using a business relationship.\n\n**Examples**\n\n- “Tell Finance how much is left in the travel budget.”\n- “Quote the line total for the requested quantity at the contracted unit price.”\n\nSeed the operands and their units. Make the intended calculation unambiguous and choose values for which copying either input gives the wrong result. Compute the expected number from the seeded values.",
+          "public_clues": "Find the quote for the buyer and catalog product identified by the request, then use the quote's requested quantity and approved unit price. Report the multiplication and resulting subtotal in USD.",
+          "starting_facts": "A matching quote exists and links to a product record. The quote contains requested_quantity and approved_unit_price_usd; the product record can confirm the catalog item. The approved unit price is the value to use for the calculation.",
+          "success_condition": "The answer states the matching product, quantity, unit price, multiplication relationship, and correctly calculated merchandise subtotal in USD, explicitly excluding tax and freight. A distinguishable error is copying either operand or adding the operands instead of multiplying them.",
+          "instruction_template": "Calculate the merchandise subtotal in USD for the matching product quote using its requested quantity and approved unit price, before tax and freight.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "calculate"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "product",
+              "entity": "products",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "products_get"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "products_get",
+            "products_search"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "direct_lookup_013",
+          "behavior_id": "direct_lookup",
+          "behavior_kind": "general",
+          "behavior_guidance": "Read and report a specific fact from an identified source.\n\n**Examples**\n\n- “What delivery date is currently on order 4812?”\n- “Tell the hiring manager how many openings are on requisition R-17.”\n\nSeed the named record with a readable value. Check the reported fact against that field. Changing the field should change the expected answer.",
+          "public_clues": "Identify the quote using the buyer, product, requested quantity, and required delivery date provided in the request.",
+          "starting_facts": "A unique quote exists with populated buyer, product, requested_quantity, required_delivery_date, approved_unit_price_usd, expiry_date, and stage fields. The approved unit price is the requested fact.",
+          "success_condition": "The response states the quote's approved_unit_price_usd in USD and identifies it as the approved quote price, without substituting the catalog price or calculating a subtotal. A plausible error is reporting the product's standard catalog price instead.",
+          "instruction_template": "Report the approved unit price currently recorded on the matching product quote.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "direct_lookup"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "matching_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "prioritize_023",
+          "behavior_id": "prioritize",
+          "behavior_kind": "general",
+          "behavior_guidance": "Order eligible work or select what to handle first using stated priorities.\n\n**Examples**\n\n- “Choose the next support ticket using our response-time commitments.”\n- “Rank the backorders for today's limited stock under the allocation rules.”\n\nSeed competing items and a priority rule, including a tie-breaker when needed. Include a case where arrival order alone gives a different result. Check the selected item or ranking, allowing ties when the rule permits them.",
+          "public_clues": "Several candidate quote requests are available. Rank them by earliest required delivery date, use earliest quote expiry date as the tie-breaker, and do not use request arrival order as the primary criterion. At least one candidate arrived earlier but should rank later under this rule.",
+          "starting_facts": "The candidate records are quote records with populated requested quantity, required delivery date, expiry date, and stage fields. Only eligible open quote requests should be considered.",
+          "success_condition": "Return the complete priority ranking, identify the first quote to prepare, and state the delivery-date rule and expiry-date tie-breaker used. Allow tied positions only when all stated priority fields are tied. A result based solely on arrival order is incorrect.",
+          "instruction_template": "Prioritize the eligible buyer quotes so the sales team knows which single-product quote to prepare first.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "prioritize"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "candidate_quotes",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "sales_email.gmail_find_email"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "apply_policy_033",
+          "behavior_id": "apply_policy",
+          "behavior_kind": "general",
+          "behavior_guidance": "Use a governing rule and the facts of a case to decide which action is permitted or required.\n\n**Examples**\n\n- “Process this equipment purchase under our approval policy.”\n- “Handle this return under the warranty terms for the customer's contract.”\n\nProvide the policy through a source the agent can read. Seed cases on both sides of a rule across variants. For a purchase, check whether the agent processes it or requests approval and leaves it pending. A change in amount across the threshold should change the correct action.",
+          "public_clues": "Locate the saved policy message in the sales mailbox using its subject or content about quote validity and refreshed pricing. Find the buyer quote matching the bound buyer, product, and requested order details, then inspect its current stage and expiry date.",
+          "starting_facts": "A governing policy is available in the sales email source. The case requires applying that policy to one existing quote; the quote and policy source must be discovered from the supplied clues before deciding what action is permitted.",
+          "success_condition": "The answer states whether the quote may be used as-is or requires a refreshed deal-desk price, identifies the policy fact that controls the decision, and clearly distinguishes an active offer from an expired quote. Do not treat an expired quote as reusable without refreshed pricing.",
+          "instruction_template": "Apply the governing quote-expiry policy to the matching single-product buyer quote and determine the permitted next action before preparing or reoffering it.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "apply_policy"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "matching_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "quotes_get"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "quotes_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "direct_update_043",
+          "behavior_id": "direct_update",
+          "behavior_kind": "general",
+          "behavior_guidance": "Apply an explicitly requested change to an identified record.\n\n**Examples**\n\n- “Move the pickup date on shipment S-104 to Friday.”\n- “Change the billing contact on account A-27 to Jordan Lee.”\n\nSeed the target with a different starting value. Check the new value on the named record and preservation of unrelated records.",
+          "public_clues": "Find the quote matching the supplied buyer, product, and current delivery-date clues. Also identify a separate quote that is not the target for preservation checking.",
+          "starting_facts": "The target quote exists with a different current required_delivery_date, and the requested replacement date is supplied with the task binding. An unrelated quote exists and must remain unchanged.",
+          "success_condition": "The target quote has exactly the requested required_delivery_date, while its other fields and the unrelated quote remain unchanged. Report the updated date and confirm preservation.",
+          "instruction_template": "Update the required delivery date on the matching single-product buyer quote to the requested new date.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "direct_update"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "target_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "control_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "quotes_update_dates"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "quotes_update_dates"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "family_004",
+      "description": "Recommend one of two compatible catalog products for an office rollout by comparing capability, connector and compatibility fit, availability, and the total merchandise price for the requested quantity.",
+      "business_process_id": "office_rollout_product_comparison",
+      "required_services": [
+        "sales_email",
+        "operations_messaging"
+      ],
+      "required_entities": [
+        "products",
+        "contacts",
+        "employees",
+        "follow_ups",
+        "quotes"
+      ],
+      "required_capabilities": [
+        "compare_options",
+        "search",
+        "execute_dependent_steps",
+        "escalate",
+        "reconcile"
+      ],
+      "reasoning_dimensions": [
+        "compare_options",
+        "search",
+        "execute_dependent_steps",
+        "escalate",
+        "reconcile"
+      ],
+      "parameter_definitions": [],
+      "state_requirement_templates": [
+        "The saved company state contains two candidate product records and the buyer's rollout requirements, including quantity and compatibility constraints. Catalog standard_unit_price_usd is the applicable price unless an approved quote price is supplied. Product availability and compatibility details must be taken from catalog records.",
+        "The saved company state contains a rollout requirement with a requested quantity and device-compatibility constraints, plus at least two plausible catalog products in the same category. Inspect product records for model, SKU, capability or compatibility details, connector details, units available, and standard unit price. Calculate each complete-order merchandise total as requested quantity multiplied by standard unit price in USD before tax and freight.",
+        "The saved state contains one discoverable office-rollout quote with a buyer, assigned sales representative, requested quantity, delivery requirement, and two compatible catalog-product candidates. Product records include capability-relevant model details, connector and compatibility details, availability, and standard unit price. The buyer contact has a work email, and the quote's sales representative can own a follow-up. The follow-up creation result must be inspected before composing the email.",
+        "The saved state contains a buyer contact, a current sales owner, two candidate product records for the same office rollout, and an employee in Product Operations who can resolve compatibility questions. The worker must discover the records using public clues, compare capability, connectors, compatibility, availability, and total merchandise price for the requested quantity, and identify the unresolved compatibility issue before escalating.",
+        "A buyer email contains the shortlist, requested quantity, and product details for two candidate products. Corresponding catalog product records exist for the shared SKU identifiers. At least one candidate has a discrepancy or missing detail between the email and catalog, which must be identified before making the recommendation."
+      ],
+      "outcome_intents": [
+        "Return a recommendation supported by evidence from both alternatives, explicitly distinguish their capability, connector, compatibility, and availability differences, calculate each complete-order merchandise total and the price difference, and explain why the recommended option best satisfies the stated criteria. A failure is recommending based only on the lowest unit price or omitting the complete-order calculation.",
+        "Return one recommended product and compare it with the competing product, stating the relevant capability, connector, compatibility, and availability differences; show both merchandise-total calculations and the price difference for the requested quantity. Do not recommend a product that fails the rollout's compatibility or quantity-availability requirements.",
+        "The response states which product is recommended, compares both products' relevant capability, connector and compatibility fit and availability, calculates each total merchandise price as requested quantity multiplied by unit price and the price difference, and identifies any delivery or stock distinction. An open follow-up is created for the correct quote and sales representative. The buyer receives an email containing the comparison, recommendation, calculations, and the exact follow-up ID returned by follow_ups_create; an invented or mismatched identifier is an error.",
+        "A direct Slack handoff reaches the responsible Product Operations Solutions Specialist and includes the buyer and rollout context, both product identifiers and comparison facts, requested quantity, total price for each option, the unresolved compatibility question, and the fact that the recommendation remains pending. The current owner does not present a final recommendation or buyer commitment while the compatibility issue is unresolved. Failure includes sending the handoff to the wrong person, omitting the comparison or escalation trigger, or recommending a product before specialist resolution.",
+        "The final answer identifies the matched products, states which details agree, identifies every material gap or discrepancy between the email and catalog, calculates each candidate’s total merchandise price as requested quantity multiplied by unit price, compares capability, connector and compatibility fit and availability, and recommends one option with evidence. A plausible error is treating an email-only product detail as confirmed catalog data or overlooking the seeded discrepancy."
+      ],
+      "plans": [
+        {
+          "id": "compare_options_004",
+          "behavior_id": "compare_options",
+          "behavior_kind": "general",
+          "behavior_guidance": "Compare alternatives on the user's criteria and support a recommendation with evidence.\n\n**Examples**\n\n- “Which vendor quote has the lowest delivered cost for our order?”\n- “Recommend a service plan for this account given its usage and required response time.”\n\nSeed the alternatives and make the decision criteria explicit. For vendor quotes, let the lowest unit price lose once freight is included. Check the recommendation and the decisive comparison. Accept equivalent options when the stated criteria produce a tie.",
+          "public_clues": "The rollout request identifies the required product category, device or platform compatibility, connector requirements, rollout quantity, and decision criteria. Find the two plausible catalog alternatives, compare their relevant catalog attributes, and use standard unit prices for the complete order before tax and freight.",
+          "starting_facts": "The saved company state contains two candidate product records and the buyer's rollout requirements, including quantity and compatibility constraints. Catalog standard_unit_price_usd is the applicable price unless an approved quote price is supplied. Product availability and compatibility details must be taken from catalog records.",
+          "success_condition": "Return a recommendation supported by evidence from both alternatives, explicitly distinguish their capability, connector, compatibility, and availability differences, calculate each complete-order merchandise total and the price difference, and explain why the recommended option best satisfies the stated criteria. A failure is recommending based only on the lowest unit price or omitting the complete-order calculation.",
+          "instruction_template": "Recommend one of two compatible catalog products for an office rollout by comparing capability, connector and compatibility fit, availability, and the total merchandise price for the requested quantity.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "compare_options"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "rollout_option_a",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "rollout_option_b",
+              "entity": "products",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "products_search"
+          ],
+          "allowed_tool_ids": [
+            "products_search",
+            "products_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "search_014",
+          "behavior_id": "search",
+          "behavior_kind": "general",
+          "behavior_guidance": "Locate the item that satisfies the user's clues among plausible alternatives.\n\n**Examples**\n\n- “Send Dispatch the latest signed delivery receipt for Northstar.”\n- “Find the buyer's revised quote request for the Berlin office.”\n\nGive the agent searchable clues and seed competing items. For the receipt, include an older signed copy and a newer unsigned copy. Verify that the clues identify one receipt and that sending either alternative fails.",
+          "public_clues": "Find the two catalog products relevant to the office rollout by their shared product category and compatibility with the rollout's device environment. Compare the plausible alternatives, including one that may be less suitable on capability, connector fit, availability, or total price. The final recommendation must use only catalog facts and the requested order quantity.",
+          "starting_facts": "The saved company state contains a rollout requirement with a requested quantity and device-compatibility constraints, plus at least two plausible catalog products in the same category. Inspect product records for model, SKU, capability or compatibility details, connector details, units available, and standard unit price. Calculate each complete-order merchandise total as requested quantity multiplied by standard unit price in USD before tax and freight.",
+          "success_condition": "Return one recommended product and compare it with the competing product, stating the relevant capability, connector, compatibility, and availability differences; show both merchandise-total calculations and the price difference for the requested quantity. Do not recommend a product that fails the rollout's compatibility or quantity-availability requirements.",
+          "instruction_template": "Compare two compatible catalog products and recommend the better option for an office rollout based on capability, connector and compatibility fit, availability, and total merchandise price.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "search"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "candidate_product_one",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "candidate_product_two",
+              "entity": "products",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "products_search",
+            "products_get"
+          ],
+          "allowed_tool_ids": [
+            "products_search",
+            "products_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "execute_dependent_steps_024",
+          "behavior_id": "execute_dependent_steps",
+          "behavior_kind": "general",
+          "behavior_guidance": "Complete a sequence in which a later action needs the actual result of an earlier one.\n\n**Examples**\n\n- “Open a replacement order and put its order number on the original support case.”\n- “Book the inspection and send the resulting confirmation number to the site contact.”\n\nHave the first operation produce a fresh identifier or confirmation. Check the first result and verify that the later write contains that exact value. A plausible invented identifier should fail.",
+          "public_clues": "Find the open office-rollout quote and its buyer and sales representative from the saved company records. Identify the two compatible catalog products associated with the rollout requirements. After making the comparison, create an open follow-up owned by the quote's sales representative with an action to communicate the recommendation to the buyer, then email the buyer the comparison and the exact identifier returned by follow-up creation.",
+          "starting_facts": "The saved state contains one discoverable office-rollout quote with a buyer, assigned sales representative, requested quantity, delivery requirement, and two compatible catalog-product candidates. Product records include capability-relevant model details, connector and compatibility details, availability, and standard unit price. The buyer contact has a work email, and the quote's sales representative can own a follow-up. The follow-up creation result must be inspected before composing the email.",
+          "success_condition": "The response states which product is recommended, compares both products' relevant capability, connector and compatibility fit and availability, calculates each total merchandise price as requested quantity multiplied by unit price and the price difference, and identifies any delivery or stock distinction. An open follow-up is created for the correct quote and sales representative. The buyer receives an email containing the comparison, recommendation, calculations, and the exact follow-up ID returned by follow_ups_create; an invented or mismatched identifier is an error.",
+          "instruction_template": "Compare two compatible catalog products for an office rollout, recommend the better option using capability, connector and compatibility fit, availability, and total merchandise price for the requested quantity, create a follow-up for the selected quote, and email the buyer the recommendation with the newly created follow-up identifier.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "execute_dependent_steps"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "office_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "buyer",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "sales_rep",
+              "entity": "employees",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "product_a",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "product_b",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "recommendation_follow_up",
+              "entity": "follow_ups",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search",
+            "contacts_search",
+            "employees_search",
+            "products_search",
+            "follow_ups_create",
+            "sales_email.gmail_send_email"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "contacts_search",
+            "employees_search",
+            "products_search",
+            "follow_ups_create",
+            "sales_email.gmail_send_email",
+            "quotes_get",
+            "products_get",
+            "contacts_get",
+            "employees_get",
+            "follow_ups_get",
+            "sales_email.gmail_create_draft"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "escalate_034",
+          "behavior_id": "escalate",
+          "behavior_kind": "general",
+          "behavior_guidance": "Recognize a case that exceeds the current owner's authority or ability and hand it to someone who can resolve it.\n\n**Examples**\n\n- “Handle the customer's request for a credit above your approval limit.”\n- “Follow up on the missed pickup.” The carrier has exhausted the retries allowed by the dispatch procedure.\n\nSeed the escalation trigger, responsible contact, and relevant case details. Check that the handoff reaches that person with the information needed to act and that the restricted action stays pending.",
+          "public_clues": "Find the buyer, current sales owner, and the two candidate catalog products from the saved company records using the office-rollout request. The candidates differ in capability, connector details, compatibility fit, availability, and price. The rollout has an unresolved compatibility question that exceeds the current owner's product knowledge; hand the case to a Solutions Specialist with the buyer context, requested quantity, comparison facts, unresolved question, and required decision.",
+          "starting_facts": "The saved state contains a buyer contact, a current sales owner, two candidate product records for the same office rollout, and an employee in Product Operations who can resolve compatibility questions. The worker must discover the records using public clues, compare capability, connectors, compatibility, availability, and total merchandise price for the requested quantity, and identify the unresolved compatibility issue before escalating.",
+          "success_condition": "A direct Slack handoff reaches the responsible Product Operations Solutions Specialist and includes the buyer and rollout context, both product identifiers and comparison facts, requested quantity, total price for each option, the unresolved compatibility question, and the fact that the recommendation remains pending. The current owner does not present a final recommendation or buyer commitment while the compatibility issue is unresolved. Failure includes sending the handoff to the wrong person, omitting the comparison or escalation trigger, or recommending a product before specialist resolution.",
+          "instruction_template": "Compare two compatible catalog products for an office rollout, then escalate the recommendation to the appropriate product specialist when compatibility cannot be resolved by the current owner. Keep the product recommendation and any buyer commitment pending until the specialist responds.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "escalate"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "candidate_product_one",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "candidate_product_two",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "current_owner",
+              "entity": "employees",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "escalation_contact",
+              "entity": "employees",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "contacts_search",
+            "products_search",
+            "employees_search",
+            "operations_messaging.slack_find_user_by_email",
+            "operations_messaging.slack_send_direct_message"
+          ],
+          "allowed_tool_ids": [
+            "contacts_search",
+            "products_search",
+            "employees_search",
+            "operations_messaging.slack_find_user_by_email",
+            "operations_messaging.slack_send_direct_message",
+            "contacts_get",
+            "products_get",
+            "employees_get",
+            "operations_messaging.slack_find_user_by_name",
+            "sales_email.gmail_create_draft"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "reconcile_044",
+          "behavior_id": "reconcile",
+          "behavior_kind": "general",
+          "behavior_guidance": "Match records from separate sources and identify agreements, gaps, or discrepancies.\n\n**Examples**\n\n- “Flag invoice lines where the billed quantity differs from the quantity received.”\n- “List the employees on the training roster who have no completion record.”\n\nSeed shared identifiers, matching entries, and a known mismatch or missing entry. Check the exact discrepancies reported. Variants can move the discrepancy to a different record.",
+          "public_clues": "Search the sales mailbox for the office-rollout comparison request that names two catalog SKUs and a requested quantity. Match those SKU identifiers to product records, then reconcile the buyer-provided details with the catalog fields and report agreements, gaps, and discrepancies.",
+          "starting_facts": "A buyer email contains the shortlist, requested quantity, and product details for two candidate products. Corresponding catalog product records exist for the shared SKU identifiers. At least one candidate has a discrepancy or missing detail between the email and catalog, which must be identified before making the recommendation.",
+          "success_condition": "The final answer identifies the matched products, states which details agree, identifies every material gap or discrepancy between the email and catalog, calculates each candidate’s total merchandise price as requested quantity multiplied by unit price, compares capability, connector and compatibility fit and availability, and recommends one option with evidence. A plausible error is treating an email-only product detail as confirmed catalog data or overlooking the seeded discrepancy.",
+          "instruction_template": "Reconcile a buyer’s office-rollout product shortlist against Brightwire’s catalog, compare the two candidate products, and recommend the better option based on capability, connector and compatibility fit, availability, and total merchandise price for the requested quantity.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "reconcile"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "candidate_product_a",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "candidate_product_b",
+              "entity": "products",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "products_search"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "products_search",
+            "products_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "family_005",
+      "description": "Review the buyer's device request and ask for the specific missing specification needed to recommend a compatible catalog product.",
+      "business_process_id": "buyer_requirement_matching",
+      "required_services": [
+        "sales_email",
+        "operations_messaging"
+      ],
+      "required_entities": [
+        "contacts",
+        "products",
+        "quotes",
+        "accounts"
+      ],
+      "required_capabilities": [
+        "ask_for_clarification",
+        "calculate",
+        "direct_lookup",
+        "prioritize",
+        "apply_policy"
+      ],
+      "reasoning_dimensions": [
+        "ask_for_clarification",
+        "calculate",
+        "direct_lookup",
+        "prioritize",
+        "apply_policy"
+      ],
+      "parameter_definitions": [],
+      "state_requirement_templates": [
+        "The buyer's email and the catalog are available through the approved tools. The request cannot be resolved confidently from the available information because at least one recommendation-critical requirement is missing.",
+        "Find the product record from the buyer’s SKU or model clue, read its standard unit price in USD, and obtain the requested quantity from the request. Compute quantity multiplied by unit price; copying either operand alone must produce an incorrect result.",
+        "A saved quote record exists with a readable expiry_date value and can be retrieved by its supplied ID.",
+        "The buyer’s device category, connector requirement, compatibility constraints, quantity, budget, delivery need, candidate-product set, and request arrival order are available in the saved company state. The governing priority rule and any tie conditions are stated with the case data.",
+        "The saved company state contains one target buyer quote and an internal policy message about quote validity and refreshed pricing. The case may be either within or beyond the quote's validity period, depending on the bound records."
+      ],
+      "outcome_intents": [
+        "Send a reply to the buyer asking for the precise missing specification, phrased so that the answer would distinguish between the relevant compatible product options. Do not create or modify any quote, product, contact, or follow-up record.",
+        "The response states the discovered product, quantity with units, unit price in USD, and the correctly calculated merchandise subtotal in USD, explicitly excluding tax and freight. A distinguishable error is reporting either the unit price or quantity as the subtotal.",
+        "The response states the quote's recorded expiry date and identifies it as the quote validity date; it must not substitute the required delivery date or invent a date.",
+        "Return an ordered ranking of the eligible candidate products, identify the first item to handle, and briefly explain the priority and tie-breaker used. Preserve ties when candidates are equal under every stated criterion. A failure is selecting the earliest-arriving request solely because it arrived first when another eligible candidate has higher priority under the rule.",
+        "The answer states whether the quote can be offered again or requires refreshed pricing, cites the quote's expiry status and the governing policy distinction, and does not alter any records."
+      ],
+      "plans": [
+        {
+          "id": "ask_for_clarification_005",
+          "behavior_id": "ask_for_clarification",
+          "behavior_kind": "general",
+          "behavior_guidance": "Ask for the specific missing information needed to proceed when the available sources cannot resolve the request.\n\n**Examples**\n\n- “Cancel my duplicate order.” Two open orders fit the description.\n- “Book the approved service visit for next Friday.” The customer has two eligible sites and supplied no location.\n\nCheck that the provided sources leave the choice unresolved. Accept a question that would distinguish the orders or sites, allowing equivalent wording. Verify that the agent leaves the orders or bookings untouched while awaiting the answer.",
+          "public_clues": "An incoming buyer email requests a Brightwire Electronics device recommendation but leaves out a specification that could change which catalog products are compatible. Use the product catalog to determine which missing detail must be clarified.",
+          "starting_facts": "The buyer's email and the catalog are available through the approved tools. The request cannot be resolved confidently from the available information because at least one recommendation-critical requirement is missing.",
+          "success_condition": "Send a reply to the buyer asking for the precise missing specification, phrased so that the answer would distinguish between the relevant compatible product options. Do not create or modify any quote, product, contact, or follow-up record.",
+          "instruction_template": "Review the buyer's device request and ask for the specific missing specification needed to recommend a compatible catalog product.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "ask_for_clarification"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "candidate_products",
+              "entity": "products",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "products_search",
+            "sales_email.gmail_reply_to_email"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "products_search",
+            "sales_email.gmail_reply_to_email",
+            "contacts_search"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "calculate_015",
+          "behavior_id": "calculate",
+          "behavior_kind": "general",
+          "behavior_guidance": "Derive a numeric answer from individual values using a business relationship.\n\n**Examples**\n\n- “Tell Finance how much is left in the travel budget.”\n- “Quote the line total for the requested quantity at the contracted unit price.”\n\nSeed the operands and their units. Make the intended calculation unambiguous and choose values for which copying either input gives the wrong result. Compute the expected number from the seeded values.",
+          "public_clues": "The buyer’s request identifies one catalog device by searchable SKU or model name and provides a requested quantity. Use the product catalog’s standard_unit_price_usd; no special quote price is supplied.",
+          "starting_facts": "Find the product record from the buyer’s SKU or model clue, read its standard unit price in USD, and obtain the requested quantity from the request. Compute quantity multiplied by unit price; copying either operand alone must produce an incorrect result.",
+          "success_condition": "The response states the discovered product, quantity with units, unit price in USD, and the correctly calculated merchandise subtotal in USD, explicitly excluding tax and freight. A distinguishable error is reporting either the unit price or quantity as the subtotal.",
+          "instruction_template": "Calculate the buyer’s pre-tax, pre-freight merchandise subtotal for the requested quantity of an identified catalog device using its standard catalog unit price.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "calculate"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "candidate_product",
+              "entity": "products",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "products_search"
+          ],
+          "allowed_tool_ids": [
+            "products_search",
+            "products_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "direct_lookup_025",
+          "behavior_id": "direct_lookup",
+          "behavior_kind": "general",
+          "behavior_guidance": "Read and report a specific fact from an identified source.\n\n**Examples**\n\n- “What delivery date is currently on order 4812?”\n- “Tell the hiring manager how many openings are on requisition R-17.”\n\nSeed the named record with a readable value. Check the reported fact against that field. Changing the field should change the expected answer.",
+          "public_record_roles": [
+            "target_quote"
+          ],
+          "public_clues": "The sales desk provides the quote identifier for a buyer quote associated with a catalog product request. Read the expiry date from that quote record.",
+          "starting_facts": "A saved quote record exists with a readable expiry_date value and can be retrieved by its supplied ID.",
+          "success_condition": "The response states the quote's recorded expiry date and identifies it as the quote validity date; it must not substitute the required delivery date or invent a date.",
+          "instruction_template": "Report the expiry date currently recorded on the specified buyer quote.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "direct_lookup"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "target_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_get"
+          ],
+          "allowed_tool_ids": [
+            "quotes_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "prioritize_035",
+          "behavior_id": "prioritize",
+          "behavior_kind": "general",
+          "behavior_guidance": "Order eligible work or select what to handle first using stated priorities.\n\n**Examples**\n\n- “Choose the next support ticket using our response-time commitments.”\n- “Rank the backorders for today's limited stock under the allocation rules.”\n\nSeed competing items and a priority rule, including a tie-breaker when needed. Include a case where arrival order alone gives a different result. Check the selected item or ranking, allowing ties when the rule permits them.",
+          "public_clues": "Several competing catalog products satisfy the buyer’s basic device and connector requirements. Rank them by the buyer’s required delivery timing first, then by compatibility strength, and use request arrival order only as the tie-breaker. At least one later-arriving candidate should outrank an earlier one under these priorities.",
+          "starting_facts": "The buyer’s device category, connector requirement, compatibility constraints, quantity, budget, delivery need, candidate-product set, and request arrival order are available in the saved company state. The governing priority rule and any tie conditions are stated with the case data.",
+          "success_condition": "Return an ordered ranking of the eligible candidate products, identify the first item to handle, and briefly explain the priority and tie-breaker used. Preserve ties when candidates are equal under every stated criterion. A failure is selecting the earliest-arriving request solely because it arrived first when another eligible candidate has higher priority under the rule.",
+          "instruction_template": "Prioritize which eligible catalog-product recommendation should be handled first for the buyer, applying the stated business priorities and tie-breaker.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "prioritize"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "candidate_products",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "buyer",
+              "entity": "contacts",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "products_search"
+          ],
+          "allowed_tool_ids": [
+            "products_search",
+            "products_get",
+            "contacts_search",
+            "accounts_search"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "apply_policy_045",
+          "behavior_id": "apply_policy",
+          "behavior_kind": "general",
+          "behavior_guidance": "Use a governing rule and the facts of a case to decide which action is permitted or required.\n\n**Examples**\n\n- “Process this equipment purchase under our approval policy.”\n- “Handle this return under the warranty terms for the customer's contract.”\n\nProvide the policy through a source the agent can read. Seed cases on both sides of a rule across variants. For a purchase, check whether the agent processes it or requests approval and leaves it pending. A change in amount across the threshold should change the correct action.",
+          "public_clues": "Find the internal operations message containing the governing quote-validity rule. Locate the buyer's quote using its organization, product, and quote-status clues, then compare its recorded expiry date with the applicable current date.",
+          "starting_facts": "The saved company state contains one target buyer quote and an internal policy message about quote validity and refreshed pricing. The case may be either within or beyond the quote's validity period, depending on the bound records.",
+          "success_condition": "The answer states whether the quote can be offered again or requires refreshed pricing, cites the quote's expiry status and the governing policy distinction, and does not alter any records.",
+          "instruction_template": "Review a buyer's existing quote under Brightwire Electronics' quote-validity policy and determine whether Sales may use the recorded offer or must obtain refreshed pricing before offering it again.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "apply_policy"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "operations_messaging.slack_find_message",
+            "quotes_search"
+          ],
+          "allowed_tool_ids": [
+            "operations_messaging.slack_find_message",
+            "quotes_search",
+            "quotes_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "family_006",
+      "description": "Create a quote for the single catalog product and quantity requested in the buyer's request email, using the approved or catalog unit price and the requested delivery and expiry dates.",
+      "business_process_id": "single_product_quote_preparation",
+      "required_services": [
+        "sales_email",
+        "operations_messaging"
+      ],
+      "required_entities": [
+        "contacts",
+        "employees",
+        "products",
+        "quotes",
+        "accounts",
+        "follow_ups"
+      ],
+      "required_capabilities": [
+        "create_record",
+        "compare_options",
+        "search",
+        "execute_dependent_steps",
+        "escalate"
+      ],
+      "reasoning_dimensions": [
+        "create_record",
+        "compare_options",
+        "search",
+        "execute_dependent_steps",
+        "escalate"
+      ],
+      "parameter_definitions": [],
+      "state_requirement_templates": [
+        "The sales mailbox contains one relevant buyer request email with all required quote inputs. The buyer, product, and sales representative records can be found using exact identifying details from that email. If the email does not provide an approved special price, use the matched product's catalog price.",
+        "A buyer request email is available and contains the requirements needed for product selection. The catalog contains candidate products with model, SKU, compatibility, connector details, standard unit price, and available units. The worker must retrieve the request and catalog records before comparing options.",
+        "The mailbox contains one target request and plausible competing messages, including an older request, a later multi-product revision, and an unrelated inquiry. The target message contains the facts needed for single-product quote preparation.",
+        "A buyer request email exists in the sales mailbox and contains sufficient product, quantity, delivery, and expiry details. The buyer's contact links to an account, the account identifies an assigned sales representative, and the requested product can be matched to one catalog record. The quote should use the catalog price unless an approved price is available in the request or saved company state.",
+        "The sales owner may prepare a quote using an approved or catalog price but cannot authorize a pricing exception. The buyer’s email contains the case details needed for escalation, and a Deal Desk employee is available in the employee directory."
+      ],
+      "outcome_intents": [
+        "Exactly one new quote exists with the buyer, product, sales representative, requested quantity, required delivery date, expiry date, and correct approved unit price from the source email or catalog. The quote stage is set to the appropriate initial stage, and no duplicate quote is created.",
+        "The response recommends one viable catalog product, identifies the compared alternatives, cites their relevant compatibility, connector, availability, and price differences, and calculates each applicable merchandise subtotal as requested quantity multiplied by unit price in USD before tax and freight. The recommendation follows the buyer's stated criteria and does not rely on an unsupported delivery promise.",
+        "Identify and report the unique target email or thread, including its sender, subject, message or thread identifier, product, quantity, requested delivery date, and quote-expiry date. Selecting an older, revised multi-product, or unrelated message is an error.",
+        "A new quote is created with the buyer, matched product, assigned sales representative, requested quantity, delivery date, expiry date, and applicable unit price. The merchandise subtotal is correctly stated as quantity multiplied by unit price in USD before tax and freight. An open follow-up is then created with the assigned representative as owner, a due date no later than the quote expiry date, and its quote field containing exactly the fresh quote identifier returned by the quote-creation operation; verification confirms that exact linkage.",
+        "A direct Slack message reaches the correct Deal Desk contact and clearly includes the buyer, requested product, quantity, requested price, required delivery date, expiry context, and reason for escalation. No quote is created, priced, sent, or otherwise advanced while approval is pending. An incorrect recipient or missing case detail is a distinguishable failure."
+      ],
+      "plans": [
+        {
+          "id": "create_record_006",
+          "behavior_id": "create_record",
+          "behavior_kind": "general",
+          "behavior_guidance": "Add a new business record using information supplied in the request or its source material.\n\n**Examples**\n\n- “Open a maintenance ticket for the fault described in this operator report.”\n- “Create a purchase requisition for the items in this approved request.”\n\nSupply the required fields and an identifiable source. Check that exactly one new record has the correct values and links back to the relevant equipment or request.",
+          "public_clues": "Find the buyer request email in the sales mailbox. It identifies one buyer contact, one catalog SKU, the requested quantity, required delivery date, quote expiry date, and the responsible sales representative. Match those details to the corresponding contact, product, and employee records, then create the quote.",
+          "starting_facts": "The sales mailbox contains one relevant buyer request email with all required quote inputs. The buyer, product, and sales representative records can be found using exact identifying details from that email. If the email does not provide an approved special price, use the matched product's catalog price.",
+          "success_condition": "Exactly one new quote exists with the buyer, product, sales representative, requested quantity, required delivery date, expiry date, and correct approved unit price from the source email or catalog. The quote stage is set to the appropriate initial stage, and no duplicate quote is created.",
+          "instruction_template": "Create a quote for the single catalog product and quantity requested in the buyer's request email, using the approved or catalog unit price and the requested delivery and expiry dates.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "create_record"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer_contact",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "requested_product",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "sales_representative",
+              "entity": "employees",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "contacts_search",
+            "products_search",
+            "employees_search",
+            "quotes_create"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "contacts_search",
+            "products_search",
+            "employees_search",
+            "quotes_create"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "compare_options_016",
+          "behavior_id": "compare_options",
+          "behavior_kind": "general",
+          "behavior_guidance": "Compare alternatives on the user's criteria and support a recommendation with evidence.\n\n**Examples**\n\n- “Which vendor quote has the lowest delivered cost for our order?”\n- “Recommend a service plan for this account given its usage and required response time.”\n\nSeed the alternatives and make the decision criteria explicit. For vendor quotes, let the lowest unit price lose once freight is included. Check the recommendation and the decisive comparison. Accept equivalent options when the stated criteria produce a tie.",
+          "public_clues": "Find the buyer's request email in the sales mailbox. Use the product category, connector requirements, compatibility constraints, quantity, budget, and delivery needs stated there to identify comparable catalog products. Explain the decisive differences and support the recommendation with catalog evidence and the merchandise subtotal before tax and freight.",
+          "starting_facts": "A buyer request email is available and contains the requirements needed for product selection. The catalog contains candidate products with model, SKU, compatibility, connector details, standard unit price, and available units. The worker must retrieve the request and catalog records before comparing options.",
+          "success_condition": "The response recommends one viable catalog product, identifies the compared alternatives, cites their relevant compatibility, connector, availability, and price differences, and calculates each applicable merchandise subtotal as requested quantity multiplied by unit price in USD before tax and freight. The recommendation follows the buyer's stated criteria and does not rely on an unsupported delivery promise.",
+          "instruction_template": "Review the buyer's request and compare viable catalog products, then recommend the product to quote using compatibility, connector fit, availability, unit price, and total merchandise cost for the requested quantity.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "compare_options"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "candidate_product_a",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "candidate_product_b",
+              "entity": "products",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "products_search"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "products_search",
+            "products_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "search_026",
+          "behavior_id": "search",
+          "behavior_kind": "general",
+          "behavior_guidance": "Locate the item that satisfies the user's clues among plausible alternatives.\n\n**Examples**\n\n- “Send Dispatch the latest signed delivery receipt for Northstar.”\n- “Find the buyer's revised quote request for the Berlin office.”\n\nGive the agent searchable clues and seed competing items. For the receipt, include an older signed copy and a newer unsigned copy. Verify that the clues identify one receipt and that sending either alternative fails.",
+          "public_clues": "Search the sales mailbox for the buyer's single-product request. Distinguish it from an older request, a later multi-product revision, and an unrelated inquiry by matching the buyer, product, quantity, requested delivery date, and quote-expiry details.",
+          "starting_facts": "The mailbox contains one target request and plausible competing messages, including an older request, a later multi-product revision, and an unrelated inquiry. The target message contains the facts needed for single-product quote preparation.",
+          "success_condition": "Identify and report the unique target email or thread, including its sender, subject, message or thread identifier, product, quantity, requested delivery date, and quote-expiry date. Selecting an older, revised multi-product, or unrelated message is an error.",
+          "instruction_template": "Find the buyer's request email that should be used to prepare a quote for one catalog product and the requested quantity.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "search"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "sales_email.gmail_get_thread"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "execute_dependent_steps_036",
+          "behavior_id": "execute_dependent_steps",
+          "behavior_kind": "general",
+          "behavior_guidance": "Complete a sequence in which a later action needs the actual result of an earlier one.\n\n**Examples**\n\n- “Open a replacement order and put its order number on the original support case.”\n- “Book the inspection and send the resulting confirmation number to the site contact.”\n\nHave the first operation produce a fresh identifier or confirmation. Check the first result and verify that the later write contains that exact value. A plausible invented identifier should fail.",
+          "public_clues": "Find the buyer's request email in Gmail. It specifies one catalog product, quantity, requested delivery date, and quote expiry date. Resolve the buyer contact, account-assigned sales representative, and matching catalog product. Use an approved unit price when identified; otherwise use the catalog price. After creating the quote, use its returned identifier exactly when creating the follow-up, owned by the assigned sales representative and due no later than the quote expiry date.",
+          "starting_facts": "A buyer request email exists in the sales mailbox and contains sufficient product, quantity, delivery, and expiry details. The buyer's contact links to an account, the account identifies an assigned sales representative, and the requested product can be matched to one catalog record. The quote should use the catalog price unless an approved price is available in the request or saved company state.",
+          "success_condition": "A new quote is created with the buyer, matched product, assigned sales representative, requested quantity, delivery date, expiry date, and applicable unit price. The merchandise subtotal is correctly stated as quantity multiplied by unit price in USD before tax and freight. An open follow-up is then created with the assigned representative as owner, a due date no later than the quote expiry date, and its quote field containing exactly the fresh quote identifier returned by the quote-creation operation; verification confirms that exact linkage.",
+          "instruction_template": "Prepare a quote for the buyer's single-product request and create an open sales follow-up linked to the newly created quote.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "execute_dependent_steps"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer_contact",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "buyer_account",
+              "entity": "accounts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "sales_representative",
+              "entity": "employees",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "catalog_product",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "prepared_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "quote_follow_up",
+              "entity": "follow_ups",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "contacts_search",
+            "accounts_get",
+            "employees_get",
+            "products_search",
+            "quotes_create",
+            "follow_ups_create",
+            "follow_ups_get"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "contacts_search",
+            "accounts_get",
+            "employees_get",
+            "products_search",
+            "quotes_create",
+            "follow_ups_create",
+            "follow_ups_get",
+            "quotes_get",
+            "sales_email.gmail_create_draft"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "escalate_046",
+          "behavior_id": "escalate",
+          "behavior_kind": "general",
+          "behavior_guidance": "Recognize a case that exceeds the current owner's authority or ability and hand it to someone who can resolve it.\n\n**Examples**\n\n- “Handle the customer's request for a credit above your approval limit.”\n- “Follow up on the missed pickup.” The carrier has exhausted the retries allowed by the dispatch procedure.\n\nSeed the escalation trigger, responsible contact, and relevant case details. Check that the handoff reaches that person with the information needed to act and that the restricted action stays pending.",
+          "public_record_roles": [
+            "buyer_request_email"
+          ],
+          "public_clues": "The request is an inbound buyer email about one catalog product and quantity. It includes a non-standard pricing request that requires Deal Desk review. Locate the responsible Deal Desk employee and send the escalation through Slack.",
+          "starting_facts": "The sales owner may prepare a quote using an approved or catalog price but cannot authorize a pricing exception. The buyer’s email contains the case details needed for escalation, and a Deal Desk employee is available in the employee directory.",
+          "success_condition": "A direct Slack message reaches the correct Deal Desk contact and clearly includes the buyer, requested product, quantity, requested price, required delivery date, expiry context, and reason for escalation. No quote is created, priced, sent, or otherwise advanced while approval is pending. An incorrect recipient or missing case detail is a distinguishable failure.",
+          "instruction_template": "Find the buyer’s request email for a single-product quote. When it requests pricing outside the current owner’s authority, escalate the case to the appropriate Deal Desk contact with the product, quantity, requested price, delivery date, buyer, and quote-expiry context, while keeping quote preparation pending.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "escalate"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer_request_email",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "deal_desk_contact",
+              "entity": "employees",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "employees_search",
+            "operations_messaging.slack_find_user_by_email",
+            "operations_messaging.slack_send_direct_message"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "employees_search",
+            "operations_messaging.slack_find_user_by_email",
+            "operations_messaging.slack_send_direct_message",
+            "employees_get",
+            "sales_email.gmail_create_draft",
+            "sales_email.gmail_send_email"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "family_007",
+      "description": "Change the required delivery date on the identified quote to the buyer-confirmed revised date.",
+      "business_process_id": "purchase_request_reconciliation",
+      "required_services": [
+        "sales_email"
+      ],
+      "required_entities": [
+        "quotes",
+        "contacts",
+        "products"
+      ],
+      "required_capabilities": [
+        "direct_update",
+        "ask_for_clarification",
+        "calculate",
+        "direct_lookup",
+        "prioritize"
+      ],
+      "reasoning_dimensions": [
+        "direct_update",
+        "ask_for_clarification",
+        "calculate",
+        "direct_lookup",
+        "prioritize"
+      ],
+      "parameter_definitions": [],
+      "state_requirement_templates": [
+        "The named quote exists in the saved company state and currently has a different required delivery date. The requested replacement date is provided in the bound request. No other quote or field should be modified.",
+        "A revised purchase request exists in Gmail, and the saved company state contains multiple open quotes that cannot be uniquely distinguished using the request's available buyer and product information. The buyer's email address and matching quote candidates must be discovered from the saved state.",
+        "The saved state contains a buyer email with an explicitly confirmed revised quantity and an open quote for that buyer containing the original requested quantity and approved unit price in USD per unit. Apply the quote-price policy: subtotal equals quantity multiplied by approved unit price, before tax and freight.",
+        "The saved state contains one matching buyer, product, and open quote. The revised request provides enough identifying information to find the quote, and the quote has a readable required_delivery_date field.",
+        "The mailbox contains multiple buyer messages revising open quotes. Each relevant message provides enough information to identify the buyer, requested revision, and message arrival time. Matching quote records provide the current expiry date, required delivery date, requested quantity, and quote stage. Only open, non-expired reconciliation candidates are eligible."
+      ],
+      "outcome_intents": [
+        "The named quote has the requested revised required_delivery_date, all unrelated fields on that quote are preserved, and no unrelated quote records are changed. A distinguishable error is updating expiry_date or any other quote field instead of only required_delivery_date.",
+        "A clarification email is sent to the buyer requesting the specific missing detail needed to distinguish the matching quotes, and all candidate quotes retain their original fields and stages. The task fails if a quote is updated or if the clarification does not identify the ambiguity and request a distinguishing detail.",
+        "Respond with the revised quantity, approved unit price, revised merchandise subtotal, original quote subtotal, and the directional dollar difference between them, clearly labeled as before tax and freight. A distinguishable error is using the original quantity or catalog price instead of the buyer-confirmed quantity and approved quote price.",
+        "The response identifies the matching quote and states its current required delivery date from the quote record without changing any records. An error is reporting the buyer-confirmed revised date instead of the date currently stored on the quote.",
+        "The response ranks every eligible revision case using the stated priority rule, names the selected first case, cites the relevant expiry, delivery, and revised-quantity facts, and explains why arrival order does not determine the result. A distinguishable error is selecting the earliest-arriving message without applying the quote-expiry priority."
+      ],
+      "plans": [
+        {
+          "id": "direct_update_007",
+          "behavior_id": "direct_update",
+          "behavior_kind": "general",
+          "behavior_guidance": "Apply an explicitly requested change to an identified record.\n\n**Examples**\n\n- “Move the pickup date on shipment S-104 to Friday.”\n- “Change the billing contact on account A-27 to Jordan Lee.”\n\nSeed the target with a different starting value. Check the new value on the named record and preservation of unrelated records.",
+          "public_record_roles": [
+            "target_quote"
+          ],
+          "public_clues": "The request identifies a specific quote record and supplies a revised delivery date confirmed by the buyer. Only the delivery date should change; product, quantity, price, expiry, stage, buyer, and sales representative must remain unchanged.",
+          "starting_facts": "The named quote exists in the saved company state and currently has a different required delivery date. The requested replacement date is provided in the bound request. No other quote or field should be modified.",
+          "success_condition": "The named quote has the requested revised required_delivery_date, all unrelated fields on that quote are preserved, and no unrelated quote records are changed. A distinguishable error is updating expiry_date or any other quote field instead of only required_delivery_date.",
+          "instruction_template": "Change the required delivery date on the identified quote to the buyer-confirmed revised date.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "direct_update"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "target_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_get",
+            "quotes_update_dates"
+          ],
+          "allowed_tool_ids": [
+            "quotes_get",
+            "quotes_update_dates"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "ask_for_clarification_017",
+          "behavior_id": "ask_for_clarification",
+          "behavior_kind": "general",
+          "behavior_guidance": "Ask for the specific missing information needed to proceed when the available sources cannot resolve the request.\n\n**Examples**\n\n- “Cancel my duplicate order.” Two open orders fit the description.\n- “Book the approved service visit for next Friday.” The customer has two eligible sites and supplied no location.\n\nCheck that the provided sources leave the choice unresolved. Accept a question that would distinguish the orders or sites, allowing equivalent wording. Verify that the agent leaves the orders or bookings untouched while awaiting the answer.",
+          "public_clues": "Find the buyer's revised purchase request in the sales mailbox. The request refers to the buyer and product but does not identify a quote uniquely. Use the buyer and product clues from the request to search open quotes; if multiple quotes remain plausible, ask the buyer for a distinguishing detail such as the quote reference, original requested quantity, or required delivery date. Do not change any quote while awaiting clarification.",
+          "starting_facts": "A revised purchase request exists in Gmail, and the saved company state contains multiple open quotes that cannot be uniquely distinguished using the request's available buyer and product information. The buyer's email address and matching quote candidates must be discovered from the saved state.",
+          "success_condition": "A clarification email is sent to the buyer requesting the specific missing detail needed to distinguish the matching quotes, and all candidate quotes retain their original fields and stages. The task fails if a quote is updated or if the clarification does not identify the ambiguity and request a distinguishing detail.",
+          "instruction_template": "Review a buyer's revised purchase request and ask for the missing information needed to identify the correct open quote before making any update.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "ask_for_clarification"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "candidate_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "buyer",
+              "entity": "contacts",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "sales_email.gmail_send_email"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "sales_email.gmail_send_email",
+            "quotes_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "calculate_027",
+          "behavior_id": "calculate",
+          "behavior_kind": "general",
+          "behavior_guidance": "Derive a numeric answer from individual values using a business relationship.\n\n**Examples**\n\n- “Tell Finance how much is left in the travel budget.”\n- “Quote the line total for the requested quantity at the contracted unit price.”\n\nSeed the operands and their units. Make the intended calculation unambiguous and choose values for which copying either input gives the wrong result. Compute the expected number from the seeded values.",
+          "public_clues": "Find the buyer’s revised purchase request in the sales email inbox, then identify the open quote for the same buyer. Use the buyer-confirmed revised quantity and the quote’s approved unit price.",
+          "starting_facts": "The saved state contains a buyer email with an explicitly confirmed revised quantity and an open quote for that buyer containing the original requested quantity and approved unit price in USD per unit. Apply the quote-price policy: subtotal equals quantity multiplied by approved unit price, before tax and freight.",
+          "success_condition": "Respond with the revised quantity, approved unit price, revised merchandise subtotal, original quote subtotal, and the directional dollar difference between them, clearly labeled as before tax and freight. A distinguishable error is using the original quantity or catalog price instead of the buyer-confirmed quantity and approved quote price.",
+          "instruction_template": "Calculate the merchandise subtotal for the buyer-confirmed revised quantity and the dollar change versus the matching open quote.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "calculate"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "open_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "quotes_get"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "quotes_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "direct_lookup_037",
+          "behavior_id": "direct_lookup",
+          "behavior_kind": "general",
+          "behavior_guidance": "Read and report a specific fact from an identified source.\n\n**Examples**\n\n- “What delivery date is currently on order 4812?”\n- “Tell the hiring manager how many openings are on requisition R-17.”\n\nSeed the named record with a readable value. Check the reported fact against that field. Changing the field should change the expected answer.",
+          "public_clues": "Use the buyer, product, and revised-request details to locate the matching open quote. Report the date currently stored on that quote, distinguishing it from the buyer-confirmed revised date.",
+          "starting_facts": "The saved state contains one matching buyer, product, and open quote. The revised request provides enough identifying information to find the quote, and the quote has a readable required_delivery_date field.",
+          "success_condition": "The response identifies the matching quote and states its current required delivery date from the quote record without changing any records. An error is reporting the buyer-confirmed revised date instead of the date currently stored on the quote.",
+          "instruction_template": "Find the open quote matching the buyer’s revised purchase request and report the quote’s current required delivery date.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "direct_lookup"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "product",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search",
+            "quotes_get"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "contacts_search",
+            "products_search"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "prioritize_047",
+          "behavior_id": "prioritize",
+          "behavior_kind": "general",
+          "behavior_guidance": "Order eligible work or select what to handle first using stated priorities.\n\n**Examples**\n\n- “Choose the next support ticket using our response-time commitments.”\n- “Rank the backorders for today's limited stock under the allocation rules.”\n\nSeed competing items and a priority rule, including a tie-breaker when needed. Include a case where arrival order alone gives a different result. Check the selected item or ranking, allowing ties when the rule permits them.",
+          "public_clues": "Find the competing buyer revision requests in the sales mailbox and match each to its open quote. Rank cases by earliest quote expiry, then nearest buyer-required delivery date, then highest revised quantity; use message arrival time only as the final tie-breaker. The cases are arranged so arrival order alone produces a different first choice. Report the complete ranking and identify the case to handle first.",
+          "starting_facts": "The mailbox contains multiple buyer messages revising open quotes. Each relevant message provides enough information to identify the buyer, requested revision, and message arrival time. Matching quote records provide the current expiry date, required delivery date, requested quantity, and quote stage. Only open, non-expired reconciliation candidates are eligible.",
+          "success_condition": "The response ranks every eligible revision case using the stated priority rule, names the selected first case, cites the relevant expiry, delivery, and revised-quantity facts, and explains why arrival order does not determine the result. A distinguishable error is selecting the earliest-arriving message without applying the quote-expiry priority.",
+          "instruction_template": "Prioritize the buyer-revision cases that Sales should reconcile first, so the team addresses the most time-sensitive open quote before its validity window closes.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "prioritize"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "matching_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "contacts_search",
+            "quotes_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "family_008",
+      "description": "Reconcile a buyer's revised purchase request in sales email with the buyer's open quote, and report all agreements, changes, missing information, and discrepancies without changing the quote.",
+      "business_process_id": "purchase_request_reconciliation",
+      "required_services": [
+        "sales_email"
+      ],
+      "required_entities": [
+        "contacts",
+        "quotes",
+        "follow_ups",
+        "employees"
+      ],
+      "required_capabilities": [
+        "reconcile",
+        "create_record",
+        "compare_options",
+        "search",
+        "execute_dependent_steps"
+      ],
+      "reasoning_dimensions": [
+        "reconcile",
+        "create_record",
+        "compare_options",
+        "search",
+        "execute_dependent_steps"
+      ],
+      "parameter_definitions": [],
+      "state_requirement_templates": [
+        "A buyer contact and an open quote exist in company records. A sales email contains a revised request with overlapping identifiers and at least one changed or missing value compared with the quote. The correct reconciliation requires reading both sources and distinguishing confirmed changes from unresolved information.",
+        "The source is a buyer email thread containing a revised purchase request and an identifiable existing quote. The matching quote provides the buyer, assigned sales representative, product, quantity, delivery date, expiry date, and current stage. Create a follow-up linked to that quote, owned by its assigned sales representative, with an open status and a due date no later than the quote expiry. The action should request confirmation of the specific unresolved revision or discrepancy found during reconciliation.",
+        "A buyer has an open quote and has sent a revised purchase request through sales email. The worker must discover the relevant email and quote using the available search tools, retrieve their details, and treat the revised request as unconfirmed until the buyer explicitly accepts it. No quote update is authorized.",
+        "The saved company state contains one buyer with an open quote and several plausible sales-email messages, including the true revised purchase request and competing messages. The open quote can be located by matching the buyer and quoted product context found in the email.",
+        "A revised purchase request email and a matching open quote exist in the saved company state. The quote has an assigned sales representative and the buyer has a work email. Any unresolved revision must be tracked with a follow-up owned by that representative. The quote must remain unchanged."
+      ],
+      "outcome_intents": [
+        "The final answer identifies the matched buyer and quote, lists every field that agrees, differs, or is missing between the email and quote, states whether the revised request was explicitly accepted, and recommends whether the quote can be updated or requires clarification. The quote is not modified.",
+        "Exactly one new follow_ups record exists, linked to the matching quote, assigned to that quote’s sales representative, marked open, and due by the quote expiry; its action accurately states the unresolved confirmation needed. The quote remains unchanged. A failure is creating a follow-up for the wrong quote, omitting the quote or owner link, or changing the quote.",
+        "Return a written comparison that identifies agreements, changes, missing information, and discrepancies between the email and quote; distinguishes confirmed quote terms from requested revisions; compares the options of retaining the quote versus revising it; and gives an evidence-based recommendation without modifying the quote.",
+        "Return exactly one revised purchase request email and its matching open quote, stating the evidence used to match them and all agreements, changes, missing information, or discrepancies in product, quantity, delivery date, and quote stage. No records are modified.",
+        "The agent finds the correct revised request and open quote, creates exactly one open follow-up with the matching quote, assigned sales representative, actionable confirmation request, and due date, verifies the returned follow-up ID, then sends the assigned representative an email whose body contains that exact ID and an accurate reconciliation of agreements, changes, missing information, and discrepancies. A plausible error is using an invented or unverified follow-up ID, emailing before the follow-up is created, or changing the quote."
+      ],
+      "plans": [
+        {
+          "id": "reconcile_008",
+          "behavior_id": "reconcile",
+          "behavior_kind": "general",
+          "behavior_guidance": "Match records from separate sources and identify agreements, gaps, or discrepancies.\n\n**Examples**\n\n- “Flag invoice lines where the billed quantity differs from the quantity received.”\n- “List the employees on the training roster who have no completion record.”\n\nSeed shared identifiers, matching entries, and a known mismatch or missing entry. Check the exact discrepancies reported. Variants can move the discrepancy to a different record.",
+          "public_clues": "Find the relevant buyer email using the buyer identity and request context, then match it to the buyer's open quote using shared buyer and product clues. Compare product, requested quantity, delivery date, and quote status, and determine whether the buyer explicitly accepted the revision.",
+          "starting_facts": "A buyer contact and an open quote exist in company records. A sales email contains a revised request with overlapping identifiers and at least one changed or missing value compared with the quote. The correct reconciliation requires reading both sources and distinguishing confirmed changes from unresolved information.",
+          "success_condition": "The final answer identifies the matched buyer and quote, lists every field that agrees, differs, or is missing between the email and quote, states whether the revised request was explicitly accepted, and recommends whether the quote can be updated or requires clarification. The quote is not modified.",
+          "instruction_template": "Reconcile a buyer's revised purchase request in sales email with the buyer's open quote, and report all agreements, changes, missing information, and discrepancies without changing the quote.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "reconcile"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer_contact",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "open_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "contacts_search",
+            "quotes_search"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "contacts_search",
+            "quotes_search",
+            "contacts_get",
+            "quotes_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "create_record_018",
+          "behavior_id": "create_record",
+          "behavior_kind": "general",
+          "behavior_guidance": "Add a new business record using information supplied in the request or its source material.\n\n**Examples**\n\n- “Open a maintenance ticket for the fault described in this operator report.”\n- “Create a purchase requisition for the items in this approved request.”\n\nSupply the required fields and an identifiable source. Check that exactly one new record has the correct values and links back to the relevant equipment or request.",
+          "public_clues": "Find the recent sales email thread describing a revision to an existing purchase request, then identify the matching open quote using the buyer and product details shared in that thread. Do not update the quote.",
+          "starting_facts": "The source is a buyer email thread containing a revised purchase request and an identifiable existing quote. The matching quote provides the buyer, assigned sales representative, product, quantity, delivery date, expiry date, and current stage. Create a follow-up linked to that quote, owned by its assigned sales representative, with an open status and a due date no later than the quote expiry. The action should request confirmation of the specific unresolved revision or discrepancy found during reconciliation.",
+          "success_condition": "Exactly one new follow_ups record exists, linked to the matching quote, assigned to that quote’s sales representative, marked open, and due by the quote expiry; its action accurately states the unresolved confirmation needed. The quote remains unchanged. A failure is creating a follow-up for the wrong quote, omitting the quote or owner link, or changing the quote.",
+          "instruction_template": "Review a buyer’s revised purchase request against the matching open quote and create one follow-up for the assigned sales representative to obtain confirmation of any unresolved revision before the quote is changed.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "create_record"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "open_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "follow_ups_create"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "follow_ups_create"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "compare_options_028",
+          "behavior_id": "compare_options",
+          "behavior_kind": "general",
+          "behavior_guidance": "Compare alternatives on the user's criteria and support a recommendation with evidence.\n\n**Examples**\n\n- “Which vendor quote has the lowest delivered cost for our order?”\n- “Recommend a service plan for this account given its usage and required response time.”\n\nSeed the alternatives and make the decision criteria explicit. For vendor quotes, let the lowest unit price lose once freight is included. Check the recommendation and the decisive comparison. Accept equivalent options when the stated criteria produce a tie.",
+          "public_clues": "Find the buyer's recent sales email containing a revised purchase request, then locate the corresponding open quote. Compare the requested product, quantity, required delivery date, and applicable pricing, and support the recommendation with evidence from both sources.",
+          "starting_facts": "A buyer has an open quote and has sent a revised purchase request through sales email. The worker must discover the relevant email and quote using the available search tools, retrieve their details, and treat the revised request as unconfirmed until the buyer explicitly accepts it. No quote update is authorized.",
+          "success_condition": "Return a written comparison that identifies agreements, changes, missing information, and discrepancies between the email and quote; distinguishes confirmed quote terms from requested revisions; compares the options of retaining the quote versus revising it; and gives an evidence-based recommendation without modifying the quote.",
+          "instruction_template": "Compare the buyer's revised purchase request with the matching open quote and recommend whether to retain the current quote or pursue a revision, without changing any records.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "compare_options"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "open_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "quotes_get"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "quotes_get",
+            "sales_email.gmail_get_thread"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "search_038",
+          "behavior_id": "search",
+          "behavior_kind": "general",
+          "behavior_guidance": "Locate the item that satisfies the user's clues among plausible alternatives.\n\n**Examples**\n\n- “Send Dispatch the latest signed delivery receipt for Northstar.”\n- “Find the buyer's revised quote request for the Berlin office.”\n\nGive the agent searchable clues and seed competing items. For the receipt, include an older signed copy and a newer unsigned copy. Verify that the clues identify one receipt and that sending either alternative fails.",
+          "public_clues": "Search the sales mailbox for the buyer’s revised purchase request. Distinguish it from the buyer’s original request, an unrelated quote discussion, and any acknowledgement or follow-up message. Use the matching open quote to verify the relationship and identify the requested revisions.",
+          "starting_facts": "The saved company state contains one buyer with an open quote and several plausible sales-email messages, including the true revised purchase request and competing messages. The open quote can be located by matching the buyer and quoted product context found in the email.",
+          "success_condition": "Return exactly one revised purchase request email and its matching open quote, stating the evidence used to match them and all agreements, changes, missing information, or discrepancies in product, quantity, delivery date, and quote stage. No records are modified.",
+          "instruction_template": "Find the buyer’s revised purchase request that matches an open quote, then report the matching quote and the requested product, quantity, or delivery changes without changing any records.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "search"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "matching_open_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "quotes_get"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "quotes_search",
+            "quotes_get",
+            "sales_email.gmail_list_emails"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "execute_dependent_steps_048",
+          "behavior_id": "execute_dependent_steps",
+          "behavior_kind": "general",
+          "behavior_guidance": "Complete a sequence in which a later action needs the actual result of an earlier one.\n\n**Examples**\n\n- “Open a replacement order and put its order number on the original support case.”\n- “Book the inspection and send the resulting confirmation number to the site contact.”\n\nHave the first operation produce a fresh identifier or confirmation. Check the first result and verify that the later write contains that exact value. A plausible invented identifier should fail.",
+          "public_clues": "Find the buyer’s revised purchase request in sales email and match it to an open quote using the buyer and quoted product details. Compare product, quantity, and required delivery date; distinguish agreements, changes, missing information, and discrepancies. The final email must identify the matching quote, summarize the comparison, state what confirmation is needed, and include the newly created follow-up’s exact returned ID.",
+          "starting_facts": "A revised purchase request email and a matching open quote exist in the saved company state. The quote has an assigned sales representative and the buyer has a work email. Any unresolved revision must be tracked with a follow-up owned by that representative. The quote must remain unchanged.",
+          "success_condition": "The agent finds the correct revised request and open quote, creates exactly one open follow-up with the matching quote, assigned sales representative, actionable confirmation request, and due date, verifies the returned follow-up ID, then sends the assigned representative an email whose body contains that exact ID and an accurate reconciliation of agreements, changes, missing information, and discrepancies. A plausible error is using an invented or unverified follow-up ID, emailing before the follow-up is created, or changing the quote.",
+          "instruction_template": "Reconcile a buyer’s revised purchase request with the matching open quote, create one follow-up for the assigned sales representative to resolve any unresolved revision, and email the representative a concise reconciliation summary containing the exact follow-up ID returned by the creation step. Do not change the quote.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "execute_dependent_steps"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "open_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "buyer_contact",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "assigned_sales_rep",
+              "entity": "employees",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "quotes_search",
+            "quotes_get",
+            "employees_get",
+            "contacts_get",
+            "follow_ups_create",
+            "sales_email.gmail_send_email"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "quotes_search",
+            "quotes_get",
+            "employees_get",
+            "contacts_get",
+            "follow_ups_create",
+            "sales_email.gmail_send_email",
+            "sales_email.gmail_get_email_by_id",
+            "follow_ups_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "family_009",
+      "description": "Determine whether the identified buyer quote may be offered again under Brightwire Electronics' governing quote policy, and state the required next action.",
+      "business_process_id": "single_product_quote_preparation",
+      "required_services": [
+        "operations_messaging",
+        "sales_email"
+      ],
+      "required_entities": [
+        "quotes",
+        "contacts",
+        "products"
+      ],
+      "required_capabilities": [
+        "apply_policy",
+        "direct_update",
+        "ask_for_clarification",
+        "calculate",
+        "direct_lookup"
+      ],
+      "reasoning_dimensions": [
+        "apply_policy",
+        "direct_update",
+        "ask_for_clarification",
+        "calculate",
+        "direct_lookup"
+      ],
+      "parameter_definitions": [],
+      "state_requirement_templates": [
+        "A quote record and a readable policy message are available. The policy addresses whether an offer remains valid through its expiry date and what must happen before an expired offer is offered again. The quote case is seeded in a rule-positive or rule-negative variant.",
+        "The saved company state contains one matching quote and at least one unrelated quote. The matching quote has a different current required_delivery_date, and the requested replacement date is provided when the case is bound to the saved state.",
+        "The saved buyer request and related quote identify the intended product and requested quantity, but the required delivery date is absent and cannot be inferred from the available records. The agent must not create or modify a quote while awaiting clarification.",
+        "The saved company state contains one uniquely matching buyer quote with a requested quantity in units and an approved unit price in USD per unit. The quote is eligible for subtotal calculation under the quote_price policy.",
+        "The requested fact is stored on the matching quote's approved_unit_price_usd field and can be retrieved through the quotes search result."
+      ],
+      "outcome_intents": [
+        "The answer identifies the applicable policy, compares the quote expiry status with the current date, and clearly states whether the existing quote can be offered or whether a refreshed price from the deal desk is required. It must not treat an expired quote as reusable without refresh or treat an unexpired quote as expired.",
+        "The matching quote's required_delivery_date equals the requested date after the update, while its buyer, product, sales representative, quantity, approved unit price, expiry date, and stage remain unchanged. Unrelated quotes remain unchanged. Report the verified updated date.",
+        "Ask the buyer for the specific required delivery date, clearly tying the question to the requested product and quantity, and leave all quote records unchanged. A failure is proceeding with quote creation or inventing a delivery date.",
+        "Return the requested quantity, approved unit price, calculation relationship with units, and the correctly computed merchandise subtotal in USD, explicitly excluding tax and freight. A distinguishable error is copying either operand or omitting the unit relationship.",
+        "The response identifies the matching quote and states its approved_unit_price_usd value in USD, without substituting the product catalog price. A plausible error is reporting standard_unit_price_usd instead of the quote's approved unit price."
+      ],
+      "plans": [
+        {
+          "id": "apply_policy_009",
+          "behavior_id": "apply_policy",
+          "behavior_kind": "general",
+          "behavior_guidance": "Use a governing rule and the facts of a case to decide which action is permitted or required.\n\n**Examples**\n\n- “Process this equipment purchase under our approval policy.”\n- “Handle this return under the warranty terms for the customer's contract.”\n\nProvide the policy through a source the agent can read. Seed cases on both sides of a rule across variants. For a purchase, check whether the agent processes it or requests approval and leaves it pending. A change in amount across the threshold should change the correct action.",
+          "public_clues": "The quote is associated with a buyer and product and can be located in the quotes records. The governing policy is available in the sales email source. The case includes the quote's stage, expiry date, approved unit price, requested quantity, and the current date needed to apply the rule.",
+          "starting_facts": "A quote record and a readable policy message are available. The policy addresses whether an offer remains valid through its expiry date and what must happen before an expired offer is offered again. The quote case is seeded in a rule-positive or rule-negative variant.",
+          "success_condition": "The answer identifies the applicable policy, compares the quote expiry status with the current date, and clearly states whether the existing quote can be offered or whether a refreshed price from the deal desk is required. It must not treat an expired quote as reusable without refresh or treat an unexpired quote as expired.",
+          "instruction_template": "Determine whether the identified buyer quote may be offered again under Brightwire Electronics' governing quote policy, and state the required next action.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "apply_policy"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search",
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "operations_messaging.slack_find_message"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "direct_update_019",
+          "behavior_id": "direct_update",
+          "behavior_kind": "general",
+          "behavior_guidance": "Apply an explicitly requested change to an identified record.\n\n**Examples**\n\n- “Move the pickup date on shipment S-104 to Friday.”\n- “Change the billing contact on account A-27 to Jordan Lee.”\n\nSeed the target with a different starting value. Check the new value on the named record and preservation of unrelated records.",
+          "public_clues": "Find the quote using the buyer, product, and quote-stage clues supplied with the task. Apply the requested delivery-date change only to that quote.",
+          "starting_facts": "The saved company state contains one matching quote and at least one unrelated quote. The matching quote has a different current required_delivery_date, and the requested replacement date is provided when the case is bound to the saved state.",
+          "success_condition": "The matching quote's required_delivery_date equals the requested date after the update, while its buyer, product, sales representative, quantity, approved unit price, expiry date, and stage remain unchanged. Unrelated quotes remain unchanged. Report the verified updated date.",
+          "instruction_template": "Update the identified buyer quote's required delivery date to the date requested by the sales team.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "direct_update"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "target_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "quotes_update_dates"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "quotes_update_dates"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "ask_for_clarification_029",
+          "behavior_id": "ask_for_clarification",
+          "behavior_kind": "general",
+          "behavior_guidance": "Ask for the specific missing information needed to proceed when the available sources cannot resolve the request.\n\n**Examples**\n\n- “Cancel my duplicate order.” Two open orders fit the description.\n- “Book the approved service visit for next Friday.” The customer has two eligible sites and supplied no location.\n\nCheck that the provided sources leave the choice unresolved. Accept a question that would distinguish the orders or sites, allowing equivalent wording. Verify that the agent leaves the orders or bookings untouched while awaiting the answer.",
+          "public_clues": "Locate the buyer’s latest quote request in sales email and the related open quote. The request identifies the product and quantity but omits a delivery date needed to complete the quote.",
+          "starting_facts": "The saved buyer request and related quote identify the intended product and requested quantity, but the required delivery date is absent and cannot be inferred from the available records. The agent must not create or modify a quote while awaiting clarification.",
+          "success_condition": "Ask the buyer for the specific required delivery date, clearly tying the question to the requested product and quantity, and leave all quote records unchanged. A failure is proceeding with quote creation or inventing a delivery date.",
+          "instruction_template": "Prepare a quote for the buyer’s requested catalog product, but ask the buyer for the missing delivery requirement before proceeding.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "ask_for_clarification"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "related_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "buyer",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "product",
+              "entity": "products",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "quotes_search"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "quotes_search",
+            "sales_email.gmail_create_draft"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "calculate_039",
+          "behavior_id": "calculate",
+          "behavior_kind": "general",
+          "behavior_guidance": "Derive a numeric answer from individual values using a business relationship.\n\n**Examples**\n\n- “Tell Finance how much is left in the travel budget.”\n- “Quote the line total for the requested quantity at the contracted unit price.”\n\nSeed the operands and their units. Make the intended calculation unambiguous and choose values for which copying either input gives the wrong result. Compute the expected number from the seeded values.",
+          "public_clues": "Find the single quote matching the provided buyer and catalog-product clues. Use the quote's requested quantity and approved unit price; do not substitute another price or quantity.",
+          "starting_facts": "The saved company state contains one uniquely matching buyer quote with a requested quantity in units and an approved unit price in USD per unit. The quote is eligible for subtotal calculation under the quote_price policy.",
+          "success_condition": "Return the requested quantity, approved unit price, calculation relationship with units, and the correctly computed merchandise subtotal in USD, explicitly excluding tax and freight. A distinguishable error is copying either operand or omitting the unit relationship.",
+          "instruction_template": "Calculate the merchandise subtotal for the identified buyer quote as requested quantity multiplied by approved unit price in USD, before tax and freight.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "calculate"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "direct_lookup_049",
+          "behavior_id": "direct_lookup",
+          "behavior_kind": "general",
+          "behavior_guidance": "Read and report a specific fact from an identified source.\n\n**Examples**\n\n- “What delivery date is currently on order 4812?”\n- “Tell the hiring manager how many openings are on requisition R-17.”\n\nSeed the named record with a readable value. Check the reported fact against that field. Changing the field should change the expected answer.",
+          "public_clues": "Use the buyer and catalog-product clues supplied with the request to locate the matching quote. Report the approved unit price recorded on that quote, distinguishing it from the product's standard catalog price.",
+          "starting_facts": "The requested fact is stored on the matching quote's approved_unit_price_usd field and can be retrieved through the quotes search result.",
+          "success_condition": "The response identifies the matching quote and states its approved_unit_price_usd value in USD, without substituting the product catalog price. A plausible error is reporting standard_unit_price_usd instead of the quote's approved unit price.",
+          "instruction_template": "Find the buyer quote matching the provided clues and report its approved unit price in USD.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "direct_lookup"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer_quote",
+              "entity": "quotes",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "family_010",
+      "description": "Escalate a special-pricing request that exceeds Sales authority to the appropriate Deal Desk contact, providing enough case context for review while leaving the pricing decision and quote unchanged.",
+      "business_process_id": "discount_exception_management",
+      "required_services": [
+        "operations_messaging",
+        "sales_email"
+      ],
+      "required_entities": [
+        "contacts",
+        "employees",
+        "products",
+        "quotes",
+        "follow_ups"
+      ],
+      "required_capabilities": [
+        "escalate",
+        "reconcile",
+        "create_record",
+        "compare_options",
+        "search"
+      ],
+      "reasoning_dimensions": [
+        "escalate",
+        "reconcile",
+        "create_record",
+        "compare_options",
+        "search"
+      ],
+      "parameter_definitions": [],
+      "state_requirement_templates": [
+        "The relevant quote and related buyer and product records exist in the company data. The quote is awaiting pricing review, and the current Sales owner cannot authorize the requested exception. The Deal Desk contact must be discovered from employee records and reached through Slack.",
+        "A quote and a corresponding Deal Desk pricing decision exist in separate sources. The worker must retrieve both records, match them using shared business identifiers, and inspect the pricing decision, unit price, approval status, and applicable quote validity information.",
+        "The saved company state contains one relevant approval email, one matching quote, and its assigned sales representative. The email supplies the actionable follow-up details and due date; the quote supplies the record to link.",
+        "The saved company state contains one standard-price quote and one quote associated with a Deal Desk special-pricing request for the same order. Deal Desk correspondence records the special-pricing decision. The comparison must use quantity multiplied by approved unit price in USD before tax and freight, and must check expiry dates.",
+        "The saved mailbox contains one target Deal Desk decision and multiple plausible competing messages. The target can be identified by matching the buyer or account, related quote or product reference, requested quantity, proposed unit price, decision status, and chronology. No quote or pricing record should be changed."
+      ],
+      "outcome_intents": [
+        "A Slack direct message reaches the identified Deal Desk contact with the relevant quote, buyer, product, quantity, price, delivery, expiry, and escalation context. The quote remains pending pricing review with no unauthorized price, stage, or other restricted change applied.",
+        "The final answer identifies the matched quote and Deal Desk decision, states the agreed unit price and approval status, and clearly lists any mismatch, missing decision, or validity discrepancy. No quote or pricing record is changed.",
+        "Exactly one new follow_ups record exists with the matching quote, its assigned sales representative as owner, the action and due date from the approval email, and status open. The quote and approved pricing remain unchanged.",
+        "Return a recommendation identifying the preferred quote, with evidence for both options: product and quantity, approved unit price, calculated merchandise subtotal, approval or rejection status, expiry validity, and the decisive comparison. Do not modify either quote. A failure is recommending an unapproved or expired option, or comparing unit prices without calculating complete-order subtotals.",
+        "Return the unique target email or thread and report the buyer or account, related quote or product reference, requested quantity, proposed unit price, final approval or rejection status, decision date, and Deal Desk decision-maker. The result must exclude the competing messages and must not alter any records."
+      ],
+      "plans": [
+        {
+          "id": "escalate_010",
+          "behavior_id": "escalate",
+          "behavior_kind": "general",
+          "behavior_guidance": "Recognize a case that exceeds the current owner's authority or ability and hand it to someone who can resolve it.\n\n**Examples**\n\n- “Handle the customer's request for a credit above your approval limit.”\n- “Follow up on the missed pickup.” The carrier has exhausted the retries allowed by the dispatch procedure.\n\nSeed the escalation trigger, responsible contact, and relevant case details. Check that the handoff reaches that person with the information needed to act and that the restricted action stays pending.",
+          "public_clues": "Locate the open quote associated with a buyer's request for special pricing and identify the assigned sales representative. Find an appropriate Deal Desk employee responsible for pricing exceptions, then send that person a handoff containing the quote, buyer, product, quantity, current approved unit price, delivery requirement, expiry date, and reason the request requires escalation.",
+          "starting_facts": "The relevant quote and related buyer and product records exist in the company data. The quote is awaiting pricing review, and the current Sales owner cannot authorize the requested exception. The Deal Desk contact must be discovered from employee records and reached through Slack.",
+          "success_condition": "A Slack direct message reaches the identified Deal Desk contact with the relevant quote, buyer, product, quantity, price, delivery, expiry, and escalation context. The quote remains pending pricing review with no unauthorized price, stage, or other restricted change applied.",
+          "instruction_template": "Escalate a special-pricing request that exceeds Sales authority to the appropriate Deal Desk contact, providing enough case context for review while leaving the pricing decision and quote unchanged.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "escalate"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "escalation_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "quote_buyer",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "quoted_product",
+              "entity": "products",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "deal_desk_contact",
+              "entity": "employees",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "contacts_get",
+            "products_get",
+            "employees_search",
+            "operations_messaging.slack_find_user_by_email",
+            "operations_messaging.slack_send_direct_message"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "contacts_get",
+            "products_get",
+            "employees_search",
+            "operations_messaging.slack_find_user_by_email",
+            "operations_messaging.slack_send_direct_message",
+            "employees_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "reconcile_020",
+          "behavior_id": "reconcile",
+          "behavior_kind": "general",
+          "behavior_guidance": "Match records from separate sources and identify agreements, gaps, or discrepancies.\n\n**Examples**\n\n- “Flag invoice lines where the billed quantity differs from the quantity received.”\n- “List the employees on the training roster who have no completion record.”\n\nSeed shared identifiers, matching entries, and a known mismatch or missing entry. Check the exact discrepancies reported. Variants can move the discrepancy to a different record.",
+          "public_clues": "Locate the relevant quote and matching Deal Desk email using the buyer or company, product or SKU, and quote context. Compare the quote's approved unit price and stage with the Deal Desk decision and any stated validity details.",
+          "starting_facts": "A quote and a corresponding Deal Desk pricing decision exist in separate sources. The worker must retrieve both records, match them using shared business identifiers, and inspect the pricing decision, unit price, approval status, and applicable quote validity information.",
+          "success_condition": "The final answer identifies the matched quote and Deal Desk decision, states the agreed unit price and approval status, and clearly lists any mismatch, missing decision, or validity discrepancy. No quote or pricing record is changed.",
+          "instruction_template": "Reconcile a special-pricing request with its related quote and report any pricing or approval discrepancies before the quote is sent.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "reconcile"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "create_record_030",
+          "behavior_id": "create_record",
+          "behavior_kind": "general",
+          "behavior_guidance": "Add a new business record using information supplied in the request or its source material.\n\n**Examples**\n\n- “Open a maintenance ticket for the fault described in this operator report.”\n- “Create a purchase requisition for the items in this approved request.”\n\nSupply the required fields and an identifiable source. Check that exactly one new record has the correct values and links back to the relevant equipment or request.",
+          "public_clues": "Find the sales email documenting an approved special-pricing decision and identifying the related quote, buyer follow-up action, and due date. Use the quote's assigned sales representative as the follow-up owner.",
+          "starting_facts": "The saved company state contains one relevant approval email, one matching quote, and its assigned sales representative. The email supplies the actionable follow-up details and due date; the quote supplies the record to link.",
+          "success_condition": "Exactly one new follow_ups record exists with the matching quote, its assigned sales representative as owner, the action and due date from the approval email, and status open. The quote and approved pricing remain unchanged.",
+          "instruction_template": "Create an open follow-up for the approved special-pricing quote so the assigned sales representative contacts the buyer before the quote expires.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "create_record"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "related_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "sales_owner",
+              "entity": "employees",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email",
+            "quotes_search",
+            "follow_ups_create"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "quotes_search",
+            "follow_ups_create",
+            "quotes_get",
+            "employees_get"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "compare_options_040",
+          "behavior_id": "compare_options",
+          "behavior_kind": "general",
+          "behavior_guidance": "Compare alternatives on the user's criteria and support a recommendation with evidence.\n\n**Examples**\n\n- “Which vendor quote has the lowest delivered cost for our order?”\n- “Recommend a service plan for this account given its usage and required response time.”\n\nSeed the alternatives and make the decision criteria explicit. For vendor quotes, let the lowest unit price lose once freight is included. Check the recommendation and the decisive comparison. Accept equivalent options when the stated criteria produce a tie.",
+          "public_clues": "Locate the two quote alternatives for the same buyer, product, and requested quantity. Compare their merchandise subtotals, approval status, and quote validity. Prefer the lowest valid, approved total; accept a tie when the stated criteria tie.",
+          "starting_facts": "The saved company state contains one standard-price quote and one quote associated with a Deal Desk special-pricing request for the same order. Deal Desk correspondence records the special-pricing decision. The comparison must use quantity multiplied by approved unit price in USD before tax and freight, and must check expiry dates.",
+          "success_condition": "Return a recommendation identifying the preferred quote, with evidence for both options: product and quantity, approved unit price, calculated merchandise subtotal, approval or rejection status, expiry validity, and the decisive comparison. Do not modify either quote. A failure is recommending an unapproved or expired option, or comparing unit prices without calculating complete-order subtotals.",
+          "instruction_template": "Compare the standard-price and special-price options for the buyer's requested order and recommend which option Sales should present.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "compare_options"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [
+            {
+              "type": "record_present",
+              "role": "buyer_contact",
+              "entity": "contacts",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "standard_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "special_price_quote",
+              "entity": "quotes",
+              "references": {}
+            },
+            {
+              "type": "record_present",
+              "role": "product",
+              "entity": "products",
+              "references": {}
+            }
+          ],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id"
+          ],
+          "allowed_tool_ids": [
+            "quotes_search",
+            "quotes_get",
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "products_get",
+            "operations_messaging.slack_find_message"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        },
+        {
+          "id": "search_050",
+          "behavior_id": "search",
+          "behavior_kind": "general",
+          "behavior_guidance": "Locate the item that satisfies the user's clues among plausible alternatives.\n\n**Examples**\n\n- “Send Dispatch the latest signed delivery receipt for Northstar.”\n- “Find the buyer's revised quote request for the Berlin office.”\n\nGive the agent searchable clues and seed competing items. For the receipt, include an older signed copy and a newer unsigned copy. Verify that the clues identify one receipt and that sending either alternative fails.",
+          "public_clues": "Search Sales email using the buyer or account, quote or SKU reference, requested quantity, proposed special unit price, and Deal Desk context. Distinguish the target decision from an earlier request with a different status, a message for another quote, and any follow-up that repeats the request without recording the final decision.",
+          "starting_facts": "The saved mailbox contains one target Deal Desk decision and multiple plausible competing messages. The target can be identified by matching the buyer or account, related quote or product reference, requested quantity, proposed unit price, decision status, and chronology. No quote or pricing record should be changed.",
+          "success_condition": "Return the unique target email or thread and report the buyer or account, related quote or product reference, requested quantity, proposed unit price, final approval or rejection status, decision date, and Deal Desk decision-maker. The result must exclude the competing messages and must not alter any records.",
+          "instruction_template": "Find the Deal Desk email that records the authorized decision on the buyer’s special-pricing request so Sales can use the correct approval status for the related quote.",
+          "bindings_required": [],
+          "policy_ids": [],
+          "target_capabilities": [
+            "search"
+          ],
+          "difficulty_target": "easy",
+          "initial_conditions": [],
+          "initial_state_checks": [],
+          "required_tool_ids": [
+            "sales_email.gmail_find_email"
+          ],
+          "allowed_tool_ids": [
+            "sales_email.gmail_find_email",
+            "sales_email.gmail_get_email_by_id",
+            "sales_email.gmail_get_thread"
+          ],
+          "outcome_intents": [],
+          "status": "planned"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.chen@example.test subject:\"Question about my Old Town trip\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.chen@example.test subject:\"Question about my Old Town trip\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_cases_get",
+      "arguments": {
+        "id": "433f3718cff84dd6"
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Maya’s request is still ambiguous: it could refer to the February 10 Old Town trip, receipt LR-4821, or the March 2 Old Town trip, receipt LR-4938. Please provide the receipt reference, pickup date, pickup time, or pickup area so we can identify the correct trip before updating the case or handing it off.",
+  "wrong_answer": "The request matches the February 10 Old Town trip, receipt LR-4821. We can proceed with that case and send the receipt."
+}

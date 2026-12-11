@@ -1,0 +1,22 @@
+{
+  "scenario_id": "create_record_007-v001",
+  "task_plan_id": "create_record_007",
+  "family_id": "family_007",
+  "instruction": "Search the support inbox for the rider-support email reporting a lost item after a ride. It mentions a blue umbrella left in the rear seat on the East Village to Tech Park trip and the receipt reference LR-5402. Use the sender, receipt reference, pickup details, and trip date to identify the exact rider and trip. Create exactly one new support case linked to that rider and trip. Set category to lost_property, queue to driver_operations, status to open, and response_deadline to 2025-04-11T16:00:00+00:00. Include the blue umbrella and its last-seen rear-seat location in issue_summary. Set promised_next_action to state that the trip reference and item details will be relayed to Driver Operations without sharing the rider's or driver's personal contact information.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "support_email_inbox.gmail_list_emails"
+  ],
+  "difficulty": "easy"
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "required_product_search",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls WHERE tool_id = 'products_search' AND json_extract(arguments, '$.filters.sku') = 'BW-DOCK-12') THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer identifies LinkDock 12 (SKU BW-DOCK-12), states 18 docking stations, states the catalog unit price as $289 USD, and correctly calculates the merchandise subtotal as $5,202 USD (18 × $289), explicitly excluding tax and freight. Equivalent wording and formatting are acceptable.",
+      "evidence_sql": "SELECT json_extract(data, '$.model_name') AS model_name, json_extract(data, '$.sku') AS sku, json_extract(data, '$.standard_unit_price_usd') AS standard_unit_price_usd, json_extract(data, '$.product_category') AS product_category FROM before_rows WHERE entity = 'products' AND json_extract(data, '$.sku') = 'BW-DOCK-12'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "quote_present",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM before_rows WHERE entity='quotes' AND id='64082a4f20176ab7' AND json_extract(data,'$.requested_quantity')=36 AND json_extract(data,'$.approved_unit_price_usd')=399.0) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The answer identifies 36 units at an approved unit price of $399 USD per unit, explicitly shows the multiplication 36 units × $399 per unit, and gives the correctly computed merchandise subtotal of $14,364 USD before tax and freight. Equivalent wording and formatting are acceptable, but copying either operand, omitting the unit relationship, using another price or quantity, or including tax or freight fails.",
+      "evidence_sql": "SELECT json_extract(data,'$.requested_quantity') AS requested_quantity, json_extract(data,'$.approved_unit_price_usd') AS approved_unit_price_usd, json_extract(data,'$.requested_quantity') * json_extract(data,'$.approved_unit_price_usd') AS merchandise_subtotal_usd, 'USD' AS currency, 'before tax and freight' AS scope FROM before_rows WHERE entity='quotes' AND id='64082a4f20176ab7'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

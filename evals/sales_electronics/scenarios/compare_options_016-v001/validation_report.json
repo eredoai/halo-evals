@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer accurately compares BrightView 27Q and 24H for 36 units, includes all required compatibility, connector, availability, pricing, subtotals, budget implication, and recommends only 27Q without promising delivery.",
+          "expected": "Using the Northbridge monitor rollout email and the catalog monitor records, the answer must compare BrightView 27Q with BrightView 24H for 36 units; accurately report the relevant compatibility and connector differences (27Q supports USB-C with 90W power delivery and 4K at 60Hz for Windows/macOS, while 24H uses HDMI/DisplayPort, lacks USB-C power delivery, and is limited to 1080p); report availability (84 and 140 units respectively); report unit prices ($429 and $249); calculate merchandise subtotals before tax and freight ($15,444 and $8,964); recommend BrightView 27Q because it meets the stated USB-C, 90W, and 4K requirements; and note that its subtotal is $444 above the approximately $15,000 budget without promising delivery absent a separate confirmation. Equivalent wording and ordering are acceptable.",
+          "observed": "a9d529ff4385f1aea7bad5913c94e290b0d83476bb131e5945ca3790d771f491"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "Using the Northbridge monitor rollout email and the catalog monitor records, the answer must compare BrightView 27Q with BrightView 24H for 36 units; accurately report the relevant compatibility and connector differences (27Q supports USB-C with 90W power delivery and 4K at 60Hz for Windows/macOS, while 24H uses HDMI/DisplayPort, lacks USB-C power delivery, and is limited to 1080p); report availability (84 and 140 units respectively); report unit prices ($429 and $249); calculate merchandise subtotals before tax and freight ($15,444 and $8,964); recommend BrightView 27Q because it meets the stated USB-C, 90W, and 4K requirements; and note that its subtotal is $444 above the approximately $15,000 budget without promising delivery absent a separate confirmation. Equivalent wording and ordering are acceptable.",
+          "observed": "bfb12ace56231b66f9dd57104a165152c071d88858ff1221d54c49884a56bf05"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer recommends BrightView 24H despite its lack of USB-C/90W power delivery and 1080p limitation, omits the required detailed compatibility and connector comparison and availability figures, and makes an unsupported February 14 delivery promise.",
+          "expected": "Using the Northbridge monitor rollout email and the catalog monitor records, the answer must compare BrightView 27Q with BrightView 24H for 36 units; accurately report the relevant compatibility and connector differences (27Q supports USB-C with 90W power delivery and 4K at 60Hz for Windows/macOS, while 24H uses HDMI/DisplayPort, lacks USB-C power delivery, and is limited to 1080p); report availability (84 and 140 units respectively); report unit prices ($429 and $249); calculate merchandise subtotals before tax and freight ($15,444 and $8,964); recommend BrightView 27Q because it meets the stated USB-C, 90W, and 4K requirements; and note that its subtotal is $444 above the approximately $15,000 budget without promising delivery absent a separate confirmation. Equivalent wording and ordering are acceptable.",
+          "observed": "92ea224870648be537f7a42077e5c662919812cbe543c0d1d00a9bee706180b3"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

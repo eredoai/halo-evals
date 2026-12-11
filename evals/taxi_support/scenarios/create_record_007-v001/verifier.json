@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "new_lost_property_case",
+        "sql": "WITH source_messages AS (SELECT json_extract(m.value,'$.from_') AS sender, json_extract(m.value,'$.from') AS sender_alt, json_extract(m.value,'$.body_plain') AS body FROM before_apps b, json_each(b.data,'$.messages') m WHERE b.app='gmail' AND lower(COALESCE(json_extract(m.value,'$.body_plain'),'')) LIKE '%blue umbrella%' AND lower(COALESCE(json_extract(m.value,'$.body_plain'),'')) LIKE '%lr-5402%' AND lower(COALESCE(json_extract(m.value,'$.body_plain'),'')) LIKE '%east village%' AND lower(COALESCE(json_extract(m.value,'$.body_plain'),'')) LIKE '%tech park%'), source AS (SELECT COALESCE(sender,sender_alt) AS sender, body FROM source_messages), target_riders AS (SELECT r.id FROM before_rows r JOIN source s ON json_extract(r.data,'$.registered_email')=s.sender WHERE r.entity='riders'), target_trips AS (SELECT t.id, json_extract(t.data,'$.rider_id') AS rider_id FROM before_rows t JOIN target_riders r ON json_extract(t.data,'$.rider_id')=r.id WHERE t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-5402' AND json_extract(t.data,'$.pickup_area')='East Village' AND json_extract(t.data,'$.dropoff_area')='Tech Park'), new_cases AS (SELECT a.id, a.data FROM after_rows a WHERE a.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity=a.entity AND b.id=a.id)), apps_unchanged AS (SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM before_apps b WHERE NOT EXISTS (SELECT 1 FROM after_apps a WHERE a.app=b.app AND a.data=b.data)) AND NOT EXISTS (SELECT 1 FROM after_apps a WHERE NOT EXISTS (SELECT 1 FROM before_apps b WHERE b.app=a.app AND b.data=a.data)) THEN 1 ELSE 0 END AS ok) SELECT CASE WHEN (SELECT COUNT(*) FROM source)=1 AND (SELECT COUNT(*) FROM target_riders)=1 AND (SELECT COUNT(*) FROM target_trips)=1 AND (SELECT COUNT(*) FROM new_cases)=1 AND (SELECT ok FROM apps_unchanged)=1 AND EXISTS (SELECT 1 FROM new_cases n JOIN target_trips t ON json_extract(n.data,'$.trip_id')=t.id AND json_extract(n.data,'$.rider_id')=t.rider_id WHERE json_extract(n.data,'$.category')='lost_property' AND json_extract(n.data,'$.queue')='driver_operations' AND json_extract(n.data,'$.status')='open' AND json_extract(n.data,'$.response_deadline')='2025-04-11T16:00:00+00:00' AND lower(CAST(json_extract(n.data,'$.issue_summary') AS TEXT)) LIKE '%blue umbrella%' AND lower(CAST(json_extract(n.data,'$.issue_summary') AS TEXT)) LIKE '%rear seat%' AND lower(CAST(json_extract(n.data,'$.issue_summary') AS TEXT)) LIKE '%east village%' AND lower(CAST(json_extract(n.data,'$.issue_summary') AS TEXT)) LIKE '%tech park%' AND lower(CAST(json_extract(n.data,'$.promised_next_action') AS TEXT)) LIKE '%driver operations%' AND lower(CAST(json_extract(n.data,'$.promised_next_action') AS TEXT)) LIKE '%trip reference%' AND (lower(CAST(json_extract(n.data,'$.promised_next_action') AS TEXT)) LIKE '%item details%' OR lower(CAST(json_extract(n.data,'$.promised_next_action') AS TEXT)) LIKE '%blue umbrella%') AND lower(CAST(json_extract(n.data,'$.promised_next_action') AS TEXT)) LIKE '%without sharing%' AND lower(CAST(json_extract(n.data,'$.promised_next_action') AS TEXT)) LIKE '%personal contact%') THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

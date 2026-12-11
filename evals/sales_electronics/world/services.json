@@ -1,0 +1,963 @@
+{
+  "services": [
+    {
+      "id": "sales_email",
+      "category": "email",
+      "provider": "automationbench",
+      "app": "gmail",
+      "purpose": "Receive buyer requirements, send product recommendations and quotes, reconcile revisions, communicate delivery commitments, and follow up before quote expiry."
+    },
+    {
+      "id": "operations_messaging",
+      "category": "team_messaging",
+      "provider": "automationbench",
+      "app": "slack",
+      "purpose": "Coordinate warehouse stock and delivery confirmations, compatible alternatives, split shipments, and deal desk discount approvals with sales."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "sales_email",
+      "target": "operations_messaging",
+      "description": "Sales forwards buyer requirements, quote details, delivery needs, and discount requests for warehouse and deal desk coordination."
+    },
+    {
+      "source": "operations_messaging",
+      "target": "sales_email",
+      "description": "Warehouse and deal desk return stock confirmations, delivery information, alternatives, split-shipment options, and pricing decisions for buyer communication."
+    }
+  ],
+  "provider_seed_schema": {
+    "$defs": {
+      "Attachment": {
+        "additionalProperties": false,
+        "description": "A file attached to a Gmail message.",
+        "properties": {
+          "id": {
+            "description": "Unique identifier for this Gmail record",
+            "title": "Id",
+            "type": "string"
+          },
+          "message_id": {
+            "description": "ID of the message this attachment belongs to",
+            "title": "Message Id",
+            "type": "string"
+          },
+          "filename": {
+            "description": "Name of the attached file",
+            "title": "Filename",
+            "type": "string"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Content type of the attachment",
+            "title": "Mime Type"
+          },
+          "size": {
+            "default": 0,
+            "description": "File size measured in bytes",
+            "title": "Size",
+            "type": "integer"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Attachment content encoded as base64",
+            "title": "Data"
+          }
+        },
+        "required": [
+          "message_id",
+          "filename"
+        ],
+        "title": "Attachment",
+        "type": "object"
+      },
+      "Channel": {
+        "additionalProperties": false,
+        "description": "A Slack channel, which may be public, private, or a direct message conversation.",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "is_channel": {
+            "default": true,
+            "title": "Is Channel",
+            "type": "boolean"
+          },
+          "is_private": {
+            "default": false,
+            "title": "Is Private",
+            "type": "boolean"
+          },
+          "is_archived": {
+            "default": false,
+            "title": "Is Archived",
+            "type": "boolean"
+          },
+          "is_general": {
+            "default": false,
+            "title": "Is General",
+            "type": "boolean"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Topic"
+          },
+          "purpose": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Purpose"
+          },
+          "creator_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Creator Id"
+          },
+          "created": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Created"
+          },
+          "member_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Member Ids",
+            "type": "array"
+          },
+          "channel_type": {
+            "default": "public",
+            "enum": [
+              "public",
+              "private",
+              "dm",
+              "mpim"
+            ],
+            "title": "Channel Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "Channel",
+        "type": "object"
+      },
+      "Draft": {
+        "additionalProperties": false,
+        "description": "A Gmail draft that wraps an unsent message.\n\nDrafts serve as a holding container for messages that have not been sent yet.",
+        "properties": {
+          "id": {
+            "description": "Unique identifier for this Gmail record",
+            "title": "Id",
+            "type": "string"
+          },
+          "message_id": {
+            "description": "ID of the underlying message stored in this draft",
+            "title": "Message Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message_id"
+        ],
+        "title": "Draft",
+        "type": "object"
+      },
+      "GmailState": {
+        "additionalProperties": false,
+        "description": "Top-level container holding all Gmail object collections for a simulated account.",
+        "properties": {
+          "messages": {
+            "items": {
+              "$ref": "#/$defs/automationbench__schema__gmail__message__Message"
+            },
+            "title": "Messages",
+            "type": "array"
+          },
+          "labels": {
+            "items": {
+              "$ref": "#/$defs/Label"
+            },
+            "title": "Labels",
+            "type": "array"
+          },
+          "drafts": {
+            "items": {
+              "$ref": "#/$defs/Draft"
+            },
+            "title": "Drafts",
+            "type": "array"
+          },
+          "attachments": {
+            "items": {
+              "$ref": "#/$defs/Attachment"
+            },
+            "title": "Attachments",
+            "type": "array"
+          },
+          "threads": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Threads",
+            "type": "array"
+          }
+        },
+        "title": "GmailState",
+        "type": "object"
+      },
+      "Label": {
+        "additionalProperties": false,
+        "description": "A Gmail label used to categorize and organize messages.",
+        "properties": {
+          "id": {
+            "description": "Unique identifier for this Gmail record",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "description": "Human-readable name of the label",
+            "title": "Name",
+            "type": "string"
+          },
+          "label_type": {
+            "default": "user",
+            "description": "Whether the label is a 'system' or 'user' label",
+            "title": "Label Type",
+            "type": "string"
+          },
+          "message_list_visibility": {
+            "default": "show",
+            "description": "Controls whether labeled messages appear in the message list",
+            "title": "Message List Visibility",
+            "type": "string"
+          },
+          "label_list_visibility": {
+            "default": "labelShow",
+            "description": "Controls whether this label appears in the label list",
+            "title": "Label List Visibility",
+            "type": "string"
+          },
+          "background_color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Hex color code for the label background",
+            "title": "Background Color"
+          },
+          "text_color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Hex color code for the label text",
+            "title": "Text Color"
+          },
+          "messages_total": {
+            "default": 0,
+            "description": "Number of messages carrying this label",
+            "title": "Messages Total",
+            "type": "integer"
+          },
+          "messages_unread": {
+            "default": 0,
+            "description": "Number of unread messages carrying this label",
+            "title": "Messages Unread",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "Label",
+        "type": "object"
+      },
+      "Reaction": {
+        "additionalProperties": false,
+        "description": "An emoji reaction attached to a Slack message.",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "user_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "User Ids",
+            "type": "array"
+          },
+          "count": {
+            "default": 1,
+            "title": "Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "Reaction",
+        "type": "object"
+      },
+      "SlackState": {
+        "additionalProperties": false,
+        "description": "Top-level container holding all Slack object collections for a simulated workspace.",
+        "properties": {
+          "channels": {
+            "items": {
+              "$ref": "#/$defs/Channel"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/$defs/automationbench__schema__slack__message__Message"
+            },
+            "title": "Messages",
+            "type": "array"
+          },
+          "users": {
+            "items": {
+              "$ref": "#/$defs/User"
+            },
+            "title": "Users",
+            "type": "array"
+          },
+          "dms": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Dms",
+            "type": "array"
+          }
+        },
+        "title": "SlackState",
+        "type": "object"
+      },
+      "User": {
+        "additionalProperties": false,
+        "description": "A member of a Slack workspace.",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Username"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Email"
+          },
+          "first_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "First Name"
+          },
+          "last_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Last Name"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Title"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Phone"
+          },
+          "status_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status Text"
+          },
+          "status_emoji": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status Emoji"
+          },
+          "is_admin": {
+            "default": false,
+            "title": "Is Admin",
+            "type": "boolean"
+          },
+          "is_owner": {
+            "default": false,
+            "title": "Is Owner",
+            "type": "boolean"
+          },
+          "is_bot": {
+            "default": false,
+            "title": "Is Bot",
+            "type": "boolean"
+          },
+          "is_deleted": {
+            "default": false,
+            "title": "Is Deleted",
+            "type": "boolean"
+          },
+          "tz": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tz"
+          },
+          "tz_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tz Label"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "User",
+        "type": "object"
+      },
+      "WorldMeta": {
+        "additionalProperties": false,
+        "description": "Metadata about the world state.",
+        "properties": {
+          "schema_version": {
+            "default": "0.1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "current_time": {
+            "format": "date-time",
+            "title": "Current Time",
+            "type": "string"
+          },
+          "no_same_sender_noise": {
+            "default": false,
+            "title": "No Same Sender Noise",
+            "type": "boolean"
+          },
+          "allowed_services": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Allowed Services"
+          }
+        },
+        "title": "WorldMeta",
+        "type": "object"
+      },
+      "automationbench__schema__gmail__message__Message": {
+        "additionalProperties": false,
+        "description": "A single Gmail message with headers, body, and metadata.",
+        "properties": {
+          "id": {
+            "description": "Unique identifier for this Gmail record",
+            "title": "Id",
+            "type": "string"
+          },
+          "thread_id": {
+            "description": "Identifier for the conversation thread",
+            "title": "Thread Id",
+            "type": "string"
+          },
+          "from_": {
+            "default": "user@gmail.com",
+            "description": "Email address of the sender",
+            "title": "From",
+            "type": "string"
+          },
+          "from_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Friendly display name of the sender",
+            "title": "From Name"
+          },
+          "to": {
+            "description": "Primary recipient addresses",
+            "items": {
+              "type": "string"
+            },
+            "title": "To",
+            "type": "array"
+          },
+          "cc": {
+            "description": "Carbon-copy recipient addresses",
+            "items": {
+              "type": "string"
+            },
+            "title": "Cc",
+            "type": "array"
+          },
+          "bcc": {
+            "description": "Blind carbon-copy recipient addresses",
+            "items": {
+              "type": "string"
+            },
+            "title": "Bcc",
+            "type": "array"
+          },
+          "reply_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Address replies should be directed to",
+            "title": "Reply To"
+          },
+          "in_reply_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ID of the message this one replies to",
+            "title": "In Reply To"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Subject line of the email",
+            "title": "Subject"
+          },
+          "body_plain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Plain-text version of the message body",
+            "title": "Body Plain"
+          },
+          "body_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "HTML-formatted version of the message body",
+            "title": "Body Html"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Short preview excerpt of the message",
+            "title": "Snippet"
+          },
+          "label_ids": {
+            "description": "Labels currently applied to this message",
+            "items": {
+              "type": "string"
+            },
+            "title": "Label Ids",
+            "type": "array"
+          },
+          "attachment_ids": {
+            "description": "IDs of files attached to this message",
+            "items": {
+              "type": "string"
+            },
+            "title": "Attachment Ids",
+            "type": "array"
+          },
+          "is_read": {
+            "default": false,
+            "description": "Whether the message has been read",
+            "title": "Is Read",
+            "type": "boolean"
+          },
+          "is_starred": {
+            "default": false,
+            "description": "Whether the message is starred",
+            "title": "Is Starred",
+            "type": "boolean"
+          },
+          "has_attachments": {
+            "default": false,
+            "description": "Whether the message has one or more attachments",
+            "title": "Has Attachments",
+            "type": "boolean"
+          },
+          "date": {
+            "description": "Timestamp of when the message was sent or received (ms since epoch)",
+            "title": "Date",
+            "type": "integer"
+          },
+          "internal_date": {
+            "description": "Internal Gmail timestamp for the message (ms since epoch)",
+            "title": "Internal Date",
+            "type": "integer"
+          },
+          "size_estimate": {
+            "default": 1000,
+            "description": "Approximate message size in bytes",
+            "title": "Size Estimate",
+            "type": "integer"
+          }
+        },
+        "title": "Message",
+        "type": "object"
+      },
+      "automationbench__schema__slack__message__Message": {
+        "additionalProperties": false,
+        "description": "A Slack message posted in a channel or direct message thread.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Id"
+          },
+          "ts": {
+            "title": "Ts",
+            "type": "string"
+          },
+          "channel_id": {
+            "title": "Channel Id",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "thread_ts": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Thread Ts"
+          },
+          "reply_count": {
+            "default": 0,
+            "title": "Reply Count",
+            "type": "integer"
+          },
+          "is_bot": {
+            "default": false,
+            "title": "Is Bot",
+            "type": "boolean"
+          },
+          "bot_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bot Name"
+          },
+          "bot_icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bot Icon"
+          },
+          "reactions": {
+            "items": {
+              "$ref": "#/$defs/Reaction"
+            },
+            "title": "Reactions",
+            "type": "array"
+          },
+          "attachments": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Attachments",
+            "type": "array"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Created At"
+          },
+          "edited_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Edited At"
+          },
+          "is_deleted": {
+            "default": false,
+            "title": "Is Deleted",
+            "type": "boolean"
+          },
+          "scheduled_message_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Scheduled Message Id"
+          },
+          "post_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Post At"
+          }
+        },
+        "required": [
+          "channel_id",
+          "user_id",
+          "text"
+        ],
+        "title": "Message",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "meta": {
+        "$ref": "#/$defs/WorldMeta"
+      },
+      "gmail": {
+        "$ref": "#/$defs/GmailState"
+      },
+      "slack": {
+        "$ref": "#/$defs/SlackState"
+      }
+    },
+    "title": "AutomationBenchSeed",
+    "type": "object"
+  }
+}

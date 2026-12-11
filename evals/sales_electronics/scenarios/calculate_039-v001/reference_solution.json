@@ -1,0 +1,25 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "approved"
+        },
+        "limit": 100
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The quote is for 36 units at $399 USD per unit. Calculation: 36 units × $399 per unit = $14,364 USD merchandise subtotal, before tax and freight. This uses the quote's approved unit price under Brightwire's quote-price policy.",
+  "wrong_answer": "The quote is for 36 units at $399 USD per unit. Calculation: 36 units × $399 per unit = $399 USD merchandise subtotal, before tax and freight. This uses the quote's approved unit price under Brightwire's quote-price policy."
+}

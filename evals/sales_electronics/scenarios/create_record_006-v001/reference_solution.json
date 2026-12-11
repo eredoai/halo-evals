@@ -1,0 +1,185 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:chloe.hall@sunrise.edu subject:MeetCam HD",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "contacts_search",
+      "arguments": {
+        "filters": {
+          "work_email": "chloe.hall@sunrise.edu"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "model_name": "MeetCam HD"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "employees_search",
+      "arguments": {
+        "filters": {
+          "work_email": "jordan.lee@brightwire.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "quotes_create",
+      "arguments": {
+        "values": {
+          "buyer": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "product": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "sales_rep": {
+            "$result": [
+              4,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "requested_quantity": 8,
+          "required_delivery_date": "2025-04-25",
+          "approved_unit_price_usd": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "standard_unit_price_usd"
+            ]
+          },
+          "expiry_date": "2025-04-15",
+          "stage": "draft"
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:chloe.hall@sunrise.edu subject:MeetCam HD",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "contacts_search",
+      "arguments": {
+        "filters": {
+          "work_email": "chloe.hall@sunrise.edu"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "model_name": "MeetCam HD"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "employees_search",
+      "arguments": {
+        "filters": {
+          "work_email": "jordan.lee@brightwire.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "quotes_create",
+      "arguments": {
+        "values": {
+          "buyer": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "product": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "sales_rep": {
+            "$result": [
+              4,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "requested_quantity": 8,
+          "required_delivery_date": "2025-04-25",
+          "approved_unit_price_usd": 699,
+          "expiry_date": "2025-04-15",
+          "stage": "sent"
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Created one draft quote for Chloe Hall’s Sunrise University request: 8 MeetCam HD cameras at the catalog price, due April 25, 2025, with an April 15, 2025 expiry."
+}

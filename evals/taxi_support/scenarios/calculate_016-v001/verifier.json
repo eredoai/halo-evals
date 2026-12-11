@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The final answer must identify Maya Chen’s LR-4821 receipt and report an itemized fare sum of $27.75 USD, a captured trip charge of $31.75 USD, a discrepancy of $4.00 USD, and that the itemized sum is lower than the captured charge. Equivalent wording and clearly labeled calculations are acceptable.",
+      "evidence_sql": "SELECT json_extract(m.value,'$.from_') AS sender, json_extract(m.value,'$.subject') AS subject, json_extract(t.data,'$.receipt_reference') AS receipt_reference, json_extract(t.data,'$.base_fare_usd') + json_extract(t.data,'$.metered_fare_usd') + json_extract(t.data,'$.tolls_usd') + json_extract(t.data,'$.tip_usd') AS itemized_sum_usd, json_extract(t.data,'$.total_captured_usd') AS captured_charge_usd, json_extract(t.data,'$.total_captured_usd') - (json_extract(t.data,'$.base_fare_usd') + json_extract(t.data,'$.metered_fare_usd') + json_extract(t.data,'$.tolls_usd') + json_extract(t.data,'$.tip_usd')) AS discrepancy_usd, 'lower' AS comparison FROM before_apps a, json_each(json_extract(a.data,'$.messages')) m, before_rows t WHERE a.app='gmail' AND json_extract(m.value,'$.from_')='maya.chen@example.test' AND json_extract(m.value,'$.body_plain') LIKE '%LR-4821%' AND t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-4821' LIMIT 1"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

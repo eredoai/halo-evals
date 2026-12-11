@@ -1,0 +1,30 @@
+Populate a single business case using the plan and the existing company database below. Follow the
+selected behavior's full guidance and the task's own required starting facts. Inspect the entire
+baseline first. Reuse existing identities, correspondence and facts whenever they fit. Include only
+missing facts in new_records and new_messages. A case must be solvable through the listed public tools.
+Make relevant clues discoverable, competing records plausible and decisions unambiguous according to
+the requested behavior. For a clarification task, supply the intended ambiguity.
+
+Each record_present role needs exactly one entry in record_bindings. Its value is the existing row ID
+or the local key of an added row. New records use unique keys and fields matching their entity schema.
+Reference fields may name existing IDs or other new row keys. If a calculation, comparison or aggregation
+depends on several rows, include those rows in the same collection and account for the background rows.
+When a case email or Slack message identifies a database record, use [[record:role]] in its subject
+or text with the actual record_bindings role. An unbound newly added row can use [[record:new_row_key]].
+The loader inserts the real database ID in the published message. This lets the agent read the message
+and use the discovered ID in a get tool. Never invent a display code as a substitute for a record ID.
+
+Correspondence uses the selected communication apps, real mailboxes, meaningful subject and text,
+and exact timezone-aware timestamps between window_start and baseline.as_of. For Slack, use employee
+mailboxes or dispatch@example.test. For Slack supply channel as the public channel name without a leading
+#. Reuse the actual channel named by the business request or policy. To make a new destination available,
+add a relevant prior message in that channel. Messages in a thread share the same channel.
+The native thread for a new conversation is assigned by the loader.
+For a follow-up, thread_id can name an existing thread or the key of an earlier new message of the same
+app. An optional evidence_bindings mapping labels relevant messages for the private grader; use
+existing event IDs or new message keys.
+Do not expose internal locators or a grading answer in the public clues.
+
+{{ context | tojson }}
+Response schema
+{{ schema | tojson }}

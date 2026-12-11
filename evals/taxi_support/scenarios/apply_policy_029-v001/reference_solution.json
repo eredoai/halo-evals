@@ -1,0 +1,122 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:liam.ortiz@example.test cancellation fee",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": {
+            "$result": [
+              1,
+              "message",
+              "from"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_status": "canceled"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "category": "cancellation_fee",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            5,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_search",
+      "arguments": {
+        "filters": {
+          "charge_type": "cancellation_fee",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "The request is from Liam Ortiz and concerns receipt LR-5584. The matching trip on April 9, 2025 is canceled by the driver, has a $5.00 cancellation fee, and captured $24.00. Its related support case is a cancellation-fee case in the Billing queue with escalated status. An existing adjustment request for the same trip and charge type requests $5.00 and is pending. Under the policy, the captured driver-canceled fee qualifies for a $5.00 Billing adjustment. Keep the existing request pending until Billing records settlement, and do not create a duplicate request.",
+  "wrong_answer": "The LR-5584 trip was canceled by the rider, so the $5.00 fee should be routed to Billing for review without an eligible adjustment. The existing request is already settled, so no further action is needed."
+}

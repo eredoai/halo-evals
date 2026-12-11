@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The final answer identifies the email whose subject is \"Northbridge final revised monitor request\", from maya.patel@northbridge.edu, dated 2025-01-13 09:00 UTC, with message ID 855e66ff44ad0aff and thread ID 62badcd838b1cc51. It explains that the message explicitly says it is the final revision for the February rollout, confirms 36 BrightView 27Q monitors with USB-C, 90W charging, 4K at 60Hz, and February 14 delivery, while the earlier draft requests a recommendation without connector detail and the separate message concerns a March pilot rather than the February rollout.",
+      "evidence_sql": "SELECT json_extract(m.value,'$.subject') AS subject, json_extract(m.value,'$.from_') AS sender, datetime(json_extract(m.value,'$.date')/1000,'unixepoch') AS message_date, json_extract(m.value,'$.id') AS message_id, json_extract(m.value,'$.thread_id') AS thread_id, json_extract(m.value,'$.body_plain') AS body FROM before_apps b, json_each(json_extract(b.data,'$.messages')) m WHERE b.app='gmail' AND json_extract(m.value,'$.from_')='maya.patel@northbridge.edu' AND lower(json_extract(m.value,'$.subject')) LIKE '%final revised%' AND lower(json_extract(m.value,'$.body_plain')) LIKE '%final revision for the february rollout%' AND lower(json_extract(m.value,'$.body_plain')) LIKE '%36 brightview 27q%'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

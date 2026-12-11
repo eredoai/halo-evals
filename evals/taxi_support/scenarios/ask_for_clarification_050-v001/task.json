@@ -1,0 +1,19 @@
+{
+  "scenario_id": "ask_for_clarification_050-v001",
+  "task_plan_id": "ask_for_clarification_050",
+  "family_id": "family_010",
+  "instruction": "As of April 10, 2025, review Maya Chen’s latest Rider Support email, “Question about my Old Town trip,” against all open Rider Support cases and the available trip records. Determine whether the request uniquely identifies a trip or case. If it remains ambiguous, do not update a case or hand anything off; reply with a specific clarification request naming the trip detail Maya must provide, such as the receipt reference, pickup date, pickup time, or pickup area.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "support_cases_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "support_cases_search",
+    "support_cases_get",
+    "trips_search"
+  ],
+  "difficulty": "easy"
+}

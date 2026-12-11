@@ -1,0 +1,21 @@
+{
+  "scenario_id": "reconcile_042-v001",
+  "task_plan_id": "reconcile_042",
+  "family_id": "family_002",
+  "instruction": "Review the email from Maya Chen at maya.chen@example.test about reconciling receipt LR-4821 for her February 10, 2025 ride from Old Town to Central Station, picked up at 08:40 UTC. Match the sender to the rider directory, compare the request with all trips for that rider, and report the matched rider and trip only when uniquely supported. State which receipt, pickup-route, and date/time details agree, explicitly identify any discrepancy—including the emailed captured total versus the trip record—and do not guess if ambiguity remains. Use only the available public search and read tools and provide the complete reconciliation in your final response.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "riders_get",
+    "trips_get"
+  ],
+  "difficulty": "easy"
+}

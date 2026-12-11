@@ -1,0 +1,50 @@
+<section class="file-preview">
+  <div class="panel-head">
+    <h3>{{ file.path.name }}</h3>
+    <a class="button small"
+       href="/download?{{ {'file':file.path.relative_to(root).as_posix()}|urlencode }}"
+       hx-boost="false"
+       download>Download ↓</a>
+  </div><small>{{ file.size }} bytes{% if file.section=="Verifiers" %} · Evaluator only{% endif %}</small>
+  {% if notice %}
+    <p class="note">{{ notice }}</p>
+  {% endif %}
+  {% if records is defined %}
+    <form class="toolbar compact">{{ hidden_fields(query,['p','collection','records']) }}{% if collections %}
+      <label>
+        Collection<select name="collection">
+        {% for c in collections %}
+          <option {% if c==collection %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+        </select>
+      </label>
+  {% endif %}
+  <label class="search">
+    Search records<input name="records" value="{{ record_search }}">
+  </label>
+  <button>Apply</button>
+</form>
+<div class="pagination">
+  <small>{{ total }} matching records · Page {{ page_number }} of {{ pages }}</small><span>
+    {% if page_number>1 %}
+      <a href="{{ link(p=page_number-1) }}">← Previous</a>
+    {% endif %}
+    {% if page_number<pages %}
+      <a href="{{ link(p=page_number+1) }}">Next →</a>
+    {% endif %}
+  </span>
+</div>
+{% for record in records %}
+  <details class="record" {% if loop.first %}open{% endif %}>
+    <summary>{{ record.get('id',record.get('Record key','Record ' ~ ((page_number-1)*50+loop.index))) if record is mapping else 'Record ' ~ ((page_number-1)*50+loop.index) }}</summary>
+    <pre>{{ record|pretty }}</pre>
+  </details>
+{% endfor %}
+{% endif %}
+{% if raw_text is defined %}
+  <details {% if records is not defined %}open{% endif %}>
+    <summary>File contents</summary>
+    <pre>{{ raw_text }}</pre>
+  </details>
+{% endif %}
+</section>

@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "expiry_date_correct",
+        "sql": "SELECT CASE WHEN instr(:answer, (SELECT json_extract(data,'$.expiry_date') FROM before_rows WHERE entity='quotes' AND id='64082a4f20176ab7')) > 0 THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": {
+      "criterion": "The answer identifies the expiry_date currently stored on quote 64082a4f20176ab7.",
+      "evidence_sql": "SELECT id, json_extract(data,'$.expiry_date') AS expiry_date FROM before_rows WHERE entity='quotes' AND id='64082a4f20176ab7'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

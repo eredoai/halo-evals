@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The response must identify receipt LR-5012, calculate the itemized total by adding base fare, metered fare, tolls, and tip as 31.25 USD, state the captured charge as 35.25 USD, and clearly conclude that the amounts do not agree. Equivalent wording is acceptable.",
+      "evidence_sql": "SELECT json_extract(t.data,'$.receipt_reference') AS receipt_reference, json_extract(t.data,'$.base_fare_usd') AS base_fare_usd, json_extract(t.data,'$.metered_fare_usd') AS metered_fare_usd, json_extract(t.data,'$.tolls_usd') AS tolls_usd, json_extract(t.data,'$.tip_usd') AS tip_usd, round(json_extract(t.data,'$.base_fare_usd') + json_extract(t.data,'$.metered_fare_usd') + json_extract(t.data,'$.tolls_usd') + json_extract(t.data,'$.tip_usd'),2) AS itemized_total_usd, json_extract(t.data,'$.total_captured_usd') AS captured_usd, CASE WHEN round(json_extract(t.data,'$.base_fare_usd') + json_extract(t.data,'$.metered_fare_usd') + json_extract(t.data,'$.tolls_usd') + json_extract(t.data,'$.tip_usd'),2)=json_extract(t.data,'$.total_captured_usd') THEN 'agree' ELSE 'do not agree' END AS comparison, json_extract(m.value,'$.body_plain') AS support_email_body FROM before_rows t JOIN before_apps g ON g.app='gmail' JOIN json_each(g.data,'$.messages') m WHERE t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-5012' AND json_extract(m.value,'$.body_plain') LIKE '%LR-5012%' LIMIT 1"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

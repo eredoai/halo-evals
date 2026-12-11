@@ -1,0 +1,10 @@
+{
+  "id": "reconcile_042-v001",
+  "world_revision": "662ce5396d36fd215fa4f5e7f4c2214440abf51bf2afb71090b05d9e7790ea7c",
+  "task_plan_id": "reconcile_042",
+  "family_id": "family_002",
+  "state_revision": "6abfde92f11f304975ecf376f049ac89f1b0b1268d42fced1c403acd53ac199d",
+  "verifier_revision": "f357a9eb9cc7d7742bccb3e2b2fb657cc35f7e23e6db1298bc871cb9ee839e6d",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

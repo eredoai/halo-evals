@@ -1,0 +1,19 @@
+{
+  "scenario_id": "classify_and_route_020-v001",
+  "task_plan_id": "classify_and_route_020",
+  "family_id": "family_010",
+  "instruction": "Review the open receipt-copy support case for the rider who requested receipt LR-5077 for the March 12 Pine Avenue to Airport North ride. Use the current support workload and the case's response deadline as evidence. Determine the responsible queue from the case category and issue details, then update the case's issue summary and promised next action with the receipt reference, trip details, supporting evidence, and response deadline. Brief the next shift by posting a concise handoff in the queue-specific operations Slack channel, identifying the case and relevant trip or issue details without inventing facts. Receipt-copy and trip-identification issues belong to Rider Support; fare disputes and cancellation-fee issues belong to Billing; lost-property and pickup complaints belong to Driver Operations. Complete both the case update and the Slack handoff for the identified case as of 2025-04-10T09:30:00Z.",
+  "required_tool_ids": [
+    "support_cases_search",
+    "support_cases_update_followup",
+    "operations_escalation_messaging.slack_send_channel_message"
+  ],
+  "allowed_tool_ids": [
+    "support_cases_search",
+    "support_cases_update_followup",
+    "operations_escalation_messaging.slack_send_channel_message",
+    "support_cases_get",
+    "operations_escalation_messaging.slack_list_channels"
+  ],
+  "difficulty": "easy"
+}

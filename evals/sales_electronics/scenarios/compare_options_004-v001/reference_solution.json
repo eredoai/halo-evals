@@ -1,0 +1,43 @@
+{
+  "actions": [
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "product_category": "monitor"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "products_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "For Oakridge Academy’s 20-monitor rollout, I recommend the BrightView 27Q. It supports 4K at 60Hz, USB-C input with 90W power delivery, and Windows/macOS workstations. It has 84 units available and costs $429 each, so 20 units total $8,580 before tax and freight.\n\nThe BrightView 24H supports Windows workstations and HDMI-equipped laptops, with HDMI 1.4 and DisplayPort 1.2, but it has no USB-C power delivery and is limited to 1080p at 60Hz. It has 140 units available and costs $249 each, so 20 units total $4,980 before tax and freight.\n\nThe 24H is $3,600 less for the complete order, but the 27Q is the stronger fit because it satisfies the required USB-C charging and 4K capabilities.",
+  "wrong_answer": "I recommend the BrightView 24H because it is the cheaper option. For 20 units, it costs $8,580, compared with $4,980 for the BrightView 27Q, a $3,600 difference. Both are equally suitable for Windows and macOS, and the 24H provides the better value."
+}

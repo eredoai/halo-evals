@@ -1,0 +1,109 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "category": "receipt_copy",
+          "status": "open"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_cases_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_update_followup",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "id"
+          ]
+        },
+        "changes": {
+          "response_deadline": "2025-04-13T09:00:00+00:00",
+          "issue_summary": "Open receipt-copy case: rider requested receipt LR-5077 for the March 12 Pine Avenue to Airport North trip; response deadline is 2025-04-13T09:00:00+00:00.",
+          "promised_next_action": "Rider Support to verify the matching trip and send the LR-5077 receipt before the 2025-04-13T09:00:00+00:00 response deadline."
+        }
+      }
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_list_channels",
+      "arguments": {}
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_send_channel_message",
+      "arguments": {
+        "channel_name": "rider-support",
+        "text": "Shift handoff: open receipt-copy case for LR-5077, the March 12 Pine Avenue to Airport North trip. Rider Support owns this issue. Verify the matching trip and send the receipt before the 2025-04-13T09:00:00+00:00 response deadline."
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "category": "receipt_copy",
+          "status": "open"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_cases_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_update_followup",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "id"
+          ]
+        },
+        "changes": {
+          "response_deadline": "2025-04-13T09:00:00+00:00",
+          "issue_summary": "Open receipt-copy case for LR-5077, Pine Avenue to Airport North; send the receipt before the deadline.",
+          "promised_next_action": "Billing to review the captured fare and determine whether an adjustment is needed."
+        }
+      }
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_list_channels",
+      "arguments": {}
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_send_channel_message",
+      "arguments": {
+        "channel_name": "billing-escalations",
+        "text": "Shift handoff: LR-5077 Pine Avenue to Airport North receipt issue sent to Billing for fare review before 2025-04-13T09:00:00+00:00."
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The LR-5077 receipt-copy case was updated with its evidence and deadline, and the handoff was posted to Rider Support for next-shift action.",
+  "wrong_answer": "The LR-5077 fare issue was routed to Billing for fare review."
+}

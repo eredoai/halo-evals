@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The response identifies the matching February 10 Old Town-to-Central-Station trip and reports the receipt reference, base fare, metered fare, tolls, tip, calculated itemized total, captured total, and the complete discrepancy: the itemized components sum to 27.75 USD while the captured total is 31.75 USD, a 4.00 USD excess charge. Equivalent wording and ordering are acceptable, but omitting any requested value or misstating an agreement or discrepancy fails.",
+      "evidence_sql": "SELECT json_extract(t.data,'$.receipt_reference') AS receipt_reference, json_extract(t.data,'$.pickup_time') AS pickup_time, json_extract(t.data,'$.pickup_area') AS pickup_area, json_extract(t.data,'$.dropoff_area') AS dropoff_area, json_extract(t.data,'$.base_fare_usd') AS base_fare_usd, json_extract(t.data,'$.metered_fare_usd') AS metered_fare_usd, json_extract(t.data,'$.tolls_usd') AS tolls_usd, json_extract(t.data,'$.tip_usd') AS tip_usd, round(json_extract(t.data,'$.base_fare_usd') + json_extract(t.data,'$.metered_fare_usd') + json_extract(t.data,'$.tolls_usd') + json_extract(t.data,'$.tip_usd'),2) AS itemized_total_usd, json_extract(t.data,'$.total_captured_usd') AS captured_total_usd, round(json_extract(t.data,'$.total_captured_usd') - (json_extract(t.data,'$.base_fare_usd') + json_extract(t.data,'$.metered_fare_usd') + json_extract(t.data,'$.tolls_usd') + json_extract(t.data,'$.tip_usd')),2) AS discrepancy_usd, (SELECT json_extract(m.value,'$.body_plain') FROM before_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE a.app='gmail' AND json_extract(m.value,'$.from_')='maya.chen@example.test' AND json_extract(m.value,'$.body_plain') LIKE '%LR-4821%' LIMIT 1) AS receipt_email FROM before_rows t WHERE t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-4821' AND EXISTS (SELECT 1 FROM before_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE a.app='gmail' AND json_extract(m.value,'$.from_')='maya.chen@example.test' AND json_extract(m.value,'$.body_plain') LIKE '%LR-4821%')"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

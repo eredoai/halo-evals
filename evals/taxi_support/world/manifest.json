@@ -1,0 +1,47 @@
+{
+  "kind": "world",
+  "format_version": 3,
+  "world_id": "lantern_ride_support",
+  "world_revision": "662ce5396d36fd215fa4f5e7f4c2214440abf51bf2afb71090b05d9e7790ea7c",
+  "input_hashes": {
+    "world_config": "30cd8cb8e793dcbc2cecc2615414899e992c4cac5f490f28b5c5b0f5fc46442b"
+  },
+  "artifact_hashes": {
+    "company.json": "e400b395edfe89fdc53b83abf5d34ff685828c9425948c728ba7c08b89da9c54",
+    "domain_model.json": "b93ca572116ff8a7adc684bb98c34952e020be4306866fa7e962fd98eb0cc91d",
+    "domain_tools.jsonl": "6af944d57a5ff00314d9569306e31051e0f3a2b7d37a1f744082f16d5e24ae70",
+    "provider_config.json": "b9a3cb5cef7a83171fd121f81a940bcd044d48c2f68af85f5ae61c0f2b7bd8b9",
+    "services.json": "b4ee1bee6baa17588150f736d17033b4663af7c477281bca9a2cdd1ab8d77145",
+    "tools.json": "ce407688d8fa5027ee278fd92f987403fa853b907dc5731a05a81ad71e567927",
+    "validation_report.json": "4e50fdeede493601f21a9b8bed0d593882dfc9c2eeeb2f32523763c7f9a0577c"
+  },
+  "runtime_version": "0.1.0",
+  "provider_versions": {
+    "automationbench": "4a8e1061254004d9dac807054eed33fad7d1ff14"
+  },
+  "generator_version": "0.1.0",
+  "model_versions": {
+    "company": "gpt-5.6-luna",
+    "services": "gpt-5.6-luna",
+    "domain_model": "gpt-5.6-luna",
+    "domain_tools": "gpt-5.6-luna"
+  },
+  "prompt_versions": {
+    "company": "eb9286ac236bc9e10b003852057f9526b317a9eeafd3d3206d5b5eb83afde6ac",
+    "services": "705839d7d925f6e4e7ab84993abce66558b6a4004908e8a7ad573f61c2d49d34",
+    "domain_model": "7c93fceb925271a6efcae9527d73aeff339c4522f433ca406381db38a4b2029b",
+    "domain_tools": "cc57890c00f8c8885a41d3e088091d6242e745eb1a9a520469feb6b1a294e149"
+  },
+  "generation": {
+    "models": {
+      "default": {
+        "model": "gpt-5.6-luna",
+        "base_url": "http://127.0.0.1:18001/v1",
+        "api_key_env": "GENERATION_API_KEY",
+        "temperature": 0.2,
+        "timeout_seconds": 620.0
+      }
+    }
+  },
+  "status": "passed"
+}

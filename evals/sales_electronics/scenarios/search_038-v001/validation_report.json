@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "no_domain_mutations",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "no_app_mutations",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "Identifies exactly the revised email and matching quote, including all required IDs, buyer/product context, quantity change from 16 to 20, delivery date, revised stage, unit price, expiry, matching evidence, and the confirmation requirement preventing authorization to update.",
+          "expected": "Identify exactly the revised Oakridge request email and its matching open quote. Report the email's sender, subject, and message ID; the quote ID and buyer/product context; explain that the request changes the earlier quantity from 16 to 20, keeps or specifies BrightView 27Q and delivery on February 25, and matches the open quote's product, quantity, and delivery date. State the quote's revised stage, approved unit price, and expiry, and clearly note that the buyer asks for confirmation before changing the quote, so the request does not itself authorize an update. Equivalent wording is acceptable, but selecting the original request, an unrelated message, or a different quote fails.",
+          "observed": "0fa01d3b83b86e13ce4fc29ce4f05cd58d01391798bb5f274e2e8d128356e46b"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "no_domain_mutations",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "no_app_mutations",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "Identify exactly the revised Oakridge request email and its matching open quote. Report the email's sender, subject, and message ID; the quote ID and buyer/product context; explain that the request changes the earlier quantity from 16 to 20, keeps or specifies BrightView 27Q and delivery on February 25, and matches the open quote's product, quantity, and delivery date. State the quote's revised stage, approved unit price, and expiry, and clearly note that the buyer asks for confirmation before changing the quote, so the request does not itself authorize an update. Equivalent wording is acceptable, but selecting the original request, an unrelated message, or a different quote fails.",
+          "observed": "57fc2b6b74612398fb8f62c7c76e127ca98f4aa59aafa4f341702e88636ff721"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "no_domain_mutations",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "no_app_mutations",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer selects the original request and incorrectly dismisses the revised email as unrelated. It omits the required revised email ID, matching quote ID, evidence linking them, revised quantity and delivery date, quote stage, price, expiry, and confirmation-before-update constraint.",
+          "expected": "Identify exactly the revised Oakridge request email and its matching open quote. Report the email's sender, subject, and message ID; the quote ID and buyer/product context; explain that the request changes the earlier quantity from 16 to 20, keeps or specifies BrightView 27Q and delivery on February 25, and matches the open quote's product, quantity, and delivery date. State the quote's revised stage, approved unit price, and expiry, and clearly note that the buyer asks for confirmation before changing the quote, so the request does not itself authorize an update. Equivalent wording is acceptable, but selecting the original request, an unrelated message, or a different quote fails.",
+          "observed": "705ca2d548f70b69d35b2f9a7251ac1b40ec3ea4b23550a18b4ec9569d6d682d"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

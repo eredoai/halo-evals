@@ -1,0 +1,93 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:lucas.reed@oakridge.edu subject:\"Confirmed Oakridge revised quantity\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            4,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:lucas.reed@oakridge.edu subject:\"Confirmed Oakridge revised quantity\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            4,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The buyer-confirmed revised quantity is 24 units at the quote's approved price of $409 per unit. The revised merchandise subtotal is $9,816 before tax and freight. The original 20-unit quote subtotal was $8,180 before tax and freight, so the revision is an increase of $1,636 before tax and freight.",
+  "wrong_answer": "The revised merchandise subtotal is $8,180 before tax and freight, unchanged from the original quote, so the dollar difference is $0."
+}

@@ -1,0 +1,21 @@
+{
+  "scenario_id": "ask_for_clarification_014-v001",
+  "task_plan_id": "ask_for_clarification_014",
+  "family_id": "family_004",
+  "instruction": "I’m Maya Chen (maya.chen@example.test). A fare appears incorrect for my Old Town ride, but I don’t have the date or receipt number handy. Determine which trip I’m referring to from the support records. If the available records leave more than one plausible trip, reply here asking me for the trip date, pickup area, or receipt reference that distinguishes them. Do not explain or route the fare, create or update a case, or request an adjustment until I identify the correct trip.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_email_inbox.gmail_create_draft_reply",
+    "support_email_inbox.gmail_reply_to_email"
+  ],
+  "difficulty": "easy"
+}

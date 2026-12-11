@@ -1,0 +1,29 @@
+{
+  "scenario_id": "apply_policy_017-v001",
+  "task_plan_id": "apply_policy_017",
+  "family_id": "family_007",
+  "instruction": "Please handle Theo Walker’s lost-property request from the support inbox. The rider reports leaving a blue umbrella in the East Village to Tech Park ride. Identify the matching rider and trip, create exactly one open lost-property support case owned by Driver Operations with an appropriate response deadline and next action, and notify the Driver Operations Slack channel. Under the lost-property contact policy, the Slack notice may contain only the trip reference and item details; do not include the rider’s or driver’s personal phone number or email address. Complete both the case creation and the operational handoff.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "operations_escalation_messaging.slack_list_channels",
+    "operations_escalation_messaging.slack_send_channel_message"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "operations_escalation_messaging.slack_list_channels",
+    "operations_escalation_messaging.slack_send_channel_message",
+    "support_email_inbox.gmail_get_thread",
+    "riders_get",
+    "trips_get",
+    "drivers_get"
+  ],
+  "difficulty": "easy"
+}

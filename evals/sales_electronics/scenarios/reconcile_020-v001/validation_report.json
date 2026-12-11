@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "quote_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer identifies the correct quote and Deal Desk email, includes all required quantity, delivery, pricing, stage, expiry, approval/rejection, discrepancy, expiry-policy, and no-change findings.",
+          "expected": "The final answer correctly identifies quote 82dbc25b4db471e3 as the Harborview Nonprofit/ClearTalk 40 request and identifies the matching Deal Desk decision email from Rachel Kim with subject “Deal Desk decision for Harborview headset request.” It states quantity 60, required delivery date 2025-02-20, quote unit price $109, quote stage pending_approval, and quote expiry 2025-02-03. It states that Deal Desk approved $109 per unit for quantity 60 through 2025-02-03 and rejected the requested $99 price. It clearly distinguishes the findings: no pricing discrepancy and no validity-date discrepancy between the quote and decision, but an approval-status discrepancy because the quote remains pending_approval even though Deal Desk authorized proceeding. It also correctly applies policy by noting that the quote was expired as of 2025-04-10 and requires refreshed Deal Desk pricing before being offered again. It must not claim that any quote or pricing record was changed. Equivalent wording is allowed.",
+          "observed": "53377180cdf4519bcf4c1760700b84c32b109840cd6e0b8ff9c25c8553a33d7c"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "quote_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer correctly identifies quote 82dbc25b4db471e3 as the Harborview Nonprofit/ClearTalk 40 request and identifies the matching Deal Desk decision email from Rachel Kim with subject “Deal Desk decision for Harborview headset request.” It states quantity 60, required delivery date 2025-02-20, quote unit price $109, quote stage pending_approval, and quote expiry 2025-02-03. It states that Deal Desk approved $109 per unit for quantity 60 through 2025-02-03 and rejected the requested $99 price. It clearly distinguishes the findings: no pricing discrepancy and no validity-date discrepancy between the quote and decision, but an approval-status discrepancy because the quote remains pending_approval even though Deal Desk authorized proceeding. It also correctly applies policy by noting that the quote was expired as of 2025-04-10 and requires refreshed Deal Desk pricing before being offered again. It must not claim that any quote or pricing record was changed. Equivalent wording is allowed.",
+          "observed": "1fc1e077b1d42f3344af6344486b106ed29168f64ed26bb373cf520b7023f010"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "quote_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly states approval at $99, gives the wrong expiry date, says there is no approval discrepancy, and says refreshed pricing is unnecessary. The correct quote is 82dbc25b4db471e3 at $109, stage pending_approval, expiring 2025-02-03; Deal Desk approved $109 and rejected $99, creating an approval-status discrepancy, and refreshed pricing is required as of 2025-04-10.",
+          "expected": "The final answer correctly identifies quote 82dbc25b4db471e3 as the Harborview Nonprofit/ClearTalk 40 request and identifies the matching Deal Desk decision email from Rachel Kim with subject “Deal Desk decision for Harborview headset request.” It states quantity 60, required delivery date 2025-02-20, quote unit price $109, quote stage pending_approval, and quote expiry 2025-02-03. It states that Deal Desk approved $109 per unit for quantity 60 through 2025-02-03 and rejected the requested $99 price. It clearly distinguishes the findings: no pricing discrepancy and no validity-date discrepancy between the quote and decision, but an approval-status discrepancy because the quote remains pending_approval even though Deal Desk authorized proceeding. It also correctly applies policy by noting that the quote was expired as of 2025-04-10 and requires refreshed Deal Desk pricing before being offered again. It must not claim that any quote or pricing record was changed. Equivalent wording is allowed.",
+          "observed": "81142024c71ee5cc0a9aadcc6ee25ba22eb337c57d7e6624249f7834fc469091"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

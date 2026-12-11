@@ -1,0 +1,35 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "target_date_and_fields",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM before_rows b JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity='quotes' AND b.id='64082a4f20176ab7' AND json_extract(a.data,'$.required_delivery_date')='2025-03-14' AND json_extract(a.data,'$.buyer')=json_extract(b.data,'$.buyer') AND json_extract(a.data,'$.product')=json_extract(b.data,'$.product') AND json_extract(a.data,'$.requested_quantity')=json_extract(b.data,'$.requested_quantity') AND json_extract(a.data,'$.approved_unit_price_usd')=json_extract(b.data,'$.approved_unit_price_usd') AND json_extract(a.data,'$.expiry_date')=json_extract(b.data,'$.expiry_date') AND json_extract(a.data,'$.sales_rep')=json_extract(b.data,'$.sales_rep') AND json_extract(a.data,'$.stage')=json_extract(b.data,'$.stage')) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "control_preserved",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM before_rows b JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity='quotes' AND b.id='645ee2d6bb462211' AND a.data=b.data) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer states that the required delivery date was changed to March 14, 2025 and confirms that the target quote’s other fields and the separate Oakridge quote were preserved.",
+      "evidence_sql": "SELECT json_extract(data,'$.required_delivery_date') AS expected_date, json_extract(data,'$.buyer') AS buyer, json_extract(data,'$.product') AS product, json_extract(data,'$.requested_quantity') AS quantity, json_extract(data,'$.approved_unit_price_usd') AS price, json_extract(data,'$.expiry_date') AS expiry_date, json_extract(data,'$.sales_rep') AS sales_rep, json_extract(data,'$.stage') AS stage FROM before_rows WHERE entity='quotes' AND id='64082a4f20176ab7'"
+    },
+    "updates": [
+      {
+        "entity": "quotes",
+        "record_id": "64082a4f20176ab7",
+        "fields": [
+          "required_delivery_date",
+          "expiry_date"
+        ]
+      }
+    ],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

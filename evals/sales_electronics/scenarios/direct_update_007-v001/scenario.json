@@ -1,0 +1,10 @@
+{
+  "id": "direct_update_007-v001",
+  "world_revision": "b392feaf090c867cb619121a6a1b04182814608a687f9e31c12934b7cc1f1c9c",
+  "task_plan_id": "direct_update_007",
+  "family_id": "family_007",
+  "state_revision": "4913d34ed38c7886e1918e75d69f8058cc220f09fbcb0caf3f3ff33e253cb5ec",
+  "verifier_revision": "8f43b2c773d97adf5bc49d2abbc4cb9d0cd343ddc4810216744499cc15875789",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

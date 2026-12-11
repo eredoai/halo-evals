@@ -1,0 +1,19 @@
+{
+  "scenario_id": "reconcile_020-v001",
+  "task_plan_id": "reconcile_020",
+  "family_id": "family_010",
+  "instruction": "As of April 10, 2025, reconcile Harborview Nonprofit’s special-pricing request for 60 ClearTalk 40 USB headsets, requested at $99 per unit for delivery by February 20, with the related open quote and Deal Desk decision. Find the matching quote and Deal Desk email using the buyer/company, product, quantity, delivery date, and pricing context. Report the quote ID, unit price, stage, expiry date, and the Deal Desk approval or rejection, including whether the requested $99 price was authorized and whether any pricing, approval-status, or validity discrepancy exists. Apply Brightwire’s quote-price and quote-expiry policies: use the approved unit price, and do not offer an expired quote without refreshed Deal Desk pricing. Do not change any quote or pricing record. Return the complete reconciliation in your final response.",
+  "required_tool_ids": [
+    "quotes_search",
+    "quotes_get",
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "quotes_get",
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id"
+  ],
+  "difficulty": "easy"
+}

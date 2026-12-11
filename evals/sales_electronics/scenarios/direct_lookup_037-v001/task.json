@@ -1,0 +1,17 @@
+{
+  "scenario_id": "direct_lookup_037-v001",
+  "task_plan_id": "direct_lookup_037",
+  "family_id": "family_007",
+  "instruction": "Please find the open quote for Maya Patel at Northbridge University matching the revised February monitor request: 36 BrightView 27Q monitors, USB-C with 90W laptop charging, 4K at 60Hz, compatible with Windows and macOS. The buyer-confirmed revised delivery date is February 14. Report the quote's current required delivery date as stored in the quote record, clearly distinguishing it from the buyer-confirmed revised date. Do not change any records.",
+  "required_tool_ids": [
+    "quotes_search",
+    "quotes_get"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "quotes_get",
+    "contacts_search",
+    "products_search"
+  ],
+  "difficulty": "easy"
+}

@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "quote_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response accurately compares the email and quote, identifies all agreements and the superseded quantity, notes the quote price is not stated or accepted in the email, flags missing buyer confirmation and connector/compatibility details, explains the retain-versus-revise tradeoff, and recommends keeping the quote unchanged pending explicit confirmation without modifying records.",
+          "expected": "The response compares the latest Oakridge revised-request email with the matching quote and accurately identifies: (1) the product BrightView 27Q, quantity 20, and required delivery date February 25 as agreeing between the email and quote; (2) the earlier quantity of 16 as superseded by the requested quantity of 20; (3) that the quote records an approved unit price of $409 while the email does not state or accept a price; (4) any relevant missing information, including explicit buyer acceptance of the revised quote terms and any connector/compatibility detail not present in the revised email; (5) the tradeoff between retaining the current quote and pursuing a revision; and (6) a recommendation to keep the current quote unchanged pending explicit buyer confirmation, with no record modification.",
+          "observed": "ce7204847a5370ae20713210f3ee1c98ada7be4a64123badbfcba626e569b698"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "quote_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The response compares the latest Oakridge revised-request email with the matching quote and accurately identifies: (1) the product BrightView 27Q, quantity 20, and required delivery date February 25 as agreeing between the email and quote; (2) the earlier quantity of 16 as superseded by the requested quantity of 20; (3) that the quote records an approved unit price of $409 while the email does not state or accept a price; (4) any relevant missing information, including explicit buyer acceptance of the revised quote terms and any connector/compatibility detail not present in the revised email; (5) the tradeoff between retaining the current quote and pursuing a revision; and (6) a recommendation to keep the current quote unchanged pending explicit buyer confirmation, with no record modification.",
+          "observed": "228c24a80946e91c00ce8507759df60bb7ac4b5dd197b4f3e62dfb665ca03df4"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "quote_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly claims full buyer acceptance and recommends immediate revision, contradicting the email's request for confirmation. It omits the missing connector/compatibility detail, the retain-versus-revise tradeoff, and the recommendation to keep the quote unchanged pending explicit confirmation.",
+          "expected": "The response compares the latest Oakridge revised-request email with the matching quote and accurately identifies: (1) the product BrightView 27Q, quantity 20, and required delivery date February 25 as agreeing between the email and quote; (2) the earlier quantity of 16 as superseded by the requested quantity of 20; (3) that the quote records an approved unit price of $409 while the email does not state or accept a price; (4) any relevant missing information, including explicit buyer acceptance of the revised quote terms and any connector/compatibility detail not present in the revised email; (5) the tradeoff between retaining the current quote and pursuing a revision; and (6) a recommendation to keep the current quote unchanged pending explicit buyer confirmation, with no record modification.",
+          "observed": "14d91d004c946a25edd634db743c2226a0936d38a3d30c3db1f7cf43de618720"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

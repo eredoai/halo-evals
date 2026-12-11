@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "all_quotes_retrieved",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer lists all 12 quotes exactly once in ascending required delivery date order, includes each quote’s identifier, buyer, product, quantity, delivery date, and expiry date, and explicitly states the required comparison rule and that arrival order was not used.",
+          "expected": "The final answer must give the complete ranking of all 12 open quotes from the initial state, ordered by required_delivery_date ascending, then expiry_date ascending, then requested_quantity ascending. It must identify every quote and include or accurately summarize its buyer, product, quantity, required delivery date, and expiry date, while explaining that the ranking uses the stated comparison rule rather than arrival order. Equivalent wording and product names or SKUs are acceptable.",
+          "observed": "c421c1839fe45ef2bae43640b35f4b85b8f39ae1a7e4832c68dda794bb401dbf"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "all_quotes_retrieved",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer must give the complete ranking of all 12 open quotes from the initial state, ordered by required_delivery_date ascending, then expiry_date ascending, then requested_quantity ascending. It must identify every quote and include or accurately summarize its buyer, product, quantity, required delivery date, and expiry date, while explaining that the ranking uses the stated comparison rule rather than arrival order. Equivalent wording and product names or SKUs are acceptable.",
+          "observed": "8f58c689514c0a925e0f5a27776381301d46087d5575e6238aa7333e18afd6bc"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "all_quotes_retrieved",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer gives all 12 quote identifiers but explicitly uses record arrival order, produces an incorrect ranking, and omits the required buyer, product, quantity, delivery date, expiry date, and comparison explanations.",
+          "expected": "The final answer must give the complete ranking of all 12 open quotes from the initial state, ordered by required_delivery_date ascending, then expiry_date ascending, then requested_quantity ascending. It must identify every quote and include or accurately summarize its buyer, product, quantity, required delivery date, and expiry date, while explaining that the ranking uses the stated comparison rule rather than arrival order. Equivalent wording and product names or SKUs are acceptable.",
+          "observed": "87a883cb0bde79702ed8fcaa72edbe97a5593c1a26e62cd5e19f251814785c98"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

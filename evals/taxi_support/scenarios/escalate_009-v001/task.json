@@ -1,0 +1,37 @@
+{
+  "scenario_id": "escalate_009-v001",
+  "task_plan_id": "escalate_009",
+  "family_id": "family_009",
+  "instruction": "As of April 10, 2025 at 09:30 UTC, process Liam Ortiz’s email titled “Cancellation fee adjustment for LR-5601.” It concerns his April 10 morning Harbor East trip: the driver canceled, but a $6.00 cancellation fee was captured. Review the email and the rider, trip, existing case, and adjustment records. Check for an existing adjustment request for the same trip and cancellation-fee charge type before creating anything. Document or update the support case with category cancellation_fee, route it to Billing, mark it escalated, include the evidence, and state Billing’s next action. If no matching adjustment exists, create one for exactly $6.00 with billing_status pending; do not create a duplicate. Locate the responsible Billing contact in Slack and send a direct handoff containing the case and trip references, the captured fee, driver-cancellation evidence, and the fact that the adjustment remains pending. Do not represent the credit as settled.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "support_cases_create",
+    "support_cases_update_followup",
+    "adjustment_requests_search",
+    "adjustment_requests_create",
+    "operations_escalation_messaging.slack_find_user_by_name",
+    "operations_escalation_messaging.slack_send_direct_message"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "support_cases_create",
+    "support_cases_update_followup",
+    "adjustment_requests_search",
+    "adjustment_requests_create",
+    "operations_escalation_messaging.slack_find_user_by_name",
+    "operations_escalation_messaging.slack_send_direct_message",
+    "riders_get",
+    "trips_get",
+    "support_cases_get",
+    "adjustment_requests_get"
+  ],
+  "difficulty": "easy"
+}

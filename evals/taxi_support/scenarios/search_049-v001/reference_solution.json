@@ -1,0 +1,137 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:liam.ortiz@example.test LR-5584 cancellation fee",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5584"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "trip_id": {
+            "$result": [
+              3,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            4,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:liam.ortiz@example.test cancellation fee",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5533"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "trip_id": {
+            "$result": [
+              2,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The matching item is Liam Ortiz’s email, “Cancellation fee on LR-5584,” stating that the Harbor East to Civic Center trip was canceled by the driver and that a 5.00 USD cancellation fee was charged. The matching trip is canceled, receipt LR-5584, with a captured 5.00 USD cancellation fee. Its existing support case is case 94ef0a89cf57def7, an escalated Billing case, and the existing 5.00 USD cancellation-fee adjustment is pending. This is distinct from the older driver-canceled LR-4888 complaint, which is resolved, and the LR-5533 complaint, which concerns a rider-canceled trip. Link the correspondence to case 94ef0a89cf57def7 and do not create a duplicate adjustment. Billing should review and settle or reject the existing equal-to-fee adjustment; it remains pending until settlement is recorded.",
+  "wrong_answer": "The matching complaint is the rider-canceled LR-5533 trip. Because the fee was rider-caused, create a new 5.00 USD adjustment and route it to Billing instead of linking the correspondence to the existing LR-5584 case."
+}

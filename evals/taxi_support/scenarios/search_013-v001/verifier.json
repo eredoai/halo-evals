@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The final answer must identify Maya Chen as the rider and select exactly one trip whose initial record matches all supplied clues: the February 10, 2025 trip at 08:40 UTC from Old Town to Central Station with receipt reference LR-4821. It must report base fare $8.50, metered fare $14.25, tolls $2.00, tip $3.00, captured total $31.75, itemized sum $27.75, and that the itemized sum does not match because the captured charge is $4.00 higher. Equivalent wording and ordering are allowed, but selecting the competing March 2 Old Town trip, omitting the comparison, or failing to identify the $4.00 difference fails.",
+      "evidence_sql": "SELECT r.id AS rider_id, json_extract(r.data,'$.name') AS rider_name, json_extract(r.data,'$.registered_email') AS rider_email, t.id AS trip_id, json_extract(t.data,'$.receipt_reference') AS receipt_reference, json_extract(t.data,'$.pickup_time') AS pickup_time, json_extract(t.data,'$.pickup_area') AS pickup_area, json_extract(t.data,'$.dropoff_area') AS dropoff_area, json_extract(t.data,'$.base_fare_usd') AS base_fare_usd, json_extract(t.data,'$.metered_fare_usd') AS metered_fare_usd, json_extract(t.data,'$.tolls_usd') AS tolls_usd, json_extract(t.data,'$.tip_usd') AS tip_usd, ROUND(json_extract(t.data,'$.base_fare_usd') + json_extract(t.data,'$.metered_fare_usd') + json_extract(t.data,'$.tolls_usd') + json_extract(t.data,'$.tip_usd'),2) AS itemized_sum_usd, json_extract(t.data,'$.total_captured_usd') AS total_captured_usd, ROUND(json_extract(t.data,'$.total_captured_usd') - (json_extract(t.data,'$.base_fare_usd') + json_extract(t.data,'$.metered_fare_usd') + json_extract(t.data,'$.tolls_usd') + json_extract(t.data,'$.tip_usd')),2) AS captured_minus_itemized_usd, CASE WHEN ROUND(json_extract(t.data,'$.base_fare_usd') + json_extract(t.data,'$.metered_fare_usd') + json_extract(t.data,'$.tolls_usd') + json_extract(t.data,'$.tip_usd'),2) = json_extract(t.data,'$.total_captured_usd') THEN 1 ELSE 0 END AS itemized_matches FROM before_rows r JOIN before_rows t ON json_extract(r.data,'$.id')=json_extract(t.data,'$.rider_id') WHERE r.entity='riders' AND t.entity='trips' AND r.id='C0d4ec065c1dc5c26' AND t.id='888d24e49a0eb094'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

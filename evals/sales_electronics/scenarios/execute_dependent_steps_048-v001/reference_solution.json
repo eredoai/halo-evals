@@ -1,0 +1,266 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:olivia.chen@harborview.org subject:Harborview revised headset quantity",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "pending_approval"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "contacts_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "buyer"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "employees_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "sales_rep"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_create",
+      "arguments": {
+        "values": {
+          "quote": {
+            "$result": [
+              3,
+              "id"
+            ]
+          },
+          "owner": {
+            "$result": [
+              6,
+              "id"
+            ]
+          },
+          "action": "Confirm with Olivia Chen that the revised quantity is 72 ClearTalk 40 headsets for February 20 and confirm the current approved unit price of $109 before proceeding.",
+          "due_date": "2025-01-30",
+          "status": "open"
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            7,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_send_email",
+      "arguments": {
+        "to": {
+          "$result": [
+            6,
+            "work_email"
+          ]
+        },
+        "subject": "Harborview revised ClearTalk 40 request reconciliation",
+        "body": {
+          "$concat": [
+            "Matching quote: ",
+            {
+              "$result": [
+                3,
+                "id"
+              ]
+            },
+            ". The revised Harborview request agrees on ClearTalk 40 and the February 20 required delivery date. It changes the quantity from 60 to 72. The open quote records the current approved unit price as $109, which Olivia asked us to confirm; that price confirmation remains unresolved. Please confirm the revised quantity and current approved price with the buyer before proceeding. Follow-up ID: ",
+            {
+              "$result": [
+                8,
+                "id"
+              ]
+            }
+          ]
+        },
+        "body_type": "plain"
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:olivia.chen@harborview.org subject:Harborview revised headset quantity",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "pending_approval"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "contacts_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "buyer"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "employees_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "sales_rep"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_create",
+      "arguments": {
+        "values": {
+          "quote": {
+            "$result": [
+              2,
+              "id"
+            ]
+          },
+          "owner": {
+            "$result": [
+              4,
+              "id"
+            ]
+          },
+          "action": "Confirm the revised quantity of 72 ClearTalk 40 headsets and current approved price for Harborview.",
+          "due_date": "2025-01-30",
+          "status": "open"
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            5,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_send_email",
+      "arguments": {
+        "to": {
+          "$result": [
+            4,
+            "work_email"
+          ]
+        },
+        "subject": "Revised headset request",
+        "body": {
+          "$concat": [
+            "The revised request changes quantity to 72. Please handle it under quote ",
+            {
+              "$result": [
+                2,
+                "id"
+              ]
+            },
+            ". Follow-up ID: ",
+            {
+              "$result": [
+                6,
+                "id"
+              ]
+            }
+          ]
+        },
+        "body_type": "plain"
+      }
+    }
+  ],
+  "side_effect_actions": []
+}

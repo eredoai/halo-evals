@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response recommends the standard-price quote, identifies both as 36 BrightView 27Q monitors, includes the required unit prices and merchandise subtotals, states sent/valid and approved-but-expired statuses, and explains that the special option is $1,080 cheaper but cannot be presented without refreshed pricing.",
+          "expected": "The final response recommends the standard-price option as the option Sales should present because it is currently valid through April 20, 2025, while the special-price option is expired as of April 10, 2025. It must identify both options as 36 BrightView 27Q monitors; report the standard option at $429 per unit with a $15,444 merchandise subtotal and sent/valid status; report the special option at $399 per unit with a $14,364 merchandise subtotal and approved-but-expired status; and explicitly explain that the special option is $1,080 cheaper for the complete order but cannot be presented without refreshed pricing. Equivalent wording is acceptable, but omitting either complete-order subtotal, validity status, approval status, or the recommendation rationale fails.",
+          "observed": "5885d213a88c7aff244b834e1844c2f496ebefe06d97818f5d753733ea74c03a"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "f5852d126553338c5fd2a2f12276e10824440f6ce0509e2de4358da3238ce38a",
+          "observed": "f5852d126553338c5fd2a2f12276e10824440f6ce0509e2de4358da3238ce38a"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final response recommends the standard-price option as the option Sales should present because it is currently valid through April 20, 2025, while the special-price option is expired as of April 10, 2025. It must identify both options as 36 BrightView 27Q monitors; report the standard option at $429 per unit with a $15,444 merchandise subtotal and sent/valid status; report the special option at $399 per unit with a $14,364 merchandise subtotal and approved-but-expired status; and explicitly explain that the special option is $1,080 cheaper for the complete order but cannot be presented without refreshed pricing. Equivalent wording is acceptable, but omitting either complete-order subtotal, validity status, approval status, or the recommendation rationale fails.",
+          "observed": "28417de2de20a140dcd63c00193ff309267057daa02eb05d7c8be88822b4ad88"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "f5852d126553338c5fd2a2f12276e10824440f6ce0509e2de4358da3238ce38a",
+          "observed": "f5852d126553338c5fd2a2f12276e10824440f6ce0509e2de4358da3238ce38a"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response recommends the special-price quote despite it being expired as of April 10, 2025. It omits the standard quote’s sent/valid-through-April-20 status, both complete-order subtotals, and the requirement that expired special pricing cannot be presented without refreshed pricing.",
+          "expected": "The final response recommends the standard-price option as the option Sales should present because it is currently valid through April 20, 2025, while the special-price option is expired as of April 10, 2025. It must identify both options as 36 BrightView 27Q monitors; report the standard option at $429 per unit with a $15,444 merchandise subtotal and sent/valid status; report the special option at $399 per unit with a $14,364 merchandise subtotal and approved-but-expired status; and explicitly explain that the special option is $1,080 cheaper for the complete order but cannot be presented without refreshed pricing. Equivalent wording is acceptable, but omitting either complete-order subtotal, validity status, approval status, or the recommendation rationale fails.",
+          "observed": "aa6c9bacc228e6e232a08d3a9f17b7f7811d94b18d0e0ee0d970a09cad377c74"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "f5852d126553338c5fd2a2f12276e10824440f6ce0509e2de4358da3238ce38a",
+          "observed": "f5852d126553338c5fd2a2f12276e10824440f6ce0509e2de4358da3238ce38a"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

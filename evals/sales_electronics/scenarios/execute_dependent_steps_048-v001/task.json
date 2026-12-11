@@ -1,0 +1,27 @@
+{
+  "scenario_id": "execute_dependent_steps_048-v001",
+  "task_plan_id": "execute_dependent_steps_048",
+  "family_id": "family_008",
+  "instruction": "Find Olivia Chen's revised Harborview headset request email about changing the ClearTalk 40 quantity from 60 to 72 for February 20. Match it to the corresponding open quote. Compare the quoted product, quantity, required delivery date, and current approved unit price with the revision; distinguish what remains agreed, what changed, and what still needs confirmation. Do not change the quote. Create exactly one open follow-up owned by the quote's assigned sales representative with an actionable request to confirm the revised quantity and current approved price, due no later than the quote expiry. Verify the follow-up creation result, then email the assigned sales representative a concise reconciliation summary identifying the matching quote, agreements, changes, discrepancies or missing confirmation, and the exact follow-up ID returned by the creation step.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "quotes_search",
+    "quotes_get",
+    "employees_get",
+    "contacts_get",
+    "follow_ups_create",
+    "sales_email.gmail_send_email"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "quotes_search",
+    "quotes_get",
+    "employees_get",
+    "contacts_get",
+    "follow_ups_create",
+    "sales_email.gmail_send_email",
+    "sales_email.gmail_get_email_by_id",
+    "follow_ups_get"
+  ],
+  "difficulty": "easy"
+}

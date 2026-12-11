@@ -1,0 +1,87 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.chen@example.test subject:\"Receipt reconciliation\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": {
+            "$result": [
+              1,
+              "message",
+              "from"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "The email is from Maya Chen, registered at maya.chen@example.test. It uniquely matches her February 10, 2025 trip from Old Town to Central Station, picked up at 08:40 UTC, receipt LR-4821. The receipt reference, pickup route, and date/time agree. The discrepancy is the captured total: Maya’s email reports 30.75 USD, while the trip record reports 31.75 USD, a 1.00 USD difference.",
+  "wrong_answer": "The email is from Maya Chen and matches receipt LR-4938 for the March 2, 2025 Old Town trip. The route and receipt details agree, and the captured total is 22.50 USD with no discrepancy."
+}

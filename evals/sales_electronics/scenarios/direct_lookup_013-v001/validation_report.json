@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "approved_price_in_answer",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer states the approved quote price is $399 USD per monitor, matching the required unit price and not reporting a subtotal or catalog price.",
+          "expected": "The final answer states that the approved quote price for Maya Patel's 36 BrightView 27Q monitors due February 14, 2025 is 399 USD per monitor, without substituting the catalog price or reporting a subtotal. Equivalent wording is acceptable.",
+          "observed": "a8c7ba8ee74881b799c4e0f7697e85ced495988da04d7aa21304cfb6ea5b8b4c"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "approved_price_in_answer",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer states that the approved quote price for Maya Patel's 36 BrightView 27Q monitors due February 14, 2025 is 399 USD per monitor, without substituting the catalog price or reporting a subtotal. Equivalent wording is acceptable.",
+          "observed": "f16a58bdc91128f1a32fdad1baf424a06b45d7f24866004a50120c0a7efdb883"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "approved_price_in_answer",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer states $429 per monitor, but the approved quote price is $399 per monitor.",
+          "expected": "The final answer states that the approved quote price for Maya Patel's 36 BrightView 27Q monitors due February 14, 2025 is 399 USD per monitor, without substituting the catalog price or reporting a subtotal. Equivalent wording is acceptable.",
+          "observed": "b1f5d7f294331974255d0968215de0135609635af0fb69bc9ff4f6d212e3435c"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

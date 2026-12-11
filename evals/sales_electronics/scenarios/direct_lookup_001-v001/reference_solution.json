@@ -1,0 +1,21 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": "64082a4f20176ab7"
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": "64082a4f20176ab7"
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "2025-01-31",
+  "wrong_answer": "2025-02-14"
+}

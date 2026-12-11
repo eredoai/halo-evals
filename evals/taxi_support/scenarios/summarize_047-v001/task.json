@@ -1,0 +1,26 @@
+{
+  "scenario_id": "summarize_047-v001",
+  "task_plan_id": "summarize_047",
+  "family_id": "family_007",
+  "instruction": "Please review the relevant lost-property request and its follow-up updates for Theo Walker, identify the matching April 3, 2025 East Village to Tech Park trip, create the lost-property support case, and send Driver Operations a concise handoff containing only the trip reference and current item details. Treat the latest correction as authoritative over the earlier report. Then summarize the matched rider, trip, current item and last-seen location, created case ID, and notification outcome for me. Do not include anyone’s personal phone number or email address.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_thread",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "operations_escalation_messaging.slack_send_channel_message"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_thread",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "operations_escalation_messaging.slack_send_channel_message",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_get",
+    "trips_get"
+  ],
+  "difficulty": "easy"
+}

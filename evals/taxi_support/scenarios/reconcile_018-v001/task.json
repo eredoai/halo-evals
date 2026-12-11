@@ -1,0 +1,24 @@
+{
+  "scenario_id": "reconcile_018-v001",
+  "task_plan_id": "reconcile_018",
+  "family_id": "family_008",
+  "instruction": "Please reconcile my recent fare-review email with the matching rider, trip, and support-case records. I am Maya Chen, and the email concerns my February 10 Old Town to Central Station ride, receipt LR-4821. Report the matched rider, trip, and case; state the agreements across the email and records; identify every missing detail or discrepancy, including the itemized fare versus captured total; and cite the supporting fields. Then update the matched support case’s issue summary, response deadline, and promised next action with the verified reconciliation and the next action supported by the evidence. Keep the case with the appropriate Billing queue and do not change unrelated fields. Return the reconciliation and the completed update in your final response.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "support_cases_search",
+    "trips_search",
+    "support_cases_update_followup"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "support_cases_search",
+    "trips_search",
+    "support_cases_update_followup",
+    "support_cases_get",
+    "trips_get",
+    "riders_search"
+  ],
+  "difficulty": "easy"
+}

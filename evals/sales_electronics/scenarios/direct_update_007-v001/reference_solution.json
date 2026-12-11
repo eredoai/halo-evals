@@ -1,0 +1,41 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": "645ee2d6bb462211"
+      }
+    },
+    {
+      "tool_id": "quotes_update_dates",
+      "arguments": {
+        "id": "645ee2d6bb462211",
+        "changes": {
+          "required_delivery_date": "2025-02-27",
+          "expiry_date": "2025-02-08"
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": "645ee2d6bb462211"
+      }
+    },
+    {
+      "tool_id": "quotes_update_dates",
+      "arguments": {
+        "id": "645ee2d6bb462211",
+        "changes": {
+          "required_delivery_date": "2025-02-27",
+          "expiry_date": "2025-02-27"
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Quote 645ee2d6bb462211 was updated to the buyer-confirmed required delivery date of 2025-02-27. All other quote fields and unrelated quotes were preserved.",
+  "wrong_answer": "Quote 645ee2d6bb462211 was updated to 2025-02-27 and its expiry was extended to 2025-02-27."
+}

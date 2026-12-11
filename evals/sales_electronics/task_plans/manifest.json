@@ -1,0 +1,55 @@
+{
+  "kind": "task_plans",
+  "format_version": 1,
+  "world_id": "brightwire_electronics",
+  "world_revision": "b392feaf090c867cb619121a6a1b04182814608a687f9e31c12934b7cc1f1c9c",
+  "task_plans_revision": "28deb75019151953b7cfce8293ed8f3e87ba9d23fb880a8f0f9496257c638276",
+  "artifact_hashes": {
+    "tasks.json": "b55d30324cbc5088721e14a6373e3a6f12be9d90bc280e85fdbc3e62b8f5978f",
+    "validation_report.json": "3d08cbae69e58a226f0aa617493ff73f2ddba22b4d9ad06ca8f3d8915294ec91"
+  },
+  "model_versions": {
+    "tasks": "gpt-5.6-luna"
+  },
+  "prompt_versions": {
+    "behaviors": "d8881139db3012a8b2ff81ea14ba921a8db9b413bdb273a37942dc9d0f01afe1"
+  },
+  "generation": {
+    "tasks": {
+      "families": 10,
+      "plans_per_family": 5,
+      "max_concurrency": 2,
+      "target_workflows": [],
+      "target_capabilities": [],
+      "behaviors": {
+        "direct_lookup": {
+          "kind": "general"
+        },
+        "search": {
+          "kind": "general"
+        },
+        "calculate": {
+          "kind": "general"
+        },
+        "compare_options": {},
+        "ask_for_clarification": {},
+        "create_record": {},
+        "direct_update": {},
+        "reconcile": {},
+        "apply_policy": {},
+        "escalate": {},
+        "prioritize": {},
+        "execute_dependent_steps": {}
+      }
+    },
+    "model": {
+      "model": "gpt-5.6-luna",
+      "base_url": "http://127.0.0.1:18001/v1",
+      "api_key_env": "GENERATION_API_KEY",
+      "temperature": 0.2,
+      "timeout_seconds": 620.0
+    },
+    "seed": 42
+  },
+  "status": "passed"
+}

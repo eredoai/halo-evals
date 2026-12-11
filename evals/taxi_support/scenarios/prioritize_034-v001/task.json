@@ -1,0 +1,17 @@
+{
+  "scenario_id": "prioritize_034-v001",
+  "task_plan_id": "prioritize_034",
+  "family_id": "family_004",
+  "instruction": "As of April 10, 2025 at 09:30 UTC, rank every eligible emailed fare-dispute case currently in Lantern Ride Support's support inbox and matching unresolved support cases. Use each case's response deadline as the primary priority rule; if deadlines tie, use the earliest arrival time of the rider's fare-dispute email as the tie-breaker. Return the complete ranking, identify which case should be handled next, state each case's response deadline and email arrival order, and explain any tie or tie-break decision. Do not rank by inbox arrival order alone.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_cases_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_cases_search",
+    "trips_get",
+    "support_email_inbox.gmail_get_email_by_id"
+  ],
+  "difficulty": "easy"
+}

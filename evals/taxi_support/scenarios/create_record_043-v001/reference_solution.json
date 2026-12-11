@@ -1,0 +1,251 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:nora.patel@example.test subject:\"Receipt copy for airport ride\""
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "nora.patel@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5077"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_search",
+      "arguments": {
+        "filters": {
+          "charge_type": "total_charge",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_create",
+      "arguments": {
+        "values": {
+          "billing_status": "pending",
+          "case_id": {
+            "$result": [
+              5,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "charge_type": "total_charge",
+          "reason": "Captured charge of 38.00 USD exceeds the itemized base fare, metered fare, tolls, and tip total of 34.00 USD by 4.00 USD for receipt LR-5077.",
+          "requested_amount_usd": 4.0,
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:nora.patel@example.test subject:\"Receipt copy for airport ride\""
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "nora.patel@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5077"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_search",
+      "arguments": {
+        "filters": {
+          "charge_type": "total_charge",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_create",
+      "arguments": {
+        "values": {
+          "billing_status": "pending",
+          "case_id": {
+            "$result": [
+              5,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "charge_type": "total_charge",
+          "reason": "Captured charge appears approximately 2.00 USD above the itemized fare for receipt LR-5077.",
+          "requested_amount_usd": 2.0,
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Nora Patel’s March 12 Pine Avenue–Airport North trip, receipt LR-5077, has an itemized fare of $34.00 (base $8.50, metered $18.00, tolls $4.50, tip $3.00) versus a captured charge of $38.00, a $4.00 discrepancy. No existing total-charge adjustment was found, so I created exactly one pending $4.00 adjustment linked to the existing support case and matching trip. It remains pending until Billing records settlement.",
+  "wrong_answer": "Nora Patel’s LR-5077 fare discrepancy was $2.00, so I created a pending $2.00 total-charge adjustment linked to the support case."
+}

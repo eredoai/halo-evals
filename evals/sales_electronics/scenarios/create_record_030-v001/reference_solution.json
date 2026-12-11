@@ -1,0 +1,135 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:rachel.kim@brightwire.test subject:Deal Desk decision"
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "pending_approval"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "employees_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "sales_rep"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_create",
+      "arguments": {
+        "values": {
+          "action": "Contact Harborview buyer with the approved ClearTalk 40 quote at $109 per unit before the quote expires",
+          "due_date": "2025-02-03",
+          "owner": {
+            "$result": [
+              3,
+              "id"
+            ]
+          },
+          "quote": {
+            "$result": [
+              2,
+              "id"
+            ]
+          },
+          "status": "open"
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:rachel.kim@brightwire.test subject:Deal Desk decision"
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "pending_approval"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "employees_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "sales_rep"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_create",
+      "arguments": {
+        "values": {
+          "action": "Contact Harborview buyer with the approved ClearTalk 40 quote at $109 per unit before the quote expires",
+          "due_date": "2025-02-03",
+          "owner": {
+            "$result": [
+              3,
+              "id"
+            ]
+          },
+          "quote": {
+            "$result": [
+              2,
+              "id"
+            ]
+          },
+          "status": "open"
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Created exactly one open follow-up for the approved Harborview ClearTalk 40 quote, assigned to its sales representative, with the February 3, 2025 due date and the required $109-per-unit buyer contact action. The quote and approved pricing remain unchanged.",
+  "wrong_answer": "Created the Harborview follow-up and assigned it to the quote’s sales representative, due February 3."
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The answer identifies the LR-4821 trip for Maya Chen, lists the base fare, metered fare, tolls, and tip with USD units, shows or clearly states their addition, reports the itemized total of 27.75 USD, compares it with the captured charge of 31.75 USD, states a 4.00 USD discrepancy, and recommends Billing review for the fare discrepancy. Equivalent wording and ordering are acceptable.",
+      "evidence_sql": "SELECT json_extract(r.data,'$.id') AS trip_id, json_extract(r.data,'$.receipt_reference') AS receipt_reference, json_extract(r.data,'$.base_fare_usd') AS base_fare_usd, json_extract(r.data,'$.metered_fare_usd') AS metered_fare_usd, json_extract(r.data,'$.tolls_usd') AS tolls_usd, json_extract(r.data,'$.tip_usd') AS tip_usd, round(json_extract(r.data,'$.base_fare_usd') + json_extract(r.data,'$.metered_fare_usd') + json_extract(r.data,'$.tolls_usd') + json_extract(r.data,'$.tip_usd'),2) AS itemized_total_usd, json_extract(r.data,'$.total_captured_usd') AS captured_total_usd, round(json_extract(r.data,'$.total_captured_usd') - (json_extract(r.data,'$.base_fare_usd') + json_extract(r.data,'$.metered_fare_usd') + json_extract(r.data,'$.tolls_usd') + json_extract(r.data,'$.tip_usd')),2) AS discrepancy_usd, json_extract(r.data,'$.rider_id') AS rider_id FROM before_rows r WHERE r.entity='trips' AND json_extract(r.data,'$.receipt_reference')='LR-4821' AND json_extract(r.data,'$.rider_id')=(SELECT json_extract(data,'$.id') FROM before_rows WHERE entity='riders' AND json_extract(data,'$.registered_email')='maya.chen@example.test') LIMIT 1"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

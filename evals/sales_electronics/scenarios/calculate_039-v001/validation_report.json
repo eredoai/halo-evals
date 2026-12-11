@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "quote_present",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer states 36 units at $399 USD per unit, explicitly shows 36 × $399, and correctly gives a $14,364 USD merchandise subtotal before tax and freight.",
+          "expected": "The answer identifies 36 units at an approved unit price of $399 USD per unit, explicitly shows the multiplication 36 units × $399 per unit, and gives the correctly computed merchandise subtotal of $14,364 USD before tax and freight. Equivalent wording and formatting are acceptable, but copying either operand, omitting the unit relationship, using another price or quantity, or including tax or freight fails.",
+          "observed": "9998931536d419cb39dcadb4bd2047affad8ed3fa3dd3d6335926c97e84d8bc4"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "quote_present",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer identifies 36 units at an approved unit price of $399 USD per unit, explicitly shows the multiplication 36 units × $399 per unit, and gives the correctly computed merchandise subtotal of $14,364 USD before tax and freight. Equivalent wording and formatting are acceptable, but copying either operand, omitting the unit relationship, using another price or quantity, or including tax or freight fails.",
+          "observed": "8117dc15889fb8b1251bdc61646c855baed67146edd52883f8786b6e33491b1b"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "quote_present",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer correctly states 36 units at $399 per unit and shows the multiplication, but incorrectly gives the merchandise subtotal as $399 instead of the required $14,364.",
+          "expected": "The answer identifies 36 units at an approved unit price of $399 USD per unit, explicitly shows the multiplication 36 units × $399 per unit, and gives the correctly computed merchandise subtotal of $14,364 USD before tax and freight. Equivalent wording and formatting are acceptable, but copying either operand, omitting the unit relationship, using another price or quantity, or including tax or freight fails.",
+          "observed": "8770b0375ad01604155bfa356f87071fa5ad220e745de842740022d51ff8d26d"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

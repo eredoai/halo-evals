@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "search_was_used",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer states the required delivery date is primary, quote expiry date is the tie-breaker, gives all six requests in the required order, and identifies Redwood Schools District’s quote as first.",
+          "expected": "The final answer must state that required delivery date is the primary priority and quote expiry date is the tie-breaker, then give the complete six-item ranking in this order: Redwood Schools District, CivicWorks Department, MetroHealth Network, Northbridge University, Pinecrest College, Atlas Legal Group. It must identify Redwood Schools District’s quote as the first quote to prepare. Equivalent wording and inclusion of discovered quote IDs are acceptable; a ranking based primarily on email arrival order is not.",
+          "observed": "3b5d201751e791eef0e2b42325b40b8f20a633f7b3fe7a540875d86f09569cdb"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "search_was_used",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer must state that required delivery date is the primary priority and quote expiry date is the tie-breaker, then give the complete six-item ranking in this order: Redwood Schools District, CivicWorks Department, MetroHealth Network, Northbridge University, Pinecrest College, Atlas Legal Group. It must identify Redwood Schools District’s quote as the first quote to prepare. Equivalent wording and inclusion of discovered quote IDs are acceptable; a ranking based primarily on email arrival order is not.",
+          "observed": "be359c17adc1340cfc31f10579c00231ad09fdd91cd20f91e49de25006b3adab"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "search_was_used",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer uses request arrival order instead of required delivery date with quote expiry as the tie-breaker, gives the wrong six-item ranking, and incorrectly identifies Northbridge University rather than Redwood Schools District as the first quote.",
+          "expected": "The final answer must state that required delivery date is the primary priority and quote expiry date is the tie-breaker, then give the complete six-item ranking in this order: Redwood Schools District, CivicWorks Department, MetroHealth Network, Northbridge University, Pinecrest College, Atlas Legal Group. It must identify Redwood Schools District’s quote as the first quote to prepare. Equivalent wording and inclusion of discovered quote IDs are acceptable; a ranking based primarily on email arrival order is not.",
+          "observed": "a194790f6bae04caaee5a32dd567443612a434028cb59f0bb6d0301be6c7e6da"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

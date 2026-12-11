@@ -1,0 +1,10 @@
+{
+  "id": "summarize_011-v001",
+  "world_revision": "662ce5396d36fd215fa4f5e7f4c2214440abf51bf2afb71090b05d9e7790ea7c",
+  "task_plan_id": "summarize_011",
+  "family_id": "family_001",
+  "state_revision": "5013331cf7475b62d89f451943df74a324979cb1d4da21ec5197ad555644db98",
+  "verifier_revision": "60461db334cd5182b00ab64939f2abc40cada3e7a9f28abccd30fc33cd603c61",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

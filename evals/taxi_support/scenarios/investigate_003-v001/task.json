@@ -1,0 +1,22 @@
+{
+  "scenario_id": "investigate_003-v001",
+  "task_plan_id": "investigate_003",
+  "family_id": "family_003",
+  "instruction": "Please investigate my fare complaint. I’m Maya Chen (maya.chen@example.test), and the email I sent says: “Please review the fare and captured total for receipt LR-4821.” Identify the matching trip, calculate the itemized fare from its base fare, metered fare, tolls, and tip, compare that sum with the captured total, and explain the evidence-supported cause. Distinguish an arithmetic error from an unlisted charge or other capture discrepancy; if the records cannot distinguish the cause, state exactly what evidence is still needed. Reply with the rider, receipt reference, trip date and route, each component, the itemized sum, captured total, difference, and conclusion.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "trips_get"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "trips_get",
+    "support_cases_search"
+  ],
+  "difficulty": "easy"
+}

@@ -1,0 +1,22 @@
+{
+  "scenario_id": "calculate_028-v001",
+  "task_plan_id": "calculate_028",
+  "family_id": "family_008",
+  "instruction": "Review the unread support email from Maya Chen (maya.chen@example.test) about receipt LR-4821. Identify the matching trip, calculate the itemized trip total from the base fare, metered fare, tolls, and tip, compare that total with the captured charge, and state the resulting difference and the appropriate support next action. Include each component and all amounts in USD.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "trips_get"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "trips_get",
+    "support_cases_search"
+  ],
+  "difficulty": "easy"
+}

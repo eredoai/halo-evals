@@ -1,0 +1,14 @@
+{
+  "scenario_id": "direct_lookup_013-v001",
+  "task_plan_id": "direct_lookup_013",
+  "family_id": "family_003",
+  "instruction": "Please report the approved unit price currently recorded on the matching product quote for Maya Patel's Northbridge University request: 36 BrightView 27Q monitors required for delivery on February 14, 2025. State the approved quote price in USD per monitor; do not substitute the catalog price or calculate a subtotal.",
+  "required_tool_ids": [
+    "quotes_search"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "quotes_get"
+  ],
+  "difficulty": "easy"
+}

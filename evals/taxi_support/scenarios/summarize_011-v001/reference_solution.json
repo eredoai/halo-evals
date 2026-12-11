@@ -1,0 +1,87 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:ava.morgan@example.test subject:Receipt",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "ava.morgan@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:ava.morgan@example.test subject:Receipt",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            1,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "ava.morgan@example.test"
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Ava Morgan's matching trip was on April 6, 2025, from South Bank to Old Town. The receipt reference is LR-5478.",
+  "wrong_answer": "I found two possible South Bank receipt requests, so I need the trip date or receipt reference before I can identify the trip."
+}

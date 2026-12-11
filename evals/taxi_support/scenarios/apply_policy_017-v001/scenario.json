@@ -1,0 +1,10 @@
+{
+  "id": "apply_policy_017-v001",
+  "world_revision": "662ce5396d36fd215fa4f5e7f4c2214440abf51bf2afb71090b05d9e7790ea7c",
+  "task_plan_id": "apply_policy_017",
+  "family_id": "family_007",
+  "state_revision": "c23f72284e33d741550509fcb4cf28e30da6180375fb27db3c2f52b5b4ffae90",
+  "verifier_revision": "bb27c4a9cd7b7d7b50d6393b6c546d45dc4c0f74fbd6f7b9314c40c29b2614db",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

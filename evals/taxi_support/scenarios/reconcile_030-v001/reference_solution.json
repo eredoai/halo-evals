@@ -1,0 +1,191 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:liam.ortiz@example.test subject:\"Status update\""
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_cases_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "trip_id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_list_channels",
+      "arguments": {}
+    },
+    {
+      "tool_id": "support_cases_update_followup",
+      "arguments": {
+        "changes": {
+          "issue_summary": "Reconciled against Liam Ortiz's latest email: the request and case both concern receipt LR-5012 for the Harbor East to Museum District trip. The receipt reference and fare-dispute topic agree. The itemized components are 31.25 USD (8.50 base + 15.75 metered + 3.00 tolls + 4.00 tip), while the captured total is 35.25 USD, leaving a 4.00 USD discrepancy. The latest email adds that the rider has not received adjustment confirmation or a credit; settlement is not evidenced.",
+          "promised_next_action": "Billing to confirm the current adjustment status for the 4.00 USD discrepancy and advise Rider Support before the 2025-04-10T10:00:00+00:00 response deadline; do not describe a credit as settled unless Billing records settlement.",
+          "response_deadline": "2025-04-10T10:00:00+00:00"
+        },
+        "id": {
+          "$result": [
+            3,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_send_channel_message",
+      "arguments": {
+        "add_edit_link": false,
+        "as_bot": true,
+        "channel": {
+          "$result": [
+            5,
+            "channels",
+            1,
+            "id"
+          ]
+        },
+        "link_names": false,
+        "text": "Next-shift Billing handoff: LR-5012 matches the open fare-dispute case. Case and latest rider email agree on the receipt and issue. Components total 31.25 USD (8.50 base + 15.75 metered + 3.00 tolls + 4.00 tip) versus 35.25 USD captured, a 4.00 USD gap. The rider reports no adjustment confirmation or credit. Billing should confirm the adjustment status and advise Rider Support before the 2025-04-10T10:00:00+00:00 deadline. Any credit is not settled unless Billing records settlement; do not describe it as settled.",
+        "unfurl": false
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:liam.ortiz@example.test subject:\"Status update\""
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_cases_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "trip_id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_list_channels",
+      "arguments": {}
+    },
+    {
+      "tool_id": "support_cases_update_followup",
+      "arguments": {
+        "changes": {
+          "issue_summary": "Reconciled request as a receipt-copy matter with no fare discrepancy; the captured amount is consistent with the itemized fare.",
+          "promised_next_action": "Rider Support can close the matter without Billing review or a handoff.",
+          "response_deadline": "2025-04-13T09:00:00+00:00"
+        },
+        "id": {
+          "$result": [
+            3,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_send_channel_message",
+      "arguments": {
+        "add_edit_link": false,
+        "as_bot": true,
+        "channel": {
+          "$result": [
+            5,
+            "channels",
+            3,
+            "id"
+          ]
+        },
+        "link_names": false,
+        "text": "Next shift: the LR-5012 request is resolved with no discrepancy. No Billing action is required.",
+        "unfurl": false
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Matched Liam Ortiz’s latest email to the open Billing fare-dispute case for LR-5012 and its Harbor East–Museum District trip. The receipt reference and dispute topic agree. The itemized fare is 31.25 USD (8.50 base + 15.75 metered + 3.00 tolls + 4.00 tip), while 35.25 USD was captured, leaving a 4.00 USD discrepancy. The case is open with a 2025-04-10 10:00 UTC deadline; the latest email adds that the rider has not received adjustment confirmation or a credit. Billing should confirm the adjustment status and advise Rider Support. No credit should be described as settled until recorded.",
+  "wrong_answer": "The latest email matches the receipt request, and the itemized fare is effectively consistent with the 35.25 USD captured amount. The case can remain with Rider Support and be closed without Billing review or a handoff."
+}

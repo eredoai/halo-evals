@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The final answer must provide a complete ordered ranking of the three Case Candidate monitor records from the initial catalog, identify Case Candidate A as the first item to handle because its stated delivery date is 2025-04-12, place Case Candidate B ahead of Case Candidate C because both state delivery date 2025-04-15 but B has stronger compatibility, and explain that request-arrival order is used only after delivery date and compatibility. Equivalent wording is acceptable, but the answer must not select B or C first solely because of an earlier arrival number.",
+      "evidence_sql": "SELECT json_extract(data,'$.model_name') AS model_name, json_extract(data,'$.sku') AS sku, json_extract(data,'$.compatibility_details') AS compatibility_details, json_extract(data,'$.connector_details') AS connector_details, json_extract(data,'$.expected_restock_date') AS expected_restock_date, json_extract(data,'$.units_available') AS units_available FROM before_rows WHERE entity='products' AND json_extract(data,'$.model_name') LIKE 'Case Candidate%' ORDER BY json_extract(data,'$.model_name')"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

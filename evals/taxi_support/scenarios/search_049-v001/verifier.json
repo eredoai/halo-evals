@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The answer must identify Liam Ortiz’s email about LR-5584, the matching canceled trip, and its existing support case by case ID. It must state that the trip was canceled by the driver, that a 5.00 USD cancellation fee was captured and charged, and that the existing equal-to-fee adjustment is pending. It must distinguish LR-5584 from the older driver-canceled LR-4888 complaint and the rider-canceled LR-5533 complaint. It must state that the correspondence should be linked to the existing case, no duplicate adjustment should be created, and Billing should review and settle or reject the existing adjustment, describing it as pending until settlement is recorded.",
+      "evidence_sql": "SELECT json_extract(m.value,'$.from_') AS email_sender, json_extract(m.value,'$.subject') AS email_subject, json_extract(m.value,'$.body_plain') AS email_body, t.id AS trip_id, json_extract(t.data,'$.receipt_reference') AS receipt_reference, json_extract(t.data,'$.pickup_area') AS pickup_area, json_extract(t.data,'$.dropoff_area') AS dropoff_area, json_extract(t.data,'$.trip_status') AS trip_status, json_extract(t.data,'$.canceled_by') AS canceled_by, json_extract(t.data,'$.cancellation_fee_usd') AS captured_cancellation_fee_usd, json_extract(t.data,'$.total_captured_usd') AS total_captured_usd, c.id AS case_id, json_extract(c.data,'$.status') AS case_status, json_extract(c.data,'$.queue') AS case_queue, json_extract(c.data,'$.promised_next_action') AS promised_next_action, ar.id AS adjustment_id, json_extract(ar.data,'$.charge_type') AS adjustment_charge_type, json_extract(ar.data,'$.requested_amount_usd') AS adjustment_amount_usd, json_extract(ar.data,'$.billing_status') AS adjustment_status, (SELECT group_concat(json_extract(t2.data,'$.receipt_reference') || ':' || json_extract(t2.data,'$.canceled_by') || ':' || json_extract(t2.data,'$.cancellation_fee_usd'), ', ') FROM before_rows t2 WHERE t2.entity='trips' AND json_extract(t2.data,'$.receipt_reference') IN ('LR-4888','LR-5533')) AS competing_trips FROM before_apps a, json_each(json_extract(a.data,'$.messages')) m, before_rows t, before_rows c, before_rows ar WHERE a.app='gmail' AND json_extract(m.value,'$.from_')='liam.ortiz@example.test' AND json_extract(m.value,'$.body_plain') LIKE '%LR-5584%' AND json_extract(m.value,'$.body_plain') LIKE '%charged%' AND t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-5584' AND c.entity='support_cases' AND c.id=json_extract(c.data,'$.id') AND json_extract(c.data,'$.trip_id')=t.id AND json_extract(c.data,'$.category')='cancellation_fee' AND ar.entity='adjustment_requests' AND json_extract(ar.data,'$.trip_id')=t.id AND json_extract(ar.data,'$.charge_type')='cancellation_fee';"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "scenario_id": "direct_update_019-v001",
+  "task_plan_id": "direct_update_019",
+  "family_id": "family_009",
+  "instruction": "Update the approved quote for Maya Patel's 36-unit BrightView 27Q monitor order so its required delivery date is February 18, 2025, as requested by the sales team. Apply this change only to the matching quote identified by those buyer, product, quantity, and approval-stage clues. Preserve all other fields on that quote and leave unrelated quotes unchanged. Verify the updated date and report it.",
+  "required_tool_ids": [
+    "quotes_search",
+    "quotes_get",
+    "quotes_update_dates"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "quotes_get",
+    "quotes_update_dates"
+  ],
+  "difficulty": "easy"
+}

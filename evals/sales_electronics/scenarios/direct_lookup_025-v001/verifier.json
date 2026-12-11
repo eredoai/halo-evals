@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The response identifies 2025-01-31 as the quote's recorded expiry or validity date, without substituting the required delivery date of 2025-02-14 or inventing another date.",
+      "evidence_sql": "SELECT id, json_extract(data,'$.expiry_date') AS expiry_date, json_extract(data,'$.required_delivery_date') AS required_delivery_date, json_extract(data,'$.buyer') AS buyer, json_extract(data,'$.product') AS product FROM before_rows WHERE entity='quotes' AND id='64082a4f20176ab7'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

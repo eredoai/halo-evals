@@ -1,0 +1,19 @@
+{
+  "scenario_id": "prioritize_047-v001",
+  "task_plan_id": "prioritize_047",
+  "family_id": "family_007",
+  "instruction": "As of April 10, 2025, prioritize the buyer-revision cases Sales should reconcile first. Search the sales mailbox for revision requests involving Northbridge University (18 monitors for April 30), Redwood Schools District (26 monitors for April 28), Atlas Legal Group (14 cameras for April 25), and Harborview Nonprofit (42 headsets for May 5), then match each request to its open quote. Consider only open, non-expired reconciliation candidates. Rank every eligible case by earliest quote expiry, then nearest buyer-required delivery date, then highest revised quantity; use the buyer message arrival time only as the final tie-breaker. Report the complete ranking, identify which case Sales should handle first, cite each case's matching quote identifier, quote expiry, required delivery date, and revised quantity, and explain why arrival order does not determine the result. Apply this prioritization rule to all eligible records and do not omit a comparison or case.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "contacts_search",
+    "quotes_get"
+  ],
+  "difficulty": "easy"
+}

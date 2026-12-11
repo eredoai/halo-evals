@@ -1,0 +1,32 @@
+Create the shared database and communication history for this company. Every scenario starts with this same
+history. Use each selected behavior's guidance and the plans to identify business facts and correspondence
+worth reusing. Connect the company's records to the people and actual work described in its brief.
+Include alternatives, governing rules and business relationships where the plans call for them.
+Keep all communication times within the supplied
+window. The population counts apply separately to people and communications. A business record does not
+count as a communication. Supply exactly the required number of events across the available apps.
+
+Use a short local key per person and business row. Include each domain table in records. Each population
+table must have one row per person of that population, keyed by that person's key. The loader fills their
+name, first_name, last_name and email where those fields exist. Supply the remaining required values
+including foreign keys. A reference field holds the local row key from its target table. For other tables
+supply coherent business rows with their required scalar fields and relationships. Omit generated IDs.
+Use the units and business meaning in the schema and plans. Use ordinary finite JSON numbers for amounts
+and integer quantities.
+
+Each event is one complete piece of correspondence with the actual subject, body, exact time (ISO 8601
+with timezone, millisecond precision or coarser) and actual sender and recipient email addresses.
+Use the authored people and their mailboxes. The agent mailbox dispatch@example.test is available.
+Slack correspondence uses employee and agent mailboxes. Supply meaningful Slack channel names under
+channel without the leading #; group related work in these channels and use the same names in references
+to team queues or destinations. Distinguish threads by local thread keys:
+use the same key for follow-ups to one conversation, different keys for independently replyable requests.
+Ensure Slack timestamps are unique. For a plan with behavior_kind "search" that asks for a latest matching
+email, include two competing Gmail requests from the same contact in different threads. Place the early
+request on the intended subject and the later one on another subject. Leave time between them for a
+case-specific revision. Keep the revision out of the shared history.
+
+Company, business schema, time window, available apps and plans
+{{ context | tojson }}
+Response schema
+{{ schema | tojson }}

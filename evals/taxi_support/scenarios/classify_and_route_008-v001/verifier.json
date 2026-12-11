@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "created_correct_case",
+        "sql": "WITH rider AS (SELECT id FROM before_rows WHERE entity='riders' AND json_extract(data,'$.registered_email')='ava.morgan@example.test'), trip AS (SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5478' AND json_extract(data,'$.pickup_area')='South Bank' AND json_extract(data,'$.dropoff_area')='Old Town' AND json_extract(data,'$.pickup_time') LIKE '2025-04-06%'), created AS (SELECT a.id,a.data FROM after_rows a WHERE a.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='support_cases' AND b.id=a.id)) SELECT CASE WHEN EXISTS (SELECT 1 FROM created c JOIN rider r JOIN trip t WHERE json_extract(c.data,'$.rider_id')=r.id AND json_extract(c.data,'$.trip_id')=t.id AND json_extract(c.data,'$.category')='lost_property' AND json_extract(c.data,'$.queue')='driver_operations' AND json_extract(c.data,'$.status')='open' AND json_extract(c.data,'$.response_deadline')='2025-04-11T14:00:00+00:00' AND instr(lower(json_extract(c.data,'$.issue_summary')),'blue scarf')>0 AND instr(lower(json_extract(c.data,'$.issue_summary')),'rear seat')>0 AND instr(json_extract(c.data,'$.issue_summary'),'LR-5478')>0 AND instr(lower(json_extract(c.data,'$.promised_next_action')),'driver operations')>0 AND instr(lower(json_extract(c.data,'$.promised_next_action')),'personal contact')>0) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

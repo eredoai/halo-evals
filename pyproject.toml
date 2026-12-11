@@ -1,0 +1,13 @@
+[project]
+name = "halo-evals"
+version = "0.1.0"
+description = "Business evaluation bundles for the shared Studio runtime and Halo runner"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["agent-world-studio[automationbench,generation]"]
+
+[project.optional-dependencies]
+scripted = ["aiohttp>=3.13,<4", "verifiers==0.5.0"]
+
+[tool.uv.sources]
+agent-world-studio = { path = "runtime", editable = true }

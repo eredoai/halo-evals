@@ -1,0 +1,3400 @@
+{
+  "tools": [
+    {
+      "id": "adjustment_requests_create",
+      "description": "Create a new record in adjustment_requests with the supplied values.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "values": {
+            "additionalProperties": false,
+            "properties": {
+              "case_id": {
+                "title": "Case Id",
+                "type": "string"
+              },
+              "trip_id": {
+                "title": "Trip Id",
+                "type": "string"
+              },
+              "charge_type": {
+                "enum": [
+                  "base_fare",
+                  "metered_fare",
+                  "tolls",
+                  "tip",
+                  "cancellation_fee",
+                  "total_charge"
+                ],
+                "title": "Charge Type",
+                "type": "string"
+              },
+              "requested_amount_usd": {
+                "title": "Requested Amount Usd",
+                "type": "number"
+              },
+              "reason": {
+                "title": "Reason",
+                "type": "string"
+              },
+              "billing_status": {
+                "enum": [
+                  "pending",
+                  "approved",
+                  "settled",
+                  "rejected"
+                ],
+                "title": "Billing Status",
+                "type": "string"
+              }
+            },
+            "required": [
+              "case_id",
+              "trip_id",
+              "charge_type",
+              "requested_amount_usd",
+              "reason",
+              "billing_status"
+            ],
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "adjustment_requests",
+      "returns": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "trip_id": {
+            "title": "Trip Id",
+            "type": "string"
+          },
+          "charge_type": {
+            "enum": [
+              "base_fare",
+              "metered_fare",
+              "tolls",
+              "tip",
+              "cancellation_fee",
+              "total_charge"
+            ],
+            "title": "Charge Type",
+            "type": "string"
+          },
+          "requested_amount_usd": {
+            "title": "Requested Amount Usd",
+            "type": "number"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "billing_status": {
+            "enum": [
+              "pending",
+              "approved",
+              "settled",
+              "rejected"
+            ],
+            "title": "Billing Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "case_id",
+          "trip_id",
+          "charge_type",
+          "requested_amount_usd",
+          "reason",
+          "billing_status"
+        ],
+        "title": "Record",
+        "type": "object"
+      }
+    },
+    {
+      "id": "adjustment_requests_get",
+      "description": "Get a record from adjustment_requests by ID.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "adjustment_requests",
+      "returns": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "trip_id": {
+            "title": "Trip Id",
+            "type": "string"
+          },
+          "charge_type": {
+            "enum": [
+              "base_fare",
+              "metered_fare",
+              "tolls",
+              "tip",
+              "cancellation_fee",
+              "total_charge"
+            ],
+            "title": "Charge Type",
+            "type": "string"
+          },
+          "requested_amount_usd": {
+            "title": "Requested Amount Usd",
+            "type": "number"
+          },
+          "billing_status": {
+            "enum": [
+              "pending",
+              "approved",
+              "settled",
+              "rejected"
+            ],
+            "title": "Billing Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "case_id",
+          "trip_id",
+          "charge_type",
+          "requested_amount_usd",
+          "billing_status"
+        ],
+        "title": "Record",
+        "type": "object"
+      }
+    },
+    {
+      "id": "adjustment_requests_search",
+      "description": "Search adjustment_requests by equality filters. Return up to 25 records by default. Pass next_after_id as after_id with the same filters for the next page.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "filters": {
+            "additionalProperties": false,
+            "properties": {
+              "case_id": {
+                "title": "Case Id",
+                "type": "string"
+              },
+              "trip_id": {
+                "title": "Trip Id",
+                "type": "string"
+              },
+              "charge_type": {
+                "enum": [
+                  "base_fare",
+                  "metered_fare",
+                  "tolls",
+                  "tip",
+                  "cancellation_fee",
+                  "total_charge"
+                ],
+                "title": "Charge Type",
+                "type": "string"
+              },
+              "billing_status": {
+                "enum": [
+                  "pending",
+                  "approved",
+                  "settled",
+                  "rejected"
+                ],
+                "title": "Billing Status",
+                "type": "string"
+              }
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "after_id": {
+            "title": "After Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filters"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "adjustment_requests",
+      "returns": {
+        "$defs": {
+          "Record": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "case_id": {
+                "title": "Case Id",
+                "type": "string"
+              },
+              "trip_id": {
+                "title": "Trip Id",
+                "type": "string"
+              },
+              "charge_type": {
+                "enum": [
+                  "base_fare",
+                  "metered_fare",
+                  "tolls",
+                  "tip",
+                  "cancellation_fee",
+                  "total_charge"
+                ],
+                "title": "Charge Type",
+                "type": "string"
+              },
+              "requested_amount_usd": {
+                "title": "Requested Amount Usd",
+                "type": "number"
+              },
+              "billing_status": {
+                "enum": [
+                  "pending",
+                  "approved",
+                  "settled",
+                  "rejected"
+                ],
+                "title": "Billing Status",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "case_id",
+              "trip_id",
+              "charge_type",
+              "requested_amount_usd",
+              "billing_status"
+            ],
+            "title": "Record",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/$defs/Record"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "next_after_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After Id"
+          }
+        },
+        "required": [
+          "records",
+          "next_after_id"
+        ],
+        "title": "SearchResult",
+        "type": "object"
+      }
+    },
+    {
+      "id": "drivers_get",
+      "description": "Get a record from drivers by ID.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "drivers",
+      "returns": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "internal_driver_reference": {
+            "title": "Internal Driver Reference",
+            "type": "string"
+          },
+          "operations_region": {
+            "title": "Operations Region",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "display_name",
+          "internal_driver_reference",
+          "operations_region"
+        ],
+        "title": "Record",
+        "type": "object"
+      }
+    },
+    {
+      "id": "drivers_search",
+      "description": "Search drivers by equality filters. Return up to 25 records by default. Pass next_after_id as after_id with the same filters for the next page.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "filters": {
+            "additionalProperties": false,
+            "properties": {
+              "internal_driver_reference": {
+                "title": "Internal Driver Reference",
+                "type": "string"
+              },
+              "operations_region": {
+                "title": "Operations Region",
+                "type": "string"
+              }
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "after_id": {
+            "title": "After Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filters"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "drivers",
+      "returns": {
+        "$defs": {
+          "Record": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "display_name": {
+                "title": "Display Name",
+                "type": "string"
+              },
+              "internal_driver_reference": {
+                "title": "Internal Driver Reference",
+                "type": "string"
+              },
+              "operations_region": {
+                "title": "Operations Region",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "display_name",
+              "internal_driver_reference",
+              "operations_region"
+            ],
+            "title": "Record",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/$defs/Record"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "next_after_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After Id"
+          }
+        },
+        "required": [
+          "records",
+          "next_after_id"
+        ],
+        "title": "SearchResult",
+        "type": "object"
+      }
+    },
+    {
+      "id": "operations_escalation_messaging.slack_add_reaction",
+      "description": "Add a reaction to a Slack message.\n\nArgs:\n    channel: Channel ID or name.\n    timestamp: Message timestamp (ID).\n    emoji: Emoji name (without colons).\n\nReturns:\n    JSON string with reaction result.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "emoji": {
+            "title": "Emoji",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "timestamp",
+          "emoji"
+        ],
+        "title": "slack_add_reaction",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_add_reaction"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_archive_conversation",
+      "description": "Archive a Slack conversation (channel).\n\nArgs:\n    channel: Channel ID or name.\n\nReturns:\n    JSON string with archive result.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel"
+        ],
+        "title": "slack_archive_conversation",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_archive_conversation"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_create_channel",
+      "description": "Create a new Slack channel.\n\nArgs:\n    name: Channel name.\n    is_private: Whether the channel is private (default False).\n\nReturns:\n    JSON string with created channel details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "is_private": {
+            "default": false,
+            "title": "Is Private",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "slack_create_channel",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_create_channel"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_delete_message",
+      "description": "Delete a Slack message.\n\nArgs:\n    channel: Channel ID.\n    ts: Message timestamp (ID).\n\nReturns:\n    JSON string with deletion result.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "ts": {
+            "title": "Ts",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "ts"
+        ],
+        "title": "slack_delete_message",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_delete_message"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_edit_message",
+      "description": "Edit a Slack message.\n\nArgs:\n    channel: Channel ID.\n    ts: Message timestamp (ID).\n    text: New message text.\n\nReturns:\n    JSON string with edited message details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "ts": {
+            "title": "Ts",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "ts",
+          "text"
+        ],
+        "title": "slack_edit_message",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_edit_message"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_find_message",
+      "description": "Find a Slack message using search.\n\nArgs:\n    query: Search query.\n    sort_by: Sort by \"score\" (match strength) or \"timestamp\" (date).\n    sort_dir: Sort direction \"asc\" or \"desc\".\n\nReturns:\n    JSON string with matching messages.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "sort_by": {
+            "default": "score",
+            "enum": [
+              "score",
+              "timestamp"
+            ],
+            "title": "Sort By",
+            "type": "string"
+          },
+          "sort_dir": {
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "title": "Sort Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "slack_find_message",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_find_message"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_find_message_in_channel",
+      "description": "Alias for `slack_find_message` (legacy name used by some tasks).",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "sort_by": {
+            "default": "score",
+            "enum": [
+              "score",
+              "timestamp"
+            ],
+            "title": "Sort By",
+            "type": "string"
+          },
+          "sort_dir": {
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "title": "Sort Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "slack_find_message_in_channel",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_find_message_in_channel"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_find_user_by_email",
+      "description": "Find a Slack user by email.\n\nArgs:\n    email: User's email address.\n\nReturns:\n    JSON string with user details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "title": "slack_find_user_by_email",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_find_user_by_email"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_find_user_by_name",
+      "description": "Find a Slack user by their full/display name.\n\nArgs:\n    full_name: User's full name.\n    name: Alias for full_name.\n    query: Alias for full_name.\n\nReturns:\n    JSON string with user details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "full_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Full Name"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Name"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          }
+        },
+        "title": "slack_find_user_by_name",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_find_user_by_name"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_get_channel_messages",
+      "description": "Alias for `slack_list_channel_messages` (legacy name used by some tasks).",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "channel"
+        ],
+        "title": "slack_get_channel_messages",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_get_channel_messages"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_get_conversation",
+      "description": "Get information about a Slack conversation (channel).\n\nArgs:\n    channel: Channel ID or name.\n\nReturns:\n    JSON string with channel information.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel"
+        ],
+        "title": "slack_get_conversation",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_get_conversation"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_get_conversation_members",
+      "description": "Get members of a Slack conversation (channel).\n\nArgs:\n    channel: Channel ID or name.\n\nReturns:\n    JSON string with member IDs.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel"
+        ],
+        "title": "slack_get_conversation_members",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_get_conversation_members"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_get_message",
+      "description": "Get a specific Slack message by its ID (timestamp).\n\nArgs:\n    channel: Channel ID.\n    latest: Message timestamp (ts).\n\nReturns:\n    JSON string with message details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "latest": {
+            "title": "Latest",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "latest"
+        ],
+        "title": "slack_get_message",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_get_message"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_get_message_reactions",
+      "description": "Get reactions on a Slack message.\n\nArgs:\n    channel: Channel ID.\n    timestamp: Message timestamp (ts).\n\nReturns:\n    JSON string with message and reactions.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "timestamp"
+        ],
+        "title": "slack_get_message_reactions",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_get_message_reactions"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_get_thread_replies",
+      "description": "List replies for a thread in a channel.\n\nArgs:\n    channel: Channel ID or name.\n    thread_ts: Parent message timestamp (ts).\n    limit: Max number of replies to return.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "thread_ts": {
+            "title": "Thread Ts",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "channel",
+          "thread_ts"
+        ],
+        "title": "slack_get_thread_replies",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_get_thread_replies"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_invite_to_channel",
+      "description": "Invite users to a Slack channel.\n\nArgs:\n    channel: Channel ID or name.\n    users: User ID(s) to invite (can be a single ID or list).\n\nReturns:\n    JSON string with invite result.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "users": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Users"
+          }
+        },
+        "required": [
+          "channel",
+          "users"
+        ],
+        "title": "slack_invite_to_channel",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_invite_to_channel"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_list_channel_messages",
+      "description": "List messages in a Slack channel.\n\nArgs:\n    channel: Channel ID or name.\n    limit: Max number of messages to return (most recent first).\n    include_deleted: Whether to include deleted messages.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "include_deleted": {
+            "default": false,
+            "title": "Include Deleted",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "channel"
+        ],
+        "title": "slack_list_channel_messages",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_list_channel_messages"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_list_channels",
+      "description": "List all channels available to the user.\n\nReturns:\n    JSON string with list of channels.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "slack_list_channels",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_list_channels"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_send_channel_message",
+      "description": "Send a message to a Slack channel.\n\nArgs:\n    channel: Channel ID or name.\n    text: Message text.\n    add_app_to_channel: Whether to auto-add Zapier app to channel (default True).\n    as_bot: Whether to send as a bot (default True).\n    username: Bot name to use (if sending as bot).\n    icon: Bot icon (URL or emoji like :robot_face:).\n    add_edit_link: Whether to include link to this Zap (default True).\n    image_url: URL of image to attach.\n    unfurl: Whether to auto-expand links (default True).\n    link_names: Whether to link @mentions (default True).\n    post_at: Schedule message for later (ISO datetime).\n    thread_ts: Parent message timestamp if replying to a thread.\n    reply_broadcast: Also send thread reply to channel (default False).\n\nReturns:\n    JSON string with sent message details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Channel"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Text"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Message"
+          },
+          "channel_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Channel Name"
+          },
+          "add_app_to_channel": {
+            "default": true,
+            "title": "Add App To Channel",
+            "type": "boolean"
+          },
+          "as_bot": {
+            "default": true,
+            "title": "As Bot",
+            "type": "boolean"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Username"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Icon"
+          },
+          "add_edit_link": {
+            "default": true,
+            "title": "Add Edit Link",
+            "type": "boolean"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Image Url"
+          },
+          "unfurl": {
+            "default": true,
+            "title": "Unfurl",
+            "type": "boolean"
+          },
+          "link_names": {
+            "default": true,
+            "title": "Link Names",
+            "type": "boolean"
+          },
+          "post_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Post At"
+          },
+          "thread_ts": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Thread Ts"
+          },
+          "reply_broadcast": {
+            "default": false,
+            "title": "Reply Broadcast",
+            "type": "boolean"
+          }
+        },
+        "title": "slack_send_channel_message",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_send_channel_message"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_send_direct_message",
+      "description": "Send a direct message to a Slack user.\n\nArgs:\n    user: User ID, username, or email.\n    text: Message text.\n    as_bot: Whether to send as a bot (default True).\n    username: Bot name to use (if sending as bot).\n\nReturns:\n    JSON string with sent message details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "user": {
+            "title": "User",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "as_bot": {
+            "default": true,
+            "title": "As Bot",
+            "type": "boolean"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Username"
+          }
+        },
+        "required": [
+          "user",
+          "text"
+        ],
+        "title": "slack_send_direct_message",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_send_direct_message"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_set_channel_topic",
+      "description": "Set the topic of a Slack channel.\n\nArgs:\n    channel: Channel ID or name.\n    topic: New channel topic.\n\nReturns:\n    JSON string with topic update result.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "topic": {
+            "title": "Topic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "topic"
+        ],
+        "title": "slack_set_channel_topic",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_set_channel_topic"
+    },
+    {
+      "id": "operations_escalation_messaging.slack_set_status",
+      "description": "Set a user's Slack status.\n\nArgs:\n    status_text: Status text.\n    status_emoji: Status emoji (optional).\n    user_id: User ID (defaults to authenticated user).\n\nReturns:\n    JSON string with status update result.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "status_text": {
+            "title": "Status Text",
+            "type": "string"
+          },
+          "status_emoji": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status Emoji"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "status_text"
+        ],
+        "title": "slack_set_status",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "operations_escalation_messaging",
+      "native_name": "slack_set_status"
+    },
+    {
+      "id": "riders_get",
+      "description": "Get a record from riders by ID.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "riders",
+      "returns": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "registered_email": {
+            "title": "Registered Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "registered_email"
+        ],
+        "title": "Record",
+        "type": "object"
+      }
+    },
+    {
+      "id": "riders_search",
+      "description": "Search riders by equality filters. Return up to 25 records by default. Pass next_after_id as after_id with the same filters for the next page.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "filters": {
+            "additionalProperties": false,
+            "properties": {
+              "registered_email": {
+                "title": "Registered Email",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              }
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "after_id": {
+            "title": "After Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filters"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "riders",
+      "returns": {
+        "$defs": {
+          "Record": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "registered_email": {
+                "title": "Registered Email",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "registered_email"
+            ],
+            "title": "Record",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/$defs/Record"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "next_after_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After Id"
+          }
+        },
+        "required": [
+          "records",
+          "next_after_id"
+        ],
+        "title": "SearchResult",
+        "type": "object"
+      }
+    },
+    {
+      "id": "support_cases_create",
+      "description": "Create a new record in support_cases with the supplied values.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "values": {
+            "additionalProperties": false,
+            "properties": {
+              "rider_id": {
+                "title": "Rider Id",
+                "type": "string"
+              },
+              "trip_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Trip Id"
+              },
+              "category": {
+                "enum": [
+                  "fare_dispute",
+                  "cancellation_fee",
+                  "lost_property",
+                  "pickup_complaint",
+                  "receipt_copy",
+                  "trip_identification",
+                  "duplicate_report",
+                  "other"
+                ],
+                "title": "Category",
+                "type": "string"
+              },
+              "queue": {
+                "enum": [
+                  "billing",
+                  "driver_operations",
+                  "rider_support"
+                ],
+                "title": "Queue",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "in_progress",
+                  "waiting_on_rider",
+                  "escalated",
+                  "resolved",
+                  "closed"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "response_deadline": {
+                "title": "Response Deadline",
+                "type": "string"
+              },
+              "issue_summary": {
+                "title": "Issue Summary",
+                "type": "string"
+              },
+              "promised_next_action": {
+                "title": "Promised Next Action",
+                "type": "string"
+              }
+            },
+            "required": [
+              "rider_id",
+              "category",
+              "queue",
+              "status",
+              "response_deadline",
+              "issue_summary",
+              "promised_next_action"
+            ],
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "support_cases",
+      "returns": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "rider_id": {
+            "title": "Rider Id",
+            "type": "string"
+          },
+          "trip_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trip Id"
+          },
+          "category": {
+            "enum": [
+              "fare_dispute",
+              "cancellation_fee",
+              "lost_property",
+              "pickup_complaint",
+              "receipt_copy",
+              "trip_identification",
+              "duplicate_report",
+              "other"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "queue": {
+            "enum": [
+              "billing",
+              "driver_operations",
+              "rider_support"
+            ],
+            "title": "Queue",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "in_progress",
+              "waiting_on_rider",
+              "escalated",
+              "resolved",
+              "closed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "response_deadline": {
+            "title": "Response Deadline",
+            "type": "string"
+          },
+          "issue_summary": {
+            "title": "Issue Summary",
+            "type": "string"
+          },
+          "promised_next_action": {
+            "title": "Promised Next Action",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rider_id",
+          "trip_id",
+          "category",
+          "queue",
+          "status",
+          "response_deadline",
+          "issue_summary",
+          "promised_next_action"
+        ],
+        "title": "Record",
+        "type": "object"
+      }
+    },
+    {
+      "id": "support_cases_get",
+      "description": "Get a record from support_cases by ID.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "support_cases",
+      "returns": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "rider_id": {
+            "title": "Rider Id",
+            "type": "string"
+          },
+          "trip_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trip Id"
+          },
+          "category": {
+            "enum": [
+              "fare_dispute",
+              "cancellation_fee",
+              "lost_property",
+              "pickup_complaint",
+              "receipt_copy",
+              "trip_identification",
+              "duplicate_report",
+              "other"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "queue": {
+            "enum": [
+              "billing",
+              "driver_operations",
+              "rider_support"
+            ],
+            "title": "Queue",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "in_progress",
+              "waiting_on_rider",
+              "escalated",
+              "resolved",
+              "closed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "response_deadline": {
+            "title": "Response Deadline",
+            "type": "string"
+          },
+          "promised_next_action": {
+            "title": "Promised Next Action",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rider_id",
+          "trip_id",
+          "category",
+          "queue",
+          "status",
+          "response_deadline",
+          "promised_next_action"
+        ],
+        "title": "Record",
+        "type": "object"
+      }
+    },
+    {
+      "id": "support_cases_search",
+      "description": "Search support_cases by equality filters. Return up to 25 records by default. Pass next_after_id as after_id with the same filters for the next page.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "filters": {
+            "additionalProperties": false,
+            "properties": {
+              "rider_id": {
+                "title": "Rider Id",
+                "type": "string"
+              },
+              "trip_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Trip Id"
+              },
+              "category": {
+                "enum": [
+                  "fare_dispute",
+                  "cancellation_fee",
+                  "lost_property",
+                  "pickup_complaint",
+                  "receipt_copy",
+                  "trip_identification",
+                  "duplicate_report",
+                  "other"
+                ],
+                "title": "Category",
+                "type": "string"
+              },
+              "queue": {
+                "enum": [
+                  "billing",
+                  "driver_operations",
+                  "rider_support"
+                ],
+                "title": "Queue",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "in_progress",
+                  "waiting_on_rider",
+                  "escalated",
+                  "resolved",
+                  "closed"
+                ],
+                "title": "Status",
+                "type": "string"
+              }
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "after_id": {
+            "title": "After Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filters"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "support_cases",
+      "returns": {
+        "$defs": {
+          "Record": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "rider_id": {
+                "title": "Rider Id",
+                "type": "string"
+              },
+              "trip_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Trip Id"
+              },
+              "category": {
+                "enum": [
+                  "fare_dispute",
+                  "cancellation_fee",
+                  "lost_property",
+                  "pickup_complaint",
+                  "receipt_copy",
+                  "trip_identification",
+                  "duplicate_report",
+                  "other"
+                ],
+                "title": "Category",
+                "type": "string"
+              },
+              "queue": {
+                "enum": [
+                  "billing",
+                  "driver_operations",
+                  "rider_support"
+                ],
+                "title": "Queue",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "in_progress",
+                  "waiting_on_rider",
+                  "escalated",
+                  "resolved",
+                  "closed"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "response_deadline": {
+                "title": "Response Deadline",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "rider_id",
+              "trip_id",
+              "category",
+              "queue",
+              "status",
+              "response_deadline"
+            ],
+            "title": "Record",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/$defs/Record"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "next_after_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After Id"
+          }
+        },
+        "required": [
+          "records",
+          "next_after_id"
+        ],
+        "title": "SearchResult",
+        "type": "object"
+      }
+    },
+    {
+      "id": "support_cases_update_followup",
+      "description": "Update response_deadline, issue_summary, promised_next_action on a record in support_cases by ID.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "changes": {
+            "additionalProperties": false,
+            "properties": {
+              "response_deadline": {
+                "title": "Response Deadline",
+                "type": "string"
+              },
+              "issue_summary": {
+                "title": "Issue Summary",
+                "type": "string"
+              },
+              "promised_next_action": {
+                "title": "Promised Next Action",
+                "type": "string"
+              }
+            },
+            "required": [
+              "response_deadline",
+              "issue_summary",
+              "promised_next_action"
+            ],
+            "title": "Changes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "changes"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "support_cases",
+      "returns": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "rider_id": {
+            "title": "Rider Id",
+            "type": "string"
+          },
+          "trip_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trip Id"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "in_progress",
+              "waiting_on_rider",
+              "escalated",
+              "resolved",
+              "closed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "response_deadline": {
+            "title": "Response Deadline",
+            "type": "string"
+          },
+          "issue_summary": {
+            "title": "Issue Summary",
+            "type": "string"
+          },
+          "promised_next_action": {
+            "title": "Promised Next Action",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "rider_id",
+          "trip_id",
+          "status",
+          "response_deadline",
+          "issue_summary",
+          "promised_next_action"
+        ],
+        "title": "Record",
+        "type": "object"
+      }
+    },
+    {
+      "id": "support_email_inbox.gmail_add_label_to_email",
+      "description": "Add label(s) to an email message.\n\nArgs:\n    message_id: ID of the message to label.\n    new_label_ids: Label ID(s) to add, comma-separated (e.g., \"INBOX\", \"IMPORTANT\", or custom label IDs).\n    label: Alias for new_label_ids.\n    label_name: Alias for new_label_ids.\n    label_id: Alias for new_label_ids.\n    mark_as_read: Optionally mark the email as read when adding the label.\n\nReturns:\n    JSON string with updated message details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "title": "Message Id",
+            "type": "string"
+          },
+          "new_label_ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "New Label Ids"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label"
+          },
+          "label_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label Name"
+          },
+          "label_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label Id"
+          },
+          "mark_as_read": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "title": "Mark As Read"
+          }
+        },
+        "required": [
+          "message_id"
+        ],
+        "title": "gmail_add_label_to_email",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_add_label_to_email"
+    },
+    {
+      "id": "support_email_inbox.gmail_archive_email",
+      "description": "Archive an email (remove from inbox).\n\nArgs:\n    message_id: ID of the message to archive.\n\nReturns:\n    JSON string with updated message details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "title": "Message Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message_id"
+        ],
+        "title": "gmail_archive_email",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_archive_email"
+    },
+    {
+      "id": "support_email_inbox.gmail_create_draft",
+      "description": "Create a new email draft.\n\nArgs:\n    to: Recipient email address(es), comma-separated for multiple.\n    subject: Email subject line.\n    body: Email body content.\n    cc: CC recipients, comma-separated.\n    bcc: BCC recipients, comma-separated.\n    reply_to: Reply-to email address.\n    from_name: Sender display name.\n    body_type: Body format - \"plain\" or \"html\" (default: \"plain\").\n    label_ids: Labels to apply, comma-separated.\n    attachment: File to attach.\n\nReturns:\n    JSON string with created draft details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "to": {
+            "title": "To",
+            "type": "string"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subject"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Body"
+          },
+          "cc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cc"
+          },
+          "bcc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bcc"
+          },
+          "reply_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reply To"
+          },
+          "from_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "From Name"
+          },
+          "body_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "plain",
+            "title": "Body Type"
+          },
+          "label_ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label Ids"
+          },
+          "attachment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Attachment"
+          }
+        },
+        "required": [
+          "to"
+        ],
+        "title": "gmail_create_draft",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_create_draft"
+    },
+    {
+      "id": "support_email_inbox.gmail_create_draft_reply",
+      "description": "Create a draft reply to an existing thread.\n\nArgs:\n    thread_id: ID of the thread to reply to.\n    body: Email body content.\n    to: Override recipient email address(es), comma-separated.\n    cc: CC recipients, comma-separated.\n    bcc: BCC recipients, comma-separated.\n    from_: Sender email address (alias).\n    from_name: Sender display name.\n    body_type: Body format - \"plain\" or \"html\".\n    signature: Signature to append.\n    label_ids: Labels to apply, comma-separated.\n    file: Attachment file URL or path.\n\nReturns:\n    JSON string with created draft details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "thread_id": {
+            "title": "Thread Id",
+            "type": "string"
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "To"
+          },
+          "cc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cc"
+          },
+          "bcc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bcc"
+          },
+          "from_": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "From"
+          },
+          "from_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "From Name"
+          },
+          "body_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "plain",
+            "title": "Body Type"
+          },
+          "signature": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Signature"
+          },
+          "label_ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label Ids"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "File"
+          }
+        },
+        "required": [
+          "thread_id",
+          "body"
+        ],
+        "title": "gmail_create_draft_reply",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_create_draft_reply"
+    },
+    {
+      "id": "support_email_inbox.gmail_create_label",
+      "description": "Create a new custom Gmail label.\n\nArgs:\n    name: Name of the label to create.\n    label_list_visibility: Show/hide in label list (\"labelShow\", \"labelShowIfUnread\", \"labelHide\").\n    message_list_visibility: Show/hide in message list (\"show\", \"hide\").\n    background_color: Background color hex code (e.g., \"#ff0000\").\n    text_color: Text color hex code (e.g., \"#ffffff\").\n\nReturns:\n    JSON string with created label details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "label_list_visibility": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "labelShow",
+            "title": "Label List Visibility"
+          },
+          "message_list_visibility": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "show",
+            "title": "Message List Visibility"
+          },
+          "background_color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Background Color"
+          },
+          "text_color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Text Color"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "gmail_create_label",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_create_label"
+    },
+    {
+      "id": "support_email_inbox.gmail_find_email",
+      "description": "Search for emails using Gmail search operators.\n\nArgs:\n    query: Gmail search query. Supports operators: from:, to:, subject:,\n        label:, is:unread, is:read, is:starred, has:attachment, OR, and\n        plain text (e.g., \"from:user@example.com is:unread\").\n    id: Message ID for direct lookup (returns single message).\n    label: Filter by label (e.g., \"INBOX\", \"SENT\").\n    max_results: Maximum number of results to return.\n    include_spam_trash: Include spam and trash in results.\n    format: Email format to return (\"full\", \"metadata\", \"minimal\", \"raw\").\n\nReturns:\n    JSON string with matching messages.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Id"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label"
+          },
+          "max_results": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 10,
+            "title": "Max Results"
+          },
+          "include_spam_trash": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "title": "Include Spam Trash"
+          },
+          "format": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "full",
+            "title": "Format"
+          }
+        },
+        "title": "gmail_find_email",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_find_email"
+    },
+    {
+      "id": "support_email_inbox.gmail_get_attachment",
+      "description": "Get an attachment from an email message by filename.\n\nArgs:\n    message_id: ID of the message containing the attachment.\n    attachment_filename: Filename of the attachment to retrieve.\n    attachment_size: Optional size to disambiguate multiple files with same name.\n\nReturns:\n    JSON string with attachment details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "title": "Message Id",
+            "type": "string"
+          },
+          "attachment_filename": {
+            "title": "Attachment Filename",
+            "type": "string"
+          },
+          "attachment_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Attachment Size"
+          }
+        },
+        "required": [
+          "message_id",
+          "attachment_filename"
+        ],
+        "title": "gmail_get_attachment",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_get_attachment"
+    },
+    {
+      "id": "support_email_inbox.gmail_get_email_by_id",
+      "description": "Get a specific email by its message ID.\n\nArgs:\n    message_id: The unique ID of the email message to retrieve.\n    format: Email format to return (\"full\", \"metadata\", \"minimal\").\n\nReturns:\n    JSON string with the message details, or error if not found.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "title": "Message Id",
+            "type": "string"
+          },
+          "format": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "full",
+            "title": "Format"
+          }
+        },
+        "required": [
+          "message_id"
+        ],
+        "title": "gmail_get_email_by_id",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_get_email_by_id"
+    },
+    {
+      "id": "support_email_inbox.gmail_get_thread",
+      "description": "Get the most recent email thread (conversation), optionally filtered by label.\n\nArgs:\n    label_ids: Filter by label ID (e.g., \"INBOX\", \"SENT\").\n\nReturns:\n    JSON string with the thread details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "label_ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label Ids"
+          }
+        },
+        "title": "gmail_get_thread",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_get_thread"
+    },
+    {
+      "id": "support_email_inbox.gmail_list_emails",
+      "description": "Alias for `gmail_find_email`.\n\nSome tasks refer to a \"list\" operation; in our environment `gmail_find_email`\nalready returns a list of matching messages.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "default": "",
+            "title": "Query",
+            "type": "string"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label"
+          },
+          "max_results": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 10,
+            "title": "Max Results"
+          },
+          "include_spam_trash": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "title": "Include Spam Trash"
+          },
+          "format": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "full",
+            "title": "Format"
+          }
+        },
+        "title": "gmail_list_emails",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_list_emails"
+    },
+    {
+      "id": "support_email_inbox.gmail_mark_as_read",
+      "description": "Mark an email as read.\n\nArgs:\n    message_id: ID of the message to mark as read.\n    label_ids: Comma-separated label IDs to add when marking as read.\n    remove_label_ids: Comma-separated label IDs to remove.\n\nReturns:\n    JSON string with updated message details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "title": "Message Id",
+            "type": "string"
+          },
+          "label_ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label Ids"
+          },
+          "remove_label_ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Remove Label Ids"
+          }
+        },
+        "required": [
+          "message_id"
+        ],
+        "title": "gmail_mark_as_read",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_mark_as_read"
+    },
+    {
+      "id": "support_email_inbox.gmail_mark_as_unread",
+      "description": "Mark an email as unread.\n\nArgs:\n    message_id: ID of the message to mark as unread.\n    label_ids: Comma-separated label IDs to add when marking as unread.\n\nReturns:\n    JSON string with updated message details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "title": "Message Id",
+            "type": "string"
+          },
+          "label_ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label Ids"
+          }
+        },
+        "required": [
+          "message_id"
+        ],
+        "title": "gmail_mark_as_unread",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_mark_as_unread"
+    },
+    {
+      "id": "support_email_inbox.gmail_remove_label_from_email",
+      "description": "Remove label(s) from an email message.\n\nArgs:\n    message_id: ID of the message.\n    label_ids: Label ID(s) to remove, comma-separated.\n\nReturns:\n    JSON string with updated message details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "title": "Message Id",
+            "type": "string"
+          },
+          "label_ids": {
+            "title": "Label Ids",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message_id",
+          "label_ids"
+        ],
+        "title": "gmail_remove_label_from_email",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_remove_label_from_email"
+    },
+    {
+      "id": "support_email_inbox.gmail_remove_thread_label",
+      "description": "Remove label(s) from all emails in a conversation thread.\n\nArgs:\n    thread_id: ID of the thread.\n    label_ids: Label ID(s) to remove, comma-separated.\n\nReturns:\n    JSON string with updated thread details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "thread_id": {
+            "title": "Thread Id",
+            "type": "string"
+          },
+          "label_ids": {
+            "title": "Label Ids",
+            "type": "string"
+          }
+        },
+        "required": [
+          "thread_id",
+          "label_ids"
+        ],
+        "title": "gmail_remove_thread_label",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_remove_thread_label"
+    },
+    {
+      "id": "support_email_inbox.gmail_reply_to_email",
+      "description": "Reply to an existing email thread.\n\nArgs:\n    thread_id: Thread ID to reply to (required).\n    body: Content of the reply (required).\n    to: Override recipients, comma-separated.\n    cc: CC recipients, comma-separated.\n    bcc: BCC recipients, comma-separated.\n    from_: Sender email address (alias).\n    from_name: Display name for sender.\n    reply_to: Reply-to email address.\n    subject: Override subject line.\n    body_type: Body format - \"plain\" or \"html\" (default: \"plain\").\n    signature: Email signature to append.\n    label_ids: Comma-separated label IDs to apply.\n    file: File to attach (URL or path).\n\nReturns:\n    JSON string with reply message details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "thread_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Thread Id"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Body"
+          },
+          "message_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Message Id"
+          },
+          "to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "To"
+          },
+          "cc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cc"
+          },
+          "bcc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bcc"
+          },
+          "from_": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "From"
+          },
+          "from_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "From Name"
+          },
+          "reply_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reply To"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subject"
+          },
+          "body_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "plain",
+            "title": "Body Type"
+          },
+          "signature": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Signature"
+          },
+          "label_ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label Ids"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "File"
+          }
+        },
+        "title": "gmail_reply_to_email",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_reply_to_email"
+    },
+    {
+      "id": "support_email_inbox.gmail_send_email",
+      "description": "Send an email via Gmail.\n\nComposes and delivers a new outgoing Gmail message to one or more\nrecipients. Use this to send (not draft) an email — the message is\ntransmitted immediately and appears in the recipient's inbox. Handles\noutbound email dispatch, reply-and-send, forward-and-send, notification\nemails, alerts, and any other Gmail send/deliver/transmit action.\n\nKeywords: gmail send email, gmail send mail, gmail compose and send,\nsend outgoing email, send outbound message, deliver email, transmit\nemail, dispatch email, email send, gmail sender, mail send, gmail\nmessage send, send a new email, send notification email, send alert\nemail, email delivery.\n\nNote: this SENDS the email. For drafts use gmail_create_draft instead.\n\nArgs:\n    to: Recipient email address(es), comma-separated for multiple.\n    subject: Email subject line.\n    body: Email body content (plain text or HTML).\n    cc: CC recipients, comma-separated.\n    bcc: BCC recipients, comma-separated.\n    from_: Sender email address (alias).\n    from_name: Display name for sender.\n    reply_to: Reply-to email address.\n    body_type: Body format - \"plain\" or \"html\" (default: \"plain\").\n    signature: Email signature to append.\n    label_ids: Comma-separated label IDs to apply.\n    file: File to attach (URL or path).\n\nReturns:\n    JSON string with sent message details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "to": {
+            "title": "To",
+            "type": "string"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "cc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cc"
+          },
+          "bcc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Bcc"
+          },
+          "from_": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "From"
+          },
+          "from_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "From Name"
+          },
+          "reply_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reply To"
+          },
+          "body_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "plain",
+            "title": "Body Type"
+          },
+          "signature": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Signature"
+          },
+          "label_ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label Ids"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "File"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "body"
+        ],
+        "title": "gmail_send_email",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_send_email"
+    },
+    {
+      "id": "support_email_inbox.gmail_star_messages",
+      "description": "Star email messages in bulk.\n\nArgs:\n    message_ids: Comma-separated list of message IDs to star.\n    label_ids: Optional label IDs to filter messages (comma-separated).\n    max_results: Maximum number of messages to star.\n    include_spam_trash: Whether to include spam/trash messages.\n\nReturns:\n    JSON string with starred message details.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "message_ids": {
+            "title": "Message Ids",
+            "type": "string"
+          },
+          "label_ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Label Ids"
+          },
+          "max_results": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 100,
+            "title": "Max Results"
+          },
+          "include_spam_trash": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "title": "Include Spam Trash"
+          }
+        },
+        "required": [
+          "message_ids"
+        ],
+        "title": "gmail_star_messages",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_star_messages"
+    },
+    {
+      "id": "support_email_inbox.gmail_trash_email",
+      "description": "Delete an email (move to trash).\n\nArgs:\n    message_id: ID of the message to delete.\n\nReturns:\n    JSON string with result.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "message_id": {
+            "title": "Message Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message_id"
+        ],
+        "title": "gmail_trash_email",
+        "type": "object"
+      },
+      "source": "provider",
+      "service_id": "support_email_inbox",
+      "native_name": "gmail_trash_email"
+    },
+    {
+      "id": "trips_get",
+      "description": "Get a record from trips by ID.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "trips",
+      "returns": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "rider_id": {
+            "title": "Rider Id",
+            "type": "string"
+          },
+          "driver_id": {
+            "title": "Driver Id",
+            "type": "string"
+          },
+          "trip_status": {
+            "enum": [
+              "completed",
+              "canceled",
+              "in_progress"
+            ],
+            "title": "Trip Status",
+            "type": "string"
+          },
+          "pickup_time": {
+            "title": "Pickup Time",
+            "type": "string"
+          },
+          "receipt_reference": {
+            "title": "Receipt Reference",
+            "type": "string"
+          },
+          "total_captured_usd": {
+            "title": "Total Captured Usd",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "rider_id",
+          "driver_id",
+          "trip_status",
+          "pickup_time",
+          "receipt_reference",
+          "total_captured_usd"
+        ],
+        "title": "Record",
+        "type": "object"
+      }
+    },
+    {
+      "id": "trips_search",
+      "description": "Search trips by equality filters. Return up to 25 records by default. Pass next_after_id as after_id with the same filters for the next page.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "filters": {
+            "additionalProperties": false,
+            "properties": {
+              "rider_id": {
+                "title": "Rider Id",
+                "type": "string"
+              },
+              "driver_id": {
+                "title": "Driver Id",
+                "type": "string"
+              },
+              "trip_status": {
+                "enum": [
+                  "completed",
+                  "canceled",
+                  "in_progress"
+                ],
+                "title": "Trip Status",
+                "type": "string"
+              },
+              "receipt_reference": {
+                "title": "Receipt Reference",
+                "type": "string"
+              }
+            },
+            "title": "Filters",
+            "type": "object"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "after_id": {
+            "title": "After Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "filters"
+        ],
+        "title": "Arguments",
+        "type": "object"
+      },
+      "source": "domain",
+      "entity": "trips",
+      "returns": {
+        "$defs": {
+          "Record": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "rider_id": {
+                "title": "Rider Id",
+                "type": "string"
+              },
+              "driver_id": {
+                "title": "Driver Id",
+                "type": "string"
+              },
+              "trip_status": {
+                "enum": [
+                  "completed",
+                  "canceled",
+                  "in_progress"
+                ],
+                "title": "Trip Status",
+                "type": "string"
+              },
+              "pickup_time": {
+                "title": "Pickup Time",
+                "type": "string"
+              },
+              "receipt_reference": {
+                "title": "Receipt Reference",
+                "type": "string"
+              },
+              "total_captured_usd": {
+                "title": "Total Captured Usd",
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "rider_id",
+              "driver_id",
+              "trip_status",
+              "pickup_time",
+              "receipt_reference",
+              "total_captured_usd"
+            ],
+            "title": "Record",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/$defs/Record"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "next_after_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After Id"
+          }
+        },
+        "required": [
+          "records",
+          "next_after_id"
+        ],
+        "title": "SearchResult",
+        "type": "object"
+      }
+    }
+  ]
+}

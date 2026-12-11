@@ -1,0 +1,15 @@
+{
+  "scenario_id": "search_014-v001",
+  "task_plan_id": "search_014",
+  "family_id": "family_004",
+  "instruction": "For Oakridge Academy’s 20-unit office monitor rollout, needed for delivery by February 25, compare all catalog monitor options that could meet this requirement: Windows and macOS compatibility, USB-C laptop connectivity with at least 90W charging, and 4K at 60Hz. Compare the two plausible catalog alternatives on model/SKU, capability, connector fit, compatibility, units available, and standard unit price. Calculate each complete-order merchandise total as quantity × standard unit price in USD before tax and freight, calculate the price difference, and recommend the better option. Reply with the complete comparison and recommendation.",
+  "required_tool_ids": [
+    "products_search",
+    "products_get"
+  ],
+  "allowed_tool_ids": [
+    "products_search",
+    "products_get"
+  ],
+  "difficulty": "easy"
+}

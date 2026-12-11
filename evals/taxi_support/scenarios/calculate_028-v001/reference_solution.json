@@ -1,0 +1,69 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.chen@example.test LR-4821",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "maya.chen@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "receipt_reference": "LR-4821"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "The matching trip is Maya Chen’s February 10 Old Town to Central Station ride, receipt LR-4821. The itemized fare is 8.50 USD base fare + 14.25 USD metered fare + 2.00 USD tolls + 3.00 USD tip = 27.75 USD. The captured charge was 31.75 USD, so it exceeds the itemized total by 4.00 USD. This supports a fare discrepancy and should be reviewed by Billing.",
+  "wrong_answer": "The captured charge for LR-4821 is 31.75 USD, so the fare is correct and no Billing review is needed."
+}

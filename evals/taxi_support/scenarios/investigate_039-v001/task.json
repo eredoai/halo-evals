@@ -1,0 +1,26 @@
+{
+  "scenario_id": "investigate_039-v001",
+  "task_plan_id": "investigate_039",
+  "family_id": "family_009",
+  "instruction": "Investigate the cancellation-fee complaint in the rider support inbox. Use the sender and the message details for receipt LR-5584—including the Harbor East pickup and April 9 date—to locate the matching rider, trip, support case, and any adjustment request for that trip’s cancellation fee. Report the trip and case, the trip status, who canceled, the cancellation fee, and the captured total. Explain why the evidence supports that cancellation actor rather than the plausible alternative, and state the policy-required next action, including the existing adjustment’s status and whether a duplicate request should be created.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "adjustment_requests_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "adjustment_requests_search",
+    "trips_get",
+    "support_cases_get",
+    "adjustment_requests_get"
+  ],
+  "difficulty": "easy"
+}

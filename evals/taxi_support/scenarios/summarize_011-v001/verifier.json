@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The answer identifies Ava Morgan as the rider and reports the matching trip as the April 6, 2025 South Bank to Old Town trip with receipt reference LR-5478. Equivalent wording is acceptable, but the answer must not select the superseded or an unsupported trip.",
+      "evidence_sql": "SELECT r.id AS rider_id, json_extract(r.data,'$.name') AS rider_name, json_extract(r.data,'$.registered_email') AS registered_email, t.id AS trip_id, json_extract(t.data,'$.pickup_area') AS pickup_area, json_extract(t.data,'$.dropoff_area') AS dropoff_area, json_extract(t.data,'$.pickup_time') AS pickup_time, json_extract(t.data,'$.receipt_reference') AS receipt_reference FROM before_rows r JOIN before_rows t ON t.entity='trips' AND json_extract(t.data,'$.rider_id')=r.id WHERE r.entity='riders' AND json_extract(r.data,'$.registered_email')='ava.morgan@example.test' AND json_extract(t.data,'$.receipt_reference')='LR-5478' AND json_extract(t.data,'$.pickup_area')='South Bank' AND json_extract(t.data,'$.dropoff_area')='Old Town' AND json_extract(t.data,'$.pickup_time') LIKE '2025-04-06%'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

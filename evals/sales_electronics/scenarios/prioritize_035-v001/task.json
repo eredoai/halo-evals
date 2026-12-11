@@ -1,0 +1,16 @@
+{
+  "scenario_id": "prioritize_035-v001",
+  "task_plan_id": "prioritize_035",
+  "family_id": "family_005",
+  "instruction": "For the Northbridge February monitor rollout, prioritize the eligible case-candidate monitor recommendations. The buyer needs USB-C input, at least 90W laptop charging, 4K at 60Hz, and Windows/macOS compatibility. Consider all three catalog records whose model names begin with “Case Candidate”; their model names state each delivery date, compatibility strength, and request-arrival number. Rank eligible candidates by earliest delivery date first, then stronger compatibility, then request-arrival order only as the final tie-breaker. Reply here with the complete ordered ranking, identify which candidate should be handled first, and briefly explain how the priorities were applied. Do not rank by arrival order alone.",
+  "required_tool_ids": [
+    "products_search"
+  ],
+  "allowed_tool_ids": [
+    "products_search",
+    "products_get",
+    "contacts_search",
+    "accounts_search"
+  ],
+  "difficulty": "easy"
+}

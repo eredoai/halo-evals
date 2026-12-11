@@ -1,0 +1,62 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.chen@example.test Fare discrepancy",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": {
+            "$result": [
+              1,
+              "message",
+              "from"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-4821",
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "Maya Chen’s LR-4821 receipt has an itemized fare of $27.75 USD ($8.50 base fare + $14.25 metered fare + $2.00 tolls + $3.00 tip). The captured trip charge was $31.75 USD, so the discrepancy is $4.00 USD. The itemized sum is lower than the captured charge.",
+  "wrong_answer": "Maya Chen’s LR-4821 receipt has an itemized fare of $31.75 USD, matching the captured trip charge, so there is no discrepancy and the amounts are equal."
+}

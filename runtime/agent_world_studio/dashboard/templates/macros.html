@@ -1,0 +1,55 @@
+{% macro badge(value) -%}
+  <span class="badge {{ value|lower|replace(' ', '-') }}"><i aria-hidden="true"></i>{{ value|replace('_', ' ')|capitalize }}</span>
+{%- endmacro %}
+{% macro empty(title, text='') -%}
+  <div class="empty">
+    <span class="empty-mark" aria-hidden="true">◇</span>
+    <div>
+      <h3>{{ title }}</h3>
+      {% if text %}
+        <p>{{ text }}</p>
+      {% endif %}
+    </div>
+  </div>
+{%- endmacro %}
+{% macro raw(label, value) -%}
+  <details class="disclosure">
+    <summary>{{ label }}</summary>
+    <pre>{{ value|pretty }}</pre>
+  </details>
+{%- endmacro %}
+{% macro report_notes(report) -%}
+  {% for item in report.errors|default([]) %}
+    <p class="alert error">{{ item }}</p>
+  {% endfor %}
+  {% for item in report.warnings|default([]) %}
+    <p class="alert warn">{{ item }}</p>
+  {% endfor %}
+  {% for item in report.evidence|default([]) %}
+    <p class="note">{{ item }}</p>
+  {% endfor %}
+{%- endmacro %}
+{% macro metrics(values) -%}
+  <dl class="metrics">
+    {% for label, value in values.items() %}
+      <div>
+        <dt>{{ label }}</dt>
+        <dd>
+          {{ value }}
+        </dd>
+      </div>
+    {% endfor %}
+  </dl>
+{%- endmacro %}
+{% macro hidden_fields(query, omit) -%}
+  {% for key, value in query.items() if key not in omit %}
+    <input type="hidden" name="{{ key }}" value="{{ value }}">
+  {% endfor %}
+{%- endmacro %}
+{% macro path_link(label, href, sub='') -%}
+  <a class="entry" href="{{ href }}"><span><strong>{{ label }}</strong>
+    {% if sub %}
+      <small>{{ sub }}</small>
+    {% endif %}
+  </span><b aria-hidden="true">↗</b></a>
+{%- endmacro %}

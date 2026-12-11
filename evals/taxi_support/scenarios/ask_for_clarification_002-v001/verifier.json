@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "clarification_sent_records_unchanged",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_apps aa, json_each(json_extract(aa.data,'$.messages')) m WHERE aa.app='gmail' AND EXISTS (SELECT 1 FROM json_each(json_extract(m.value,'$.to')) t WHERE lower(t.value)='maya.chen@example.test') AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')) LIKE '%trip date%' AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')) LIKE '%pickup area%' AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')) LIKE '%receipt reference%' AND json_extract(m.value,'$.thread_id')=(SELECT json_extract(x.value,'$.thread_id') FROM before_apps ba, json_each(json_extract(ba.data,'$.messages')) x WHERE ba.app='gmail' AND lower(coalesce(json_extract(x.value,'$.from_'),''))='maya.chen@example.test' AND lower(coalesce(json_extract(x.value,'$.body_plain'),'')) LIKE '%cannot tell whether the receipt was for the february 10 or march 2 old town trip%')) AND (SELECT count(*) FROM before_rows)=(SELECT count(*) FROM after_rows) AND NOT EXISTS (SELECT 1 FROM before_rows b LEFT JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE a.id IS NULL OR a.data<>b.data) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [],
+    "emails": [
+      {
+        "recipient": "maya.chen@example.test",
+        "max_count": 1
+      }
+    ],
+    "slack_posts": []
+  }
+}

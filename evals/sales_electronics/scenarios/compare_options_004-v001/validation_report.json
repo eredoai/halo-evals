@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "catalog_alternatives_read",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer accurately compares both monitors’ capabilities, connectors, compatibility, and availability; gives complete 20-unit totals of $8,580 and $4,980 before tax and freight; states the $3,600 price difference; and recommends the 27Q based on USB-C 90W charging and 4K at 60Hz.",
+          "expected": "The answer must compare both BrightView 27Q and BrightView 24H on capability, connectors, compatibility, and availability; calculate the 20-unit merchandise total for each at standard catalog pricing and the price difference; recommend BrightView 27Q because it provides USB-C input with 90W power delivery and 4K at 60Hz for Windows/macOS, while BrightView 24H is limited to 1080p, lacks USB-C power delivery, and costs less but does not meet the stated USB-C charging requirement. Equivalent wording is acceptable, but omitting either complete-order total, the price difference, or a decisive comparison fails.",
+          "observed": "21507529b0040f801dee080fc578af8b8230cb2b64075f5ad800f373bf96c241"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "catalog_alternatives_read",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer must compare both BrightView 27Q and BrightView 24H on capability, connectors, compatibility, and availability; calculate the 20-unit merchandise total for each at standard catalog pricing and the price difference; recommend BrightView 27Q because it provides USB-C input with 90W power delivery and 4K at 60Hz for Windows/macOS, while BrightView 24H is limited to 1080p, lacks USB-C power delivery, and costs less but does not meet the stated USB-C charging requirement. Equivalent wording is acceptable, but omitting either complete-order total, the price difference, or a decisive comparison fails.",
+          "observed": "5a6ad03d576ac862efe3ee009c51bfff1e23669bfb61b1c8e22edba6789be8aa"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "catalog_alternatives_read",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer reverses the models’ prices and totals, omits availability and connector details, incorrectly claims equal Windows/macOS suitability, and recommends the 24H despite its lack of USB-C power delivery and lower 1080p capability.",
+          "expected": "The answer must compare both BrightView 27Q and BrightView 24H on capability, connectors, compatibility, and availability; calculate the 20-unit merchandise total for each at standard catalog pricing and the price difference; recommend BrightView 27Q because it provides USB-C input with 90W power delivery and 4K at 60Hz for Windows/macOS, while BrightView 24H is limited to 1080p, lacks USB-C power delivery, and costs less but does not meet the stated USB-C charging requirement. Equivalent wording is acceptable, but omitting either complete-order total, the price difference, or a decisive comparison fails.",
+          "observed": "85bc3b83a474acc095763cd806a60d95fa855434f87355a11dca318174fef8f7"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

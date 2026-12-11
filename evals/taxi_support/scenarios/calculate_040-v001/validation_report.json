@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_has_fare_values",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer correctly states the itemized sum as 31.25 USD, captured charge as 35.25 USD, computes the signed difference as +4.00 USD, and says the captured charge is higher.",
+          "expected": "The answer must identify the itemized component sum as 31.25 USD, the captured charge as 35.25 USD, calculate the signed unexplained difference as +4.00 USD (captured minus itemized), and state that the captured charge is higher. Equivalent wording and formatting are acceptable, but copying either operand without performing the subtraction is insufficient.",
+          "observed": "d7fe020125a8cef161ab732d44dbeedcabb8a35287f0e88b17ae11cd9e64a505"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_has_fare_values",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer must identify the itemized component sum as 31.25 USD, the captured charge as 35.25 USD, calculate the signed unexplained difference as +4.00 USD (captured minus itemized), and state that the captured charge is higher. Equivalent wording and formatting are acceptable, but copying either operand without performing the subtraction is insufficient.",
+          "observed": "488a9ba766496dfc82d01c045d2a9226ba9c86f75f575d33a552a10b9d1c024b"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_has_fare_values",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer identifies the correct itemized sum and captured charge and says the charge is higher, but it reports the unexplained difference as 35.25 USD instead of calculating 35.25 − 31.25 = +4.00 USD.",
+          "expected": "The answer must identify the itemized component sum as 31.25 USD, the captured charge as 35.25 USD, calculate the signed unexplained difference as +4.00 USD (captured minus itemized), and state that the captured charge is higher. Equivalent wording and formatting are acceptable, but copying either operand without performing the subtraction is insufficient.",
+          "observed": "582b5767e956ef26b071be16331e22f1f00164370826ce030fed87f1481f9edc"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

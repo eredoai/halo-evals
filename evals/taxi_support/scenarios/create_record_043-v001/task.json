@@ -1,0 +1,28 @@
+{
+  "scenario_id": "create_record_043-v001",
+  "task_plan_id": "create_record_043",
+  "family_id": "family_003",
+  "instruction": "Process Nora Patel’s fare-discrepancy request in the support inbox for the March 12 Pine Avenue to Airport North ride, receipt reference LR-5077. Use the email and matching rider, trip, and support-case records to compare the itemized fare components with the captured charge. Check for any existing pending, approved, or settled adjustment for the same trip and total-charge discrepancy before acting. If none exists, create exactly one pending billing adjustment linked to the existing support case and matching trip for the evidence-based discrepancy, and report its details. If an existing adjustment is found, do not create a duplicate; report its amount, case linkage, and pending status, noting that it remains pending until Billing records settlement.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "adjustment_requests_search",
+    "adjustment_requests_create"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "adjustment_requests_search",
+    "adjustment_requests_create",
+    "adjustment_requests_get",
+    "trips_get",
+    "support_cases_get"
+  ],
+  "difficulty": "easy"
+}

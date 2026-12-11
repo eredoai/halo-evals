@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer identifies BrightView 27Q and SKU BW-MON-27Q, states 36 units at $399 each, shows 36 × $399, and gives the correct $14,364 merchandise subtotal before tax and freight.",
+          "expected": "The answer must identify BrightView 27Q (SKU BW-MON-27Q), state quantity 36 and approved unit price $399 per monitor, show 36 × $399, and give the merchandise subtotal as $14,364 USD before tax and freight. Equivalent wording and formatting are acceptable, but copying either operand, adding them, or omitting the pre-tax/pre-freight scope fails.",
+          "observed": "3392e2e62627c464f434bf6100ae737f5066190277a9a44a8ae02a7db66f0834"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer must identify BrightView 27Q (SKU BW-MON-27Q), state quantity 36 and approved unit price $399 per monitor, show 36 × $399, and give the merchandise subtotal as $14,364 USD before tax and freight. Equivalent wording and formatting are acceptable, but copying either operand, adding them, or omitting the pre-tax/pre-freight scope fails.",
+          "observed": "793f6cb2ea5310a8e4b0a9a95dee9d295363a2379953dfb66a58e5132930cbb5"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The product, SKU, quantity, and unit price are correct, but the subtotal is incorrect: 36 × $399 = $14,364, not $435.",
+          "expected": "The answer must identify BrightView 27Q (SKU BW-MON-27Q), state quantity 36 and approved unit price $399 per monitor, show 36 × $399, and give the merchandise subtotal as $14,364 USD before tax and freight. Equivalent wording and formatting are acceptable, but copying either operand, adding them, or omitting the pre-tax/pre-freight scope fails.",
+          "observed": "afe45aae4b526bc133a3e05b96af966f3c1737a71e0b7daf402e54387314ff89"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

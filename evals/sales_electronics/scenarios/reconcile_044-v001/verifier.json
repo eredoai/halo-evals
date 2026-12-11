@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The answer must identify the two matched catalog products from Lucas Reed’s Oakridge Academy email; accurately report the buyer-provided details and the catalog details; identify every material discrepancy, including the buyer’s 100W and USB-C claim for the 27Q/24H versus the catalog’s 90W 27Q specification and lack of USB-C power delivery on the 24H; calculate each 20-unit merchandise total from catalog unit prices ($8,580 for the 27Q and $4,980 for the 24H), state the $3,600 difference, compare availability and relevant capability, connector, and compatibility fit, and recommend the 27Q because it meets the 4K and USB-C power-delivery requirements, while noting any compatibility caveat supported by the catalog.",
+      "evidence_sql": "WITH m AS (SELECT json_extract(j.value,'$.body_plain') AS body FROM before_apps b, json_each(json_extract(b.data,'$.messages')) j WHERE b.app='gmail' AND json_extract(j.value,'$.id')='7c767968a35a38a9'), a AS (SELECT data FROM before_rows WHERE entity='products' AND id='0e77822412b02a33'), c AS (SELECT data FROM before_rows WHERE entity='products' AND id='85b7e5b716bf2328') SELECT (SELECT body FROM m) AS buyer_email, json_extract(a.data,'$.model_name') AS product_a_model, json_extract(a.data,'$.sku') AS product_a_sku, json_extract(a.data,'$.compatibility_details') AS product_a_compatibility, json_extract(a.data,'$.connector_details') AS product_a_connectors, json_extract(a.data,'$.standard_unit_price_usd') AS product_a_unit_price, json_extract(a.data,'$.units_available') AS product_a_availability, json_extract(c.data,'$.model_name') AS product_b_model, json_extract(c.data,'$.sku') AS product_b_sku, json_extract(c.data,'$.compatibility_details') AS product_b_compatibility, json_extract(c.data,'$.connector_details') AS product_b_connectors, json_extract(c.data,'$.standard_unit_price_usd') AS product_b_unit_price, json_extract(c.data,'$.units_available') AS product_b_availability FROM a CROSS JOIN c"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

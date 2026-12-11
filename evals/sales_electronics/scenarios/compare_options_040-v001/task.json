@@ -1,0 +1,21 @@
+{
+  "scenario_id": "compare_options_040-v001",
+  "task_plan_id": "compare_options_040",
+  "family_id": "family_010",
+  "instruction": "As of April 10, 2025, compare the standard-price and special-price quote options for Maya Patel at Northbridge University: 36 BrightView 27Q monitors for delivery on February 14. In your final response, recommend which option Sales should present. For both options, include the product and quantity, approved unit price, calculated merchandise subtotal before tax and freight, approval or rejection status, expiry validity as of April 10, 2025, and the decisive comparison. Do not modify either quote.",
+  "required_tool_ids": [
+    "quotes_search",
+    "quotes_get",
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "quotes_get",
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "products_get",
+    "operations_messaging.slack_find_message"
+  ],
+  "difficulty": "easy"
+}

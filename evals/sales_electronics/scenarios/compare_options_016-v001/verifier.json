@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "Using the Northbridge monitor rollout email and the catalog monitor records, the answer must compare BrightView 27Q with BrightView 24H for 36 units; accurately report the relevant compatibility and connector differences (27Q supports USB-C with 90W power delivery and 4K at 60Hz for Windows/macOS, while 24H uses HDMI/DisplayPort, lacks USB-C power delivery, and is limited to 1080p); report availability (84 and 140 units respectively); report unit prices ($429 and $249); calculate merchandise subtotals before tax and freight ($15,444 and $8,964); recommend BrightView 27Q because it meets the stated USB-C, 90W, and 4K requirements; and note that its subtotal is $444 above the approximately $15,000 budget without promising delivery absent a separate confirmation. Equivalent wording and ordering are acceptable.",
+      "evidence_sql": "SELECT (SELECT json_extract(m.value,'$.body_plain') FROM before_apps b, json_each(json_extract(b.data,'$.messages')) m WHERE b.app='gmail' AND json_extract(m.value,'$.subject')='Northbridge monitor rollout request' LIMIT 1) AS northbridge_request, (SELECT json_group_array(json_object('model_name',json_extract(p.data,'$.model_name'),'sku',json_extract(p.data,'$.sku'),'compatibility_details',json_extract(p.data,'$.compatibility_details'),'connector_details',json_extract(p.data,'$.connector_details'),'standard_unit_price_usd',json_extract(p.data,'$.standard_unit_price_usd'),'units_available',json_extract(p.data,'$.units_available'))) FROM before_rows p WHERE p.entity='products' AND json_extract(p.data,'$.product_category')='monitor') AS monitor_catalog"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

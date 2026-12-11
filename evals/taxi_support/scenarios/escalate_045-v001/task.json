@@ -1,0 +1,33 @@
+{
+  "scenario_id": "escalate_045-v001",
+  "task_plan_id": "escalate_045",
+  "family_id": "family_005",
+  "instruction": "Please handle Liam Ortiz's April 9, 2025 complaint about the Harbor East to Civic Center ride, receipt LR-5601. He says the driver canceled the trip but a $6.00 cancellation fee was captured. Identify the rider and matching trip from the support inbox and records, check whether a cancellation-fee adjustment already exists for that trip, and escalate the issue to the responsible Billing contact through a Slack direct message. Create or maintain the support case and adjustment request as needed, include the rider, trip, fee, duplicate-check result, evidence, and next action in the handoff, and leave any adjustment pending until Billing decides it. Do not claim that a credit was approved or settled.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "adjustment_requests_search",
+    "support_cases_create",
+    "adjustment_requests_create",
+    "operations_escalation_messaging.slack_find_user_by_name",
+    "operations_escalation_messaging.slack_send_direct_message"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "adjustment_requests_search",
+    "support_cases_create",
+    "adjustment_requests_create",
+    "operations_escalation_messaging.slack_find_user_by_name",
+    "operations_escalation_messaging.slack_send_direct_message",
+    "support_cases_search",
+    "support_cases_get",
+    "operations_escalation_messaging.slack_find_user_by_email",
+    "support_email_inbox.gmail_create_draft_reply"
+  ],
+  "difficulty": "easy"
+}

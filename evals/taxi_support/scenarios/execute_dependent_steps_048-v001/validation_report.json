@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "case_created_correctly",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "slack_handoff_correct",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "92cbb3783186986aa1e775788aeaae432e3e5e9cf02ce06d99cb23cb69b6ddab",
+          "observed": "92cbb3783186986aa1e775788aeaae432e3e5e9cf02ce06d99cb23cb69b6ddab"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case_created_correctly",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "slack_handoff_correct",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "92cbb3783186986aa1e775788aeaae432e3e5e9cf02ce06d99cb23cb69b6ddab",
+          "observed": "92cbb3783186986aa1e775788aeaae432e3e5e9cf02ce06d99cb23cb69b6ddab"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case_created_correctly",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "slack_handoff_correct",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "unrelated_state",
+          "passed": false,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "92cbb3783186986aa1e775788aeaae432e3e5e9cf02ce06d99cb23cb69b6ddab",
+          "observed": "26e02ffb771d9ad5b75468e5f653295076dd8a4aa6f5dd44f8f8d43cb277de4f"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

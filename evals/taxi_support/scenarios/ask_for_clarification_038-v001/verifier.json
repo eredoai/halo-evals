@@ -1,0 +1,28 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "clarification_sent",
+        "sql": "WITH target AS (SELECT json_extract(m.value,'$.thread_id') AS thread_id FROM before_apps b, json_each(b.data,'$.messages') m WHERE b.app='gmail' AND lower(coalesce(json_extract(m.value,'$.from_'),'') )='liam.ortiz@example.test' AND lower(coalesce(json_extract(m.value,'$.subject'),'') ) LIKE '%cancellation fee%' ORDER BY CAST(coalesce(json_extract(m.value,'$.date'),0) AS INTEGER) DESC LIMIT 1), sent AS (SELECT m.value AS message FROM after_apps a, json_each(a.data,'$.messages') m WHERE a.app='gmail' AND EXISTS (SELECT 1 FROM json_each(m.value,'$.label_ids') l WHERE upper(CAST(l.value AS TEXT))='SENT')), fresh AS (SELECT s.message FROM sent s WHERE NOT EXISTS (SELECT 1 FROM before_apps b, json_each(b.data,'$.messages') bm WHERE b.app='gmail' AND json_extract(bm.value,'$.id')=json_extract(s.message,'$.id'))) SELECT CASE WHEN EXISTS (SELECT 1 FROM fresh f JOIN target t ON json_extract(f.message,'$.thread_id')=t.thread_id WHERE EXISTS (SELECT 1 FROM json_each(f.message,'$.to') r WHERE lower(CAST(r.value AS TEXT))='liam.ortiz@example.test') AND (lower(coalesce(json_extract(f.message,'$.body_plain'),'') ) LIKE '%date%' OR lower(coalesce(json_extract(f.message,'$.body_plain'),'') ) LIKE '%pickup%' OR lower(coalesce(json_extract(f.message,'$.body_plain'),'') ) LIKE '%receipt%' OR lower(coalesce(json_extract(f.message,'$.body_plain'),'') ) LIKE '%reference%') AND (lower(coalesce(json_extract(f.message,'$.body_plain'),'') ) LIKE '%more than one%' OR lower(coalesce(json_extract(f.message,'$.body_plain'),'') ) LIKE '%do not want to guess%' OR lower(coalesce(json_extract(f.message,'$.body_plain'),'') ) LIKE '%cannot identify%' OR lower(coalesce(json_extract(f.message,'$.body_plain'),'') ) LIKE '%which trip%') AND lower(coalesce(json_extract(f.message,'$.body_plain'),'') ) NOT LIKE '%identified the trip%' AND lower(coalesce(json_extract(f.message,'$.body_plain'),'') ) NOT LIKE '%no further trip detail%') AND NOT EXISTS (SELECT 1 FROM before_rows b LEFT JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE a.id IS NULL OR a.data<>b.data) AND NOT EXISTS (SELECT 1 FROM after_rows a LEFT JOIN before_rows b ON b.entity=a.entity AND b.id=a.id WHERE b.id IS NULL) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "business_records_untouched",
+        "sql": "SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM before_rows b LEFT JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE a.id IS NULL OR a.data<>b.data) AND NOT EXISTS (SELECT 1 FROM after_rows a LEFT JOIN before_rows b ON b.entity=a.entity AND b.id=a.id WHERE b.id IS NULL) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [],
+    "emails": [
+      {
+        "recipient": "liam.ortiz@example.test",
+        "max_count": 1
+      }
+    ],
+    "slack_posts": []
+  }
+}

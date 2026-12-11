@@ -1,0 +1,10 @@
+{
+  "id": "classify_and_route_032-v001",
+  "world_revision": "662ce5396d36fd215fa4f5e7f4c2214440abf51bf2afb71090b05d9e7790ea7c",
+  "task_plan_id": "classify_and_route_032",
+  "family_id": "family_002",
+  "state_revision": "3cdea3866df34b76d5081e0747039604db391e30cd6e1f5a1673b894ed054c94",
+  "verifier_revision": "be24d8753492fca023d70f7cfd465e78a344774c04909634646e49fefd7a6461",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

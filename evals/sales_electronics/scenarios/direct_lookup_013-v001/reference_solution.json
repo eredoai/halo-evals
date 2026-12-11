@@ -1,0 +1,23 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The approved quote price is $399 USD per monitor.",
+  "wrong_answer": "The approved quote price is $429 USD per monitor."
+}

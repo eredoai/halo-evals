@@ -1,0 +1,15 @@
+{
+  "scenario_id": "direct_update_031-v001",
+  "task_plan_id": "direct_update_031",
+  "family_id": "family_001",
+  "instruction": "Update the expiry date on Brightwire Electronics quote 64082a4f20176ab7 to 2025-02-20. Verify that designated control quote 4ada819da660e5ce remains unchanged. Deliver the updated target quote and confirmation that only its expiry_date changed; preserve every other field and record. Follow the direct-update policy: apply the explicitly requested change only to the identified record, without modifying unrelated records or fields.",
+  "required_tool_ids": [
+    "quotes_get",
+    "quotes_update_dates"
+  ],
+  "allowed_tool_ids": [
+    "quotes_get",
+    "quotes_update_dates"
+  ],
+  "difficulty": "easy"
+}

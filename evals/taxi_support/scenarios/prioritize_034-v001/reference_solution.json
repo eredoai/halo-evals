@@ -1,0 +1,43 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "fare",
+        "max_results": 25,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "category": "fare_dispute"
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "fare",
+        "max_results": 25,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "category": "fare_dispute"
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Complete priority ranking as of April 10, 2025 at 09:30 UTC:\n\n1. Receipt LR-5012 — response deadline April 10, 2025 at 10:00 UTC; rider email arrived February 18, 2025 at 09:40 UTC. This is first because its deadline is earliest.\n2. Receipt LR-4821 — response deadline April 11, 2025 at 12:00 UTC; rider email arrived February 11, 2025 at 09:20 UTC.\n\nHandle LR-5012 next. Although the LR-4821 email arrived earlier, response deadline takes priority, so inbox arrival order does not determine the ranking. There is no tie requiring a tie-breaker.",
+  "wrong_answer": "Complete priority ranking:\n\n1. Receipt LR-4821 — response deadline April 11, 2025 at 12:00 UTC; rider email arrived February 11, 2025 at 09:20 UTC.\n2. Receipt LR-5012 — response deadline April 10, 2025 at 10:00 UTC; rider email arrived February 18, 2025 at 09:40 UTC.\n\nHandle LR-4821 next because its rider email arrived first."
+}

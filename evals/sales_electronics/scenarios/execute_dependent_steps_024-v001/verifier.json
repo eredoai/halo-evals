@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "followup_created",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='follow_ups' AND json_extract(a.data,'$.quote')=(SELECT id FROM before_rows WHERE entity='quotes' AND json_extract(data,'$.stage')='revised' LIMIT 1) AND json_extract(a.data,'$.owner')=(SELECT json_extract(data,'$.sales_rep') FROM before_rows WHERE entity='quotes' AND json_extract(data,'$.stage')='revised' LIMIT 1) AND json_extract(a.data,'$.status')='open' AND lower(json_extract(a.data,'$.action')) LIKE '%recommend%' AND lower(json_extract(a.data,'$.action')) LIKE '%buyer%' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='follow_ups' AND b.id=a.id)) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "email_sent_with_exact_followup",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM json_each((SELECT data FROM after_apps WHERE app='gmail'),'$.messages') m WHERE EXISTS (SELECT 1 FROM json_each(json_extract(m.value,'$.to')) r WHERE r.value='lucas.reed@oakridge.edu') AND instr(lower(json_extract(m.value,'$.body_plain')),'brightview 27q')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'brightview 24h')>0 AND instr(json_extract(m.value,'$.body_plain'),'8,180')>0 AND instr(json_extract(m.value,'$.body_plain'),'4,980')>0 AND instr(json_extract(m.value,'$.body_plain'),'3,200')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'usb-c')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'90w')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'4k')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'1080p')>0 AND instr(json_extract(m.value,'$.body_plain'),'84')>0 AND instr(json_extract(m.value,'$.body_plain'),'140')>0 AND instr(json_extract(m.value,'$.body_plain'),'February 25')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'tentative')>0 AND EXISTS (SELECT 1 FROM after_rows f WHERE f.entity='follow_ups' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='follow_ups' AND b.id=f.id) AND instr(json_extract(m.value,'$.body_plain'),f.id)>0)) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "follow_ups",
+        "max_count": 1
+      }
+    ],
+    "emails": [
+      {
+        "recipient": "lucas.reed@oakridge.edu",
+        "max_count": 1
+      }
+    ],
+    "slack_posts": []
+  }
+}

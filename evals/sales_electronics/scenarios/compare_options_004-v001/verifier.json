@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "catalog_alternatives_read",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls t, json_each(t.result, '$.records') r WHERE t.tool_id = 'products_search' AND json_extract(r.value, '$.model_name') = 'BrightView 27Q') AND EXISTS (SELECT 1 FROM tool_calls t, json_each(t.result, '$.records') r WHERE t.tool_id = 'products_search' AND json_extract(r.value, '$.model_name') = 'BrightView 24H') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The answer must compare both BrightView 27Q and BrightView 24H on capability, connectors, compatibility, and availability; calculate the 20-unit merchandise total for each at standard catalog pricing and the price difference; recommend BrightView 27Q because it provides USB-C input with 90W power delivery and 4K at 60Hz for Windows/macOS, while BrightView 24H is limited to 1080p, lacks USB-C power delivery, and costs less but does not meet the stated USB-C charging requirement. Equivalent wording is acceptable, but omitting either complete-order total, the price difference, or a decisive comparison fails.",
+      "evidence_sql": "SELECT json_extract(data, '$.model_name') AS model_name, json_extract(data, '$.sku') AS sku, json_extract(data, '$.compatibility_details') AS compatibility, json_extract(data, '$.connector_details') AS connectors, json_extract(data, '$.units_available') AS units_available, json_extract(data, '$.standard_unit_price_usd') AS unit_price_usd, 20 AS requested_quantity, 20 * json_extract(data, '$.standard_unit_price_usd') AS merchandise_total_usd FROM before_rows WHERE entity = 'products' AND json_extract(data, '$.model_name') IN ('BrightView 27Q','BrightView 24H') ORDER BY model_name"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

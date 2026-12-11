@@ -1,0 +1,28 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "buyer_reply_sent",
+        "sql": "SELECT CASE WHEN (SELECT COUNT(*) FROM json_each((SELECT data FROM after_apps WHERE app='gmail'),'$.messages') m WHERE json_extract(m.value,'$.id') NOT IN (SELECT json_extract(b.value,'$.id') FROM json_each((SELECT data FROM before_apps WHERE app='gmail'),'$.messages') b) AND json_extract(m.value,'$.thread_id')=(SELECT json_extract(b.value,'$.thread_id') FROM json_each((SELECT data FROM before_apps WHERE app='gmail'),'$.messages') b WHERE json_extract(b.value,'$.from_')='maya.patel@northbridge.edu' AND json_extract(b.value,'$.subject')='Re: Northbridge monitor request missing connector detail' AND date(json_extract(b.value,'$.date')/1000,'unixepoch')='2025-04-10' LIMIT 1) AND EXISTS (SELECT 1 FROM json_each(m.value,'$.to') r WHERE lower(r.value)='maya.patel@northbridge.edu') AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')||' '||coalesce(json_extract(m.value,'$.subject'),'')) LIKE '%usb-c%' AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')||' '||coalesce(json_extract(m.value,'$.subject'),'')) LIKE '%displayport alt mode%' AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')||' '||coalesce(json_extract(m.value,'$.subject'),'')) LIKE '%90w%' AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')||' '||coalesce(json_extract(m.value,'$.subject'),'')) LIKE '%hdmi%' AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')||' '||coalesce(json_extract(m.value,'$.subject'),'')) LIKE '%displayport%')=1 THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "no_domain_mutation",
+        "sql": "SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM after_rows a LEFT JOIN before_rows b ON b.entity=a.entity AND b.id=a.id WHERE b.id IS NULL OR b.data<>a.data) AND NOT EXISTS (SELECT 1 FROM before_rows b LEFT JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE a.id IS NULL) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [],
+    "emails": [
+      {
+        "recipient": "maya.patel@northbridge.edu",
+        "max_count": 1
+      }
+    ],
+    "slack_posts": []
+  }
+}

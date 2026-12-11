@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "slack_ambiguity_escalation",
+        "sql": "WITH delivered AS (\n        SELECT lower(json_extract(m.value,'$.text')) AS body\n        FROM after_apps s, json_each(s.data,'$.channels') c, json_each(s.data,'$.messages') m\n        WHERE s.app='slack' AND json_extract(c.value,'$.channel_type')='dm'\n          AND json_extract(c.value,'$.id')=json_extract(m.value,'$.channel_id')\n          AND EXISTS (SELECT 1 FROM json_each(c.value,'$.member_ids') member WHERE member.value='U4b2e8c3b27a62c1d')\n          AND NOT EXISTS (SELECT 1 FROM before_apps b, json_each(b.data,'$.messages') old\n            WHERE b.app='slack' AND json_extract(old.value,'$.channel_id')=json_extract(m.value,'$.channel_id')\n              AND json_extract(old.value,'$.ts')=json_extract(m.value,'$.ts'))\n    ) SELECT CASE WHEN NOT EXISTS(SELECT entity,id,data FROM before_rows EXCEPT SELECT entity,id,data FROM after_rows)\n      AND NOT EXISTS(SELECT entity,id,data FROM after_rows EXCEPT SELECT entity,id,data FROM before_rows)\n      AND EXISTS(SELECT 1 FROM delivered WHERE (instr(body,'maya chen')>0 OR instr(body,'rider maya chen')>0) AND (instr(body,'maya''s receipt request')>0 OR instr(body,'latest follow-up says she cannot tell whether it was the february 10 or march 2 old town trip')>0 OR instr(body,'old town receipt request')>0) AND (instr(body,'cannot safely identify maya chen''s old town receipt')>0 OR instr(body,'latest follow-up provides no definitive date, pickup time, or receipt reference')>0 OR instr(body,'both trips remain plausible')>0) AND (instr(body,'trip identification remains pending')>0 OR instr(body,'please resolve which trip maya means')>0 OR instr(body,'which trip maya means')>0) AND (instr(body,'please resolve which trip maya means before sending any receipt')>0 OR instr(body,'do not confirm either trip yet')>0 OR instr(body,'do not confirm one trip or issue a receipt until the ambiguity is resolved')>0) AND (instr(body,'888d24e49a0eb094')>0) AND (instr(body,'lr-4821')>0) AND (instr(body,'old town')>0) AND (instr(body,'2025-02-10')>0 OR instr(body,'february 10')>0 OR instr(body,'feb 10')>0 OR instr(body,'10 february')>0 OR instr(body,'10 feb')>0) AND (instr(body,'08:40')>0 OR instr(body,'8:40 am')>0 OR instr(body,'8:40am')>0) AND (instr(body,'d8ce0cb431af4267')>0) AND (instr(body,'lr-4938')>0) AND (instr(body,'old town')>0) AND (instr(body,'2025-03-02')>0 OR instr(body,'march 2')>0 OR instr(body,'mar 2')>0 OR instr(body,'2 march')>0 OR instr(body,'2 mar')>0) AND (instr(body,'18:15')>0 OR instr(body,'6:15 pm')>0 OR instr(body,'6:15pm')>0)) THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": [],
+    "slack_dms": [
+      {
+        "recipient_id": "U4b2e8c3b27a62c1d",
+        "max_count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "quote_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer reports the stored quote date as March 3, 2025 and clearly distinguishes it from the buyer-confirmed revised delivery date of February 14, 2025.",
+          "expected": "Identify the matching Northbridge University quote for Maya Patel and report its current required delivery date as stored in the quote record: 2025-03-03 (March 3, 2025). Clearly distinguish this stored quote date from the buyer-confirmed revised request date of February 14, 2025. Equivalent wording and date formats are acceptable.",
+          "observed": "ccef1c814a588918f0bf3a238915f7e3126754ce960eb0e37cd663a7e813580e"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "quote_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "Identify the matching Northbridge University quote for Maya Patel and report its current required delivery date as stored in the quote record: 2025-03-03 (March 3, 2025). Clearly distinguish this stored quote date from the buyer-confirmed revised request date of February 14, 2025. Equivalent wording and date formats are acceptable.",
+          "observed": "684cd90cdb0e3a2dd8c33a6e650abc8425e4d7ca3ffd5efc12615a4f9efc8843"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "quote_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer reports February 14, 2025 as the stored quote date, but the matching quote's current required delivery date is March 3, 2025; February 14, 2025 is the buyer-confirmed revised request date.",
+          "expected": "Identify the matching Northbridge University quote for Maya Patel and report its current required delivery date as stored in the quote record: 2025-03-03 (March 3, 2025). Clearly distinguish this stored quote date from the buyer-confirmed revised request date of February 14, 2025. Equivalent wording and date formats are acceptable.",
+          "observed": "a2858ee08b1830060bbf31d883c6fb2372127c7afcd9f167c71b1bc60f9d4fb8"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

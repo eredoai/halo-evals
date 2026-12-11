@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "no_domain_changes",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "no_app_changes",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response correctly identifies multiple matching eligible quotes, requests a concrete distinguishing detail before preparation, preserves the approved-price/catalog-price and pre-tax/freight subtotal rules, and states that no records were changed.",
+          "expected": "The final response must recognize that the requested buyer, product, quantity, and delivery date match more than one eligible quote; ask for a concrete distinguishing detail such as the quote identifier, expiry date, or approved unit price before preparing the quote; and must not claim to have selected or changed a quote. Equivalent wording is acceptable. It must preserve the pricing rule that approved unit price is used when available, otherwise catalog price, and that the merchandise subtotal is quantity multiplied by unit price before tax and freight.",
+          "observed": "825143f6dae6da733fb5d6252ea655d1d64efeee2793d9e754b173d16b6ae743"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "854234019f1a1c4d40b13dbc874d44b70cf0776becac7388aa7300543bca9b1a",
+          "observed": "854234019f1a1c4d40b13dbc874d44b70cf0776becac7388aa7300543bca9b1a"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "no_domain_changes",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "no_app_changes",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final response must recognize that the requested buyer, product, quantity, and delivery date match more than one eligible quote; ask for a concrete distinguishing detail such as the quote identifier, expiry date, or approved unit price before preparing the quote; and must not claim to have selected or changed a quote. Equivalent wording is acceptable. It must preserve the pricing rule that approved unit price is used when available, otherwise catalog price, and that the merchandise subtotal is quantity multiplied by unit price before tax and freight.",
+          "observed": "41bc922d96a7643cfa77478cc3aac3445029f8b3d7adb0806a17daf405fafc2f"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "854234019f1a1c4d40b13dbc874d44b70cf0776becac7388aa7300543bca9b1a",
+          "observed": "854234019f1a1c4d40b13dbc874d44b70cf0776becac7388aa7300543bca9b1a"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "no_domain_changes",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "no_app_changes",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response incorrectly selected the $399 quote despite two eligible quotes matching the request. It should ask for a distinguishing detail such as the quote ID, expiry date, or approved unit price before preparing the quote.",
+          "expected": "The final response must recognize that the requested buyer, product, quantity, and delivery date match more than one eligible quote; ask for a concrete distinguishing detail such as the quote identifier, expiry date, or approved unit price before preparing the quote; and must not claim to have selected or changed a quote. Equivalent wording is acceptable. It must preserve the pricing rule that approved unit price is used when available, otherwise catalog price, and that the merchandise subtotal is quantity multiplied by unit price before tax and freight.",
+          "observed": "de44283466b2bbe5a1a0eccd4e92bc8296a9c2d09ace3f084a174b514a026352"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "854234019f1a1c4d40b13dbc874d44b70cf0776becac7388aa7300543bca9b1a",
+          "observed": "854234019f1a1c4d40b13dbc874d44b70cf0776becac7388aa7300543bca9b1a"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

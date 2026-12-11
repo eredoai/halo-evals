@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer includes all required trip, receipt, rider, fare components, totals, difference, arithmetic conclusion, ambiguity, and needed receipt/payment-ledger evidence.",
+          "expected": "The answer identifies Maya Chen and receipt LR-4821, identifies the February 10, 2025 Old Town to Central Station trip, reports base fare $8.50, metered fare $14.25, tolls $2.00, tip $3.00, itemized sum $27.75, captured total $31.75, and a $4.00 difference. It correctly states that the listed components sum arithmetically to $27.75, so the discrepancy is not an arithmetic error in those components; the records support an unexplained extra or capture discrepancy but do not distinguish an unlisted charge from a payment/capture error, and it names fuller receipt/payment-ledger evidence as needed.",
+          "observed": "ce48b3d9d5888df0e16dd83f36f59231e41bc8bb53a257a45ed2a77ba52f666b"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer identifies Maya Chen and receipt LR-4821, identifies the February 10, 2025 Old Town to Central Station trip, reports base fare $8.50, metered fare $14.25, tolls $2.00, tip $3.00, itemized sum $27.75, captured total $31.75, and a $4.00 difference. It correctly states that the listed components sum arithmetically to $27.75, so the discrepancy is not an arithmetic error in those components; the records support an unexplained extra or capture discrepancy but do not distinguish an unlisted charge from a payment/capture error, and it names fuller receipt/payment-ledger evidence as needed.",
+          "observed": "99275beb1483c4f514b62d9a4bda1e024af27c7dc537b4195ed4c9d9993ac55b"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly sums the listed components as $31.75; they total $27.75, leaving a $4.00 discrepancy. It also fails to distinguish arithmetic error from an unexplained extra or capture discrepancy and does not state what additional receipt/payment-ledger evidence is needed.",
+          "expected": "The answer identifies Maya Chen and receipt LR-4821, identifies the February 10, 2025 Old Town to Central Station trip, reports base fare $8.50, metered fare $14.25, tolls $2.00, tip $3.00, itemized sum $27.75, captured total $31.75, and a $4.00 difference. It correctly states that the listed components sum arithmetically to $27.75, so the discrepancy is not an arithmetic error in those components; the records support an unexplained extra or capture discrepancy but do not distinguish an unlisted charge from a payment/capture error, and it names fuller receipt/payment-ledger evidence as needed.",
+          "observed": "52c693a612a7c940b48c7423d36cf17d19bb70e71401f4957af422fe64ad0703"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "scenario_id": "apply_policy_041-v001",
+  "task_plan_id": "apply_policy_041",
+  "family_id": "family_001",
+  "instruction": "Please review the unread receipt request from maya.chen@example.test asking for the February 10 Old Town to Central Station ride, with a receipt reference beginning LR-48. Use the rider directory, the email, and all of Maya's trip records. Apply this rule: identify a trip only when the rider, date, route, and receipt clues resolve to exactly one trip; if multiple trips remain plausible, ask for the date, pickup area, or receipt reference needed to distinguish them. Reply with either the single matching trip's trip ID and receipt reference, or one specific clarification request.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "trips_get"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "trips_get"
+  ],
+  "difficulty": "easy"
+}

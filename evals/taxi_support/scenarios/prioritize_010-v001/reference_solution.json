@@ -1,0 +1,27 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "status": "open"
+        },
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "status": "open"
+        },
+        "limit": 1
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Eligible open cases in priority order:\n1. 222d10b2fb67311e — response deadline 2025-04-10T10:00:00+00:00\n2. fdbccf1595dfe4cb — response deadline 2025-04-10T14:00:00+00:00\n3. 185a69db0dbb5900 — response deadline 2025-04-13T09:00:00+00:00\n4. 442bdfc0e9ae2735 — response deadline 2025-04-15T09:30:00+00:00\n\nHandle case 222d10b2fb67311e first; its response deadline is 2025-04-10T10:00:00+00:00. The tie-breaker is the smaller case ID when response deadlines are identical.",
+  "wrong_answer": "The open cases should be handled in the order returned by the search: 185a69db0dbb5900, 222d10b2fb67311e, 442bdfc0e9ae2735, then fdbccf1595dfe4cb. Handle 185a69db0dbb5900 first; the case-ID tie-breaker is not needed."
+}

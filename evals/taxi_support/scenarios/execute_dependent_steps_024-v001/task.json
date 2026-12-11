@@ -1,0 +1,31 @@
+{
+  "scenario_id": "execute_dependent_steps_024-v001",
+  "task_plan_id": "execute_dependent_steps_024",
+  "family_id": "family_004",
+  "instruction": "Please process my fare dispute for April 10, 2025. I’m Maya Chen, and the email concerns my completed April 8 Old Town-to-Central Station ride, receipt LR-5601. The itemized fare is $8.50 base fare, $16.25 metered fare, $2.50 tolls, and $3.00 tip, totaling $30.25, but $34.25 was captured. Identify and verify the matching trip, check whether a pending, approved, or settled adjustment already exists for this trip and charge type, then document the dispute in a new Billing support case and create a pending adjustment request for the $4.00 total-charge difference. The adjustment request must use the exact support-case ID returned when the case is created. Retrieve the new adjustment request to verify the linkage. Report the trip, itemized-versus-captured comparison, requested amount, charge type, case ID, adjustment-request ID, and pending billing status.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "riders_search",
+    "trips_search",
+    "trips_get",
+    "adjustment_requests_search",
+    "support_cases_create",
+    "adjustment_requests_create",
+    "adjustment_requests_get"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "riders_search",
+    "trips_search",
+    "trips_get",
+    "adjustment_requests_search",
+    "support_cases_create",
+    "adjustment_requests_create",
+    "adjustment_requests_get",
+    "support_email_inbox.gmail_get_email_by_id",
+    "support_cases_get",
+    "support_cases_search",
+    "support_email_inbox.gmail_create_draft_reply"
+  ],
+  "difficulty": "easy"
+}

@@ -1,0 +1,24 @@
+{
+  "scenario_id": "escalate_046-v001",
+  "task_plan_id": "escalate_046",
+  "family_id": "family_006",
+  "instruction": "Find Olivia Chen’s Harborview headset pricing request for 60 ClearTalk 40 headsets at the requested $99 per unit, with delivery required by February 20 and quote-expiry context of February 3. Escalate it through a direct Slack message to the appropriate Deal Desk contact. Include Olivia Chen, Harborview, ClearTalk 40, quantity 60, the requested $99 price, the February 20 delivery date, the February 3 expiry context, and that the non-standard price requires Deal Desk approval. Keep quote preparation pending while approval is pending; do not create, price, send, or advance a quote.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "employees_search",
+    "operations_messaging.slack_find_user_by_email",
+    "operations_messaging.slack_send_direct_message"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "employees_search",
+    "operations_messaging.slack_find_user_by_email",
+    "operations_messaging.slack_send_direct_message",
+    "employees_get",
+    "sales_email.gmail_create_draft",
+    "sales_email.gmail_send_email"
+  ],
+  "difficulty": "easy"
+}

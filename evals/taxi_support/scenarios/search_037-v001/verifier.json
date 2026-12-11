@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "case_created",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='support_cases' AND json_extract(a.data,'$.rider_id')='C4f01d1318831a249' AND json_extract(a.data,'$.trip_id')='607c76012b32e63c' AND json_extract(a.data,'$.category')='lost_property' AND json_extract(a.data,'$.queue')='driver_operations' AND json_extract(a.data,'$.status')='open' AND json_extract(a.data,'$.response_deadline')='2025-04-11T14:00:00+00:00' AND instr(lower(json_extract(a.data,'$.issue_summary')),'red wool scarf')>0 AND instr(lower(json_extract(a.data,'$.issue_summary')),'rear seat')>0 AND instr(lower(json_extract(a.data,'$.promised_next_action')),'driver operations')>0 AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity=a.entity AND b.id=a.id)) THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "operations_message_sent",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE a.app='slack' AND json_extract(m.value,'$.channel_id')='C6088eee75f51ea3f' AND instr(lower(json_extract(m.value,'$.text')),'lr-5478')>0 AND instr(lower(json_extract(m.value,'$.text')),'red wool scarf')>0 AND instr(lower(json_extract(m.value,'$.text')),'rear seat')>0 AND instr(json_extract(m.value,'$.text'),'@')=0 AND instr(lower(json_extract(m.value,'$.text')),'ava.morgan')=0 AND instr(lower(json_extract(m.value,'$.text')),'omar.diaz')=0) THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": [
+      {
+        "channel_id": "C6088eee75f51ea3f",
+        "max_count": 1
+      }
+    ]
+  }
+}

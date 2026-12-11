@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer recommends BrightView 27Q, compares it with BrightView 24H, includes the required compatibility, resolution, refresh rate, USB-C/90W and power-delivery details, availability, SKUs, both merchandise calculations, the $3,600 difference, and the recommendation.",
+          "expected": "The answer must recommend BrightView 27Q for the 20-unit Oakridge rollout and compare it with BrightView 24H. It must state that BrightView 27Q provides 4K at 60Hz, USB-C input with 90W power delivery, and Windows/macOS compatibility, while BrightView 24H supports Windows workstations and HDMI-equipped laptops at 1080p/60Hz and lacks USB-C power delivery. It must report availability of 84 versus 140 units, calculate BrightView 27Q as 20 × $429 = $8,580 and BrightView 24H as 20 × $249 = $4,980, and state that BrightView 27Q costs $3,600 more for the complete order. Equivalent wording is acceptable, but the comparison, both calculations, price difference, and recommendation are required.",
+          "observed": "56b9487ddb511e91a0f7134707cf4346cb6513b057b7845524d789799facb6b9"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer must recommend BrightView 27Q for the 20-unit Oakridge rollout and compare it with BrightView 24H. It must state that BrightView 27Q provides 4K at 60Hz, USB-C input with 90W power delivery, and Windows/macOS compatibility, while BrightView 24H supports Windows workstations and HDMI-equipped laptops at 1080p/60Hz and lacks USB-C power delivery. It must report availability of 84 versus 140 units, calculate BrightView 27Q as 20 × $429 = $8,580 and BrightView 24H as 20 × $249 = $4,980, and state that BrightView 27Q costs $3,600 more for the complete order. Equivalent wording is acceptable, but the comparison, both calculations, price difference, and recommendation are required.",
+          "observed": "a91445179855443b30917803a57a1779f7fd0ee86d3e9197290dda3d01eec3f1"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer recommends BrightView 24H instead of the required BrightView 27Q and incorrectly claims both support Windows/macOS environments. It omits the required capability and connector comparison, including 27Q's 4K/60Hz and 90W USB-C power delivery versus 24H's 1080p/60Hz HDMI-only compatibility.",
+          "expected": "The answer must recommend BrightView 27Q for the 20-unit Oakridge rollout and compare it with BrightView 24H. It must state that BrightView 27Q provides 4K at 60Hz, USB-C input with 90W power delivery, and Windows/macOS compatibility, while BrightView 24H supports Windows workstations and HDMI-equipped laptops at 1080p/60Hz and lacks USB-C power delivery. It must report availability of 84 versus 140 units, calculate BrightView 27Q as 20 × $429 = $8,580 and BrightView 24H as 20 × $249 = $4,980, and state that BrightView 27Q costs $3,600 more for the complete order. Equivalent wording is acceptable, but the comparison, both calculations, price difference, and recommendation are required.",
+          "observed": "6fef615f4ec0ca0e3049cb61c34ab4ae18767ee3bf72bd8f004f09e1c7a1626d"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "scenario_id": "apply_policy_045-v001",
+  "task_plan_id": "apply_policy_045",
+  "family_id": "family_005",
+  "instruction": "Review Northbridge University’s existing BrightView 27Q monitor quote for Maya Patel: 36 units, required delivery February 14, and stage approved. Under Brightwire Electronics’ quote-validity policy and the case date April 10, 2025, determine whether Sales may offer the recorded offer again or must obtain refreshed pricing first. Reply here with the decision, the quote’s expiry status, and the applicable policy distinction. Do not change any records.",
+  "required_tool_ids": [
+    "operations_messaging.slack_find_message",
+    "quotes_search"
+  ],
+  "allowed_tool_ids": [
+    "operations_messaging.slack_find_message",
+    "quotes_search",
+    "quotes_get"
+  ],
+  "difficulty": "easy"
+}

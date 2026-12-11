@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "records_unchanged",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM before_rows b LEFT JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE a.id IS NULL OR a.data<>b.data) OR EXISTS (SELECT 1 FROM after_rows a LEFT JOIN before_rows b ON b.entity=a.entity AND b.id=a.id WHERE b.id IS NULL OR b.data<>a.data) THEN 0 ELSE 1 END AS unchanged"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final response explains that Maya's request remains unresolved between the two plausible Old Town trips, LR-4821 on 2025-02-10 and LR-4938 on 2025-03-02, and asks her for at least one distinguishing detail: the trip date, pickup area, or receipt reference. It does not select a trip, explain or route a fare, create or update a case, or request an adjustment.",
+      "evidence_sql": "SELECT json_extract(data,'$.receipt_reference') AS receipt_reference, date(json_extract(data,'$.pickup_time')) AS pickup_date, json_extract(data,'$.pickup_area') AS pickup_area, json_extract(data,'$.dropoff_area') AS dropoff_area FROM before_rows WHERE entity='trips' AND json_extract(data,'$.rider_id')='C0d4ec065c1dc5c26' AND json_extract(data,'$.pickup_area')='Old Town' ORDER BY pickup_date"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Each included case passed its reference and negative controls through the scoped simulator. Rejected attempts were retried against the saved plan and baseline.",
+    "The configured model repaired remaining cases on exactly matching saved populations using reference, incorrect, and empty replay diagnostics. Each included case passed validation.",
+    "The configured model repaired remaining cases on exactly matching saved populations using reference, incorrect, and empty replay diagnostics. Each included case passed validation."
+  ],
+  "errors": [],
+  "warnings": [],
+  "published_by_behavior": {
+    "direct_lookup": 5,
+    "prioritize": 4,
+    "apply_policy": 4,
+    "direct_update": 4,
+    "ask_for_clarification": 4,
+    "search": 5,
+    "execute_dependent_steps": 4,
+    "escalate": 4,
+    "reconcile": 4,
+    "create_record": 4,
+    "calculate": 4,
+    "compare_options": 4
+  },
+  "kind": "scenario_bundle_validation",
+  "attempted": 50,
+  "accepted": 50,
+  "rejected": 0,
+  "families": [
+    "family_001",
+    "family_002",
+    "family_003",
+    "family_004",
+    "family_005",
+    "family_006",
+    "family_007",
+    "family_008",
+    "family_009",
+    "family_010"
+  ],
+  "rejections": {},
+  "model_versions": {
+    "state": "gpt-5.6-luna",
+    "verifiers": "gpt-5.6-luna"
+  },
+  "prompt_versions": {
+    "general_population": "6f2d7e65c162bcf226fc9110365b5a5037740377b532b96fc03a4658c77ec646",
+    "general_case": "6d3fd947b1cc3450b054ea5b73ceab9560404c632917adcde54ee48d5994e412"
+  },
+  "seed": 42,
+  "generation": {
+    "backend": "python",
+    "variants_per_plan": 1,
+    "max_concurrency": 2,
+    "models": {
+      "state": {
+        "model": "gpt-5.6-luna",
+        "base_url": "http://127.0.0.1:18001/v1",
+        "api_key_env": "GENERATION_API_KEY",
+        "temperature": 0.2,
+        "timeout_seconds": 620.0
+      },
+      "verifiers": {
+        "model": "gpt-5.6-luna",
+        "base_url": "http://127.0.0.1:18001/v1",
+        "api_key_env": "GENERATION_API_KEY",
+        "temperature": 0.2,
+        "timeout_seconds": 620.0
+      }
+    }
+  }
+}

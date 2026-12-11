@@ -1,0 +1,23 @@
+{
+  "scenario_id": "ask_for_clarification_038-v001",
+  "task_plan_id": "ask_for_clarification_038",
+  "family_id": "family_008",
+  "instruction": "Review the newest cancellation-fee email in the support inbox from registered rider Liam Ortiz. Determine whether the referenced trip can be identified uniquely from the email and the rider, trip, and support-case records. If more than one plausible trip remains, do not guess, create a case, update a case, or change any trip; send a concise clarification in the original email thread to Liam asking for a distinguishing fact such as the trip date, pickup area, or receipt reference. The complete deliverable is that sent clarification reply addressed to Liam in the existing thread, with the existing business records left untouched.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "support_email_inbox.gmail_create_draft_reply",
+    "support_email_inbox.gmail_reply_to_email"
+  ],
+  "difficulty": "easy"
+}

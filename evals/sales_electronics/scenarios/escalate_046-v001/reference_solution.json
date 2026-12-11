@@ -1,0 +1,125 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:olivia.chen@harborview.org subject:\"Headset pricing request\""
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "employees_search",
+      "arguments": {
+        "filters": {
+          "department": "Deal Desk",
+          "job_title": "Pricing Analyst"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "operations_messaging.slack_find_user_by_email",
+      "arguments": {
+        "email": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "work_email"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "operations_messaging.slack_send_direct_message",
+      "arguments": {
+        "as_bot": true,
+        "text": "Escalation for Deal Desk approval: Olivia Chen at Harborview requests 60 ClearTalk 40 headsets at the requested $99 per unit, for delivery by February 20. The quote-expiry context is February 3. This non-standard price requires Deal Desk approval; keep quote preparation pending until a decision is received.",
+        "user": {
+          "$result": [
+            3,
+            "user",
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:olivia.chen@harborview.org subject:\"Headset pricing request\""
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "employees_search",
+      "arguments": {
+        "filters": {
+          "department": "Deal Desk",
+          "job_title": "Deal Desk Manager"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "operations_messaging.slack_find_user_by_email",
+      "arguments": {
+        "email": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "work_email"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "operations_messaging.slack_send_direct_message",
+      "arguments": {
+        "as_bot": true,
+        "text": "Harborview pricing issue: Olivia Chen requests 60 ClearTalk 40 headsets at $99 each for February 20. Please review.",
+        "user": {
+          "$result": [
+            3,
+            "user",
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": []
+}

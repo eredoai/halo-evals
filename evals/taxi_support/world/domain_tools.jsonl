@@ -1,0 +1,13 @@
+{"id":"riders_get","operation":"get","entity":"riders","read_fields":["id","name","registered_email"]}
+{"id":"riders_search","operation":"search","entity":"riders","read_fields":["id","name","registered_email"],"filter_fields":["registered_email","name"]}
+{"id":"drivers_get","operation":"get","entity":"drivers","read_fields":["id","display_name","internal_driver_reference","operations_region"]}
+{"id":"drivers_search","operation":"search","entity":"drivers","read_fields":["id","display_name","internal_driver_reference","operations_region"],"filter_fields":["internal_driver_reference","operations_region"]}
+{"id":"trips_get","operation":"get","entity":"trips","read_fields":["id","rider_id","driver_id","trip_status","pickup_time","receipt_reference","total_captured_usd"]}
+{"id":"trips_search","operation":"search","entity":"trips","read_fields":["id","rider_id","driver_id","trip_status","pickup_time","receipt_reference","total_captured_usd"],"filter_fields":["rider_id","driver_id","trip_status","receipt_reference"]}
+{"id":"support_cases_get","operation":"get","entity":"support_cases","read_fields":["id","rider_id","trip_id","category","queue","status","response_deadline","promised_next_action"]}
+{"id":"support_cases_search","operation":"search","entity":"support_cases","read_fields":["id","rider_id","trip_id","category","queue","status","response_deadline"],"filter_fields":["rider_id","trip_id","category","queue","status"]}
+{"id":"support_cases_update_followup","operation":"update","entity":"support_cases","read_fields":["id","rider_id","trip_id","status","response_deadline","issue_summary","promised_next_action"],"write_fields":["response_deadline","issue_summary","promised_next_action"]}
+{"id":"adjustment_requests_get","operation":"get","entity":"adjustment_requests","read_fields":["id","case_id","trip_id","charge_type","requested_amount_usd","billing_status"]}
+{"id":"adjustment_requests_search","operation":"search","entity":"adjustment_requests","read_fields":["id","case_id","trip_id","charge_type","requested_amount_usd","billing_status"],"filter_fields":["case_id","trip_id","charge_type","billing_status"]}
+{"id":"adjustment_requests_create","operation":"create","entity":"adjustment_requests","read_fields":["id","case_id","trip_id","charge_type","requested_amount_usd","reason","billing_status"],"write_fields":["case_id","trip_id","charge_type","requested_amount_usd","reason","billing_status"]}
+{"id":"support_cases_create","operation":"create","entity":"support_cases","read_fields":["id","rider_id","trip_id","category","queue","status","response_deadline","issue_summary","promised_next_action"],"write_fields":["rider_id","trip_id","category","queue","status","response_deadline","issue_summary","promised_next_action"]}

@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "case_updated",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows WHERE entity='support_cases' AND id='185a69db0dbb5900' AND json_extract(data,'$.issue_summary')='Open receipt-copy case: rider requested receipt LR-5077 for the March 12 Pine Avenue to Airport North trip; response deadline is 2025-04-13T09:00:00+00:00.' AND json_extract(data,'$.promised_next_action')='Rider Support to verify the matching trip and send the LR-5077 receipt before the 2025-04-13T09:00:00+00:00 response deadline.') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "slack_handoff",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE a.app='slack' AND json_extract(m.value,'$.channel_id')='C1926228a9f010870' AND lower(json_extract(m.value,'$.text')) LIKE '%lr-5077%' AND lower(json_extract(m.value,'$.text')) LIKE '%pine avenue%' AND lower(json_extract(m.value,'$.text')) LIKE '%airport north%' AND lower(json_extract(m.value,'$.text')) LIKE '%2025-04-13t09:00:00+00:00%' AND lower(json_extract(m.value,'$.text')) LIKE '%rider support%') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [
+      {
+        "entity": "support_cases",
+        "record_id": "185a69db0dbb5900",
+        "fields": [
+          "issue_summary",
+          "promised_next_action"
+        ]
+      }
+    ],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": [
+      {
+        "channel_id": "C1926228a9f010870",
+        "max_count": 1
+      }
+    ]
+  }
+}

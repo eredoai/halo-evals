@@ -1,0 +1,15 @@
+{
+  "scenario_id": "search_050-v001",
+  "task_plan_id": "search_050",
+  "family_id": "family_010",
+  "instruction": "Find the Deal Desk email for Harborview Nonprofit's ClearTalk 40 headset request. The buyer requested 60 units for February 20 delivery and proposed a special price of $99 per unit. Identify the email that records the final Deal Desk decision, and report the buyer/account, related product or quote reference, requested quantity, proposed unit price, final approval or rejection status, decision date, and Deal Desk decision-maker. Do not change any records.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "sales_email.gmail_get_thread"
+  ],
+  "difficulty": "easy"
+}

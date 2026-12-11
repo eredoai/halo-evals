@@ -1,0 +1,27 @@
+{
+  "scenario_id": "investigate_027-v001",
+  "task_plan_id": "investigate_027",
+  "family_id": "family_007",
+  "instruction": "Please investigate the lost-property request from theo.walker@example.test about a blue umbrella possibly left during the East Village to Tech Park ride, receipt LR-5402. Determine whether the issue was an incorrect trip match or a missing Driver Operations relay by checking the email, rider and trip records, the existing support case, and relevant operations messages. Then create a lost-property support case linked to the correct rider and trip, and notify the Driver Operations Slack channel with only the trip reference and item details; do not include any rider or driver personal contact information. Explain the conclusion and cite the evidence in your final response.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "operations_escalation_messaging.slack_send_channel_message"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "operations_escalation_messaging.slack_send_channel_message",
+    "trips_get",
+    "riders_get",
+    "support_cases_search",
+    "operations_escalation_messaging.slack_find_message"
+  ],
+  "difficulty": "easy"
+}

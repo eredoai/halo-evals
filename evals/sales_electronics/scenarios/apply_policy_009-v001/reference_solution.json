@@ -1,0 +1,71 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "approved"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "subject:\"Brightwire quote policy\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            1,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "approved"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "subject:\"Brightwire quote policy\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            1,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The approved Northbridge quote for 36 BrightView 27Q monitors expired on January 31, 2025, and the current date is April 10, 2025. Under Brightwire's quote policy, it cannot be offered again as-is. Obtain refreshed pricing from Deal Desk before making a new offer.",
+  "wrong_answer": "The approved Northbridge quote can still be offered because its approved price remains recorded; no Deal Desk refresh is needed."
+}

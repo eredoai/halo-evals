@@ -1,0 +1,21 @@
+{
+  "scenario_id": "calculate_016-v001",
+  "task_plan_id": "calculate_016",
+  "family_id": "family_006",
+  "instruction": "Please review Maya Chen’s support email about the fare discrepancy for receipt LR-4821. Locate the matching rider and trip in Lantern Ride’s records, then reply here with: (1) the itemized fare sum in USD, calculated by adding the base fare, metered fare, tolls, and tip; (2) the captured trip charge in USD; (3) the numeric discrepancy in USD; and (4) whether the itemized sum is higher, lower, or equal to the captured charge. Show the calculation clearly, and do not treat either individual input as the result.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "riders_get",
+    "trips_get"
+  ],
+  "difficulty": "easy"
+}

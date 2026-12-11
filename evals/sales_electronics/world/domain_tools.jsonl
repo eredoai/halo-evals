@@ -1,0 +1,16 @@
+{"id":"accounts_get","operation":"get","entity":"accounts","read_fields":["id","organization_name","assigned_sales_rep","delivery_region"]}
+{"id":"accounts_search","operation":"search","entity":"accounts","read_fields":["id","organization_name","assigned_sales_rep","delivery_region"],"filter_fields":["organization_name","assigned_sales_rep","delivery_region"]}
+{"id":"contacts_get","operation":"get","entity":"contacts","read_fields":["id","name","account","purchasing_role","work_email"]}
+{"id":"contacts_search","operation":"search","entity":"contacts","read_fields":["id","name","account","purchasing_role","work_email"],"filter_fields":["account","work_email"]}
+{"id":"employees_get","operation":"get","entity":"employees","read_fields":["id","name","department","job_title","work_email"]}
+{"id":"employees_search","operation":"search","entity":"employees","read_fields":["id","name","department","job_title","work_email"],"filter_fields":["department","job_title","work_email"]}
+{"id":"products_get","operation":"get","entity":"products","read_fields":["id","sku","model_name","product_category","standard_unit_price_usd","units_available","expected_restock_date"]}
+{"id":"products_search","operation":"search","entity":"products","read_fields":["id","sku","model_name","product_category","standard_unit_price_usd","units_available","expected_restock_date"],"filter_fields":["sku","product_category","model_name"]}
+{"id":"quotes_get","operation":"get","entity":"quotes","read_fields":["id","buyer","product","sales_rep","requested_quantity","required_delivery_date","approved_unit_price_usd","expiry_date","stage"]}
+{"id":"quotes_search","operation":"search","entity":"quotes","read_fields":["id","buyer","product","sales_rep","requested_quantity","required_delivery_date","approved_unit_price_usd","expiry_date","stage"],"filter_fields":["buyer","product","sales_rep","stage"]}
+{"id":"follow_ups_get","operation":"get","entity":"follow_ups","read_fields":["id","quote","owner","action","due_date","status"]}
+{"id":"follow_ups_search","operation":"search","entity":"follow_ups","read_fields":["id","quote","owner","action","due_date","status"],"filter_fields":["quote","owner","status"]}
+{"id":"contacts_update_purchasing_role","operation":"update","entity":"contacts","read_fields":["id","name","account","purchasing_role","work_email"],"write_fields":["purchasing_role"]}
+{"id":"quotes_update_dates","operation":"update","entity":"quotes","read_fields":["id","buyer","product","sales_rep","requested_quantity","required_delivery_date","approved_unit_price_usd","expiry_date","stage"],"write_fields":["required_delivery_date","expiry_date"]}
+{"id":"follow_ups_create","operation":"create","entity":"follow_ups","read_fields":["id","quote","owner","action","due_date","status"],"write_fields":["quote","owner","action","due_date","status"]}
+{"id":"quotes_create","operation":"create","entity":"quotes","read_fields":["id","buyer","product","sales_rep","requested_quantity","required_delivery_date","approved_unit_price_usd","expiry_date","stage"],"write_fields":["buyer","product","sales_rep","requested_quantity","required_delivery_date","approved_unit_price_usd","expiry_date","stage"]}

@@ -1,0 +1,19 @@
+{
+  "scenario_id": "calculate_040-v001",
+  "task_plan_id": "calculate_040",
+  "family_id": "family_010",
+  "instruction": "Find the open fare-related support case in the Rider Support records and use its associated trip. Calculate the unexplained fare difference in USD as: total captured charge minus (base fare + metered fare + tolls + tip). Report the exact signed difference, the itemized component sum, the captured charge, and whether the captured charge is higher, lower, or equal to the itemized total. Use the records available as of April 10, 2025.",
+  "required_tool_ids": [
+    "support_cases_search",
+    "support_cases_get",
+    "trips_search"
+  ],
+  "allowed_tool_ids": [
+    "support_cases_search",
+    "support_cases_get",
+    "trips_search",
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id"
+  ],
+  "difficulty": "easy"
+}

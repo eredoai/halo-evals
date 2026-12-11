@@ -1,0 +1,1305 @@
+{
+  "kind": "world_background",
+  "format_version": 2,
+  "world_revision": "b392feaf090c867cb619121a6a1b04182814608a687f9e31c12934b7cc1f1c9c",
+  "as_of": "2025-04-10T09:30:00Z",
+  "customers": [
+    {
+      "id": "C80c59f3cb5742857",
+      "first_name": "Maya",
+      "last_name": "Patel",
+      "email": "maya.patel@northbridge.edu"
+    },
+    {
+      "id": "C6d59db49619ba6d7",
+      "first_name": "Ethan",
+      "last_name": "Brooks",
+      "email": "ethan.brooks@redwoodschools.edu"
+    },
+    {
+      "id": "Cf19cd596236a5a15",
+      "first_name": "Olivia",
+      "last_name": "Chen",
+      "email": "olivia.chen@harborview.org"
+    },
+    {
+      "id": "C6635e303197bd0cc",
+      "first_name": "Liam",
+      "last_name": "Foster",
+      "email": "liam.foster@civicworks.gov"
+    },
+    {
+      "id": "C7144fb46f031d95b",
+      "first_name": "Sofia",
+      "last_name": "Ramirez",
+      "email": "sofia.ramirez@atlaslegal.com"
+    },
+    {
+      "id": "C513329033e40707b",
+      "first_name": "Noah",
+      "last_name": "Williams",
+      "email": "noah.williams@pinecrest.edu"
+    },
+    {
+      "id": "Cb6df41cd9b9af75d",
+      "first_name": "Ava",
+      "last_name": "Morgan",
+      "email": "ava.morgan@metrohealth.org"
+    },
+    {
+      "id": "Ce79b0fadc52808ba",
+      "first_name": "Lucas",
+      "last_name": "Reed",
+      "email": "lucas.reed@oakridge.edu"
+    },
+    {
+      "id": "C1f37c4f69108c9ab",
+      "first_name": "Emma",
+      "last_name": "Davis",
+      "email": "emma.davis@westfield.gov"
+    },
+    {
+      "id": "Cd2876bf28392f432",
+      "first_name": "James",
+      "last_name": "Turner",
+      "email": "james.turner@clearwater.org"
+    },
+    {
+      "id": "C36a485df56d0ecb5",
+      "first_name": "Isla",
+      "last_name": "Martin",
+      "email": "isla.martin@stonebridge.com"
+    },
+    {
+      "id": "Cb70304f34b21796f",
+      "first_name": "Henry",
+      "last_name": "Clark",
+      "email": "henry.clark@eastgate.edu"
+    },
+    {
+      "id": "C23703ded5e9cb676",
+      "first_name": "Grace",
+      "last_name": "Lewis",
+      "email": "grace.lewis@brookside.org"
+    },
+    {
+      "id": "C7635282f771181c3",
+      "first_name": "Daniel",
+      "last_name": "Walker",
+      "email": "daniel.walker@redline.com"
+    },
+    {
+      "id": "Ce933608e8d15d353",
+      "first_name": "Chloe",
+      "last_name": "Hall",
+      "email": "chloe.hall@sunrise.edu"
+    },
+    {
+      "id": "C878fdd701f674ba4",
+      "first_name": "Benjamin",
+      "last_name": "Young",
+      "email": "ben.young@lakeside.gov"
+    },
+    {
+      "id": "C577cc265787d1848",
+      "first_name": "Ella",
+      "last_name": "King",
+      "email": "ella.king@greenfield.org"
+    },
+    {
+      "id": "Cea60cd44b08589aa",
+      "first_name": "Alexander",
+      "last_name": "Wright",
+      "email": "alex.wright@silveroak.com"
+    },
+    {
+      "id": "C42394f5b39bd18c5",
+      "first_name": "Mia",
+      "last_name": "Scott",
+      "email": "mia.scott@ridgeway.edu"
+    },
+    {
+      "id": "C0f46226a392d1267",
+      "first_name": "Jack",
+      "last_name": "Adams",
+      "email": "jack.adams@grandunion.org"
+    },
+    {
+      "id": "C1726071c9880c3b0",
+      "first_name": "Harper",
+      "last_name": "Baker",
+      "email": "harper.baker@crownpoint.com"
+    },
+    {
+      "id": "C82f9738eba8a20d4",
+      "first_name": "Leo",
+      "last_name": "Nelson",
+      "email": "leo.nelson@mapleleaf.edu"
+    },
+    {
+      "id": "C1289079f0bfa83dc",
+      "first_name": "Amelia",
+      "last_name": "Carter",
+      "email": "amelia.carter@riverbend.gov"
+    },
+    {
+      "id": "C5993be8f671ebec0",
+      "first_name": "William",
+      "last_name": "Mitchell",
+      "email": "william.mitchell@highland.org"
+    }
+  ],
+  "employees": [
+    {
+      "id": "U4f7e7ff670078343",
+      "first_name": "Jordan",
+      "last_name": "Lee",
+      "email": "jordan.lee@brightwire.test"
+    },
+    {
+      "id": "U43b8d251ba4707f0",
+      "first_name": "Priya",
+      "last_name": "Shah",
+      "email": "priya.shah@brightwire.test"
+    },
+    {
+      "id": "U51c56e636e9044b5",
+      "first_name": "Marcus",
+      "last_name": "Green",
+      "email": "marcus.green@brightwire.test"
+    },
+    {
+      "id": "Uf7cc4050def0d23c",
+      "first_name": "Nina",
+      "last_name": "Kovacs",
+      "email": "nina.kovacs@brightwire.test"
+    },
+    {
+      "id": "U53c534aff7e77f00",
+      "first_name": "Owen",
+      "last_name": "Price",
+      "email": "owen.price@brightwire.test"
+    },
+    {
+      "id": "Ubcb082cadf9fee9f",
+      "first_name": "Samantha",
+      "last_name": "Reyes",
+      "email": "samantha.reyes@brightwire.test"
+    },
+    {
+      "id": "U2e3054760386dc1c",
+      "first_name": "Theo",
+      "last_name": "Grant",
+      "email": "theo.grant@brightwire.test"
+    },
+    {
+      "id": "U5e2038174efdc6d7",
+      "first_name": "Rachel",
+      "last_name": "Kim",
+      "email": "rachel.kim@brightwire.test"
+    },
+    {
+      "id": "Ub43c907b673a042f",
+      "first_name": "Caleb",
+      "last_name": "Stone",
+      "email": "caleb.stone@brightwire.test"
+    },
+    {
+      "id": "U38c45bce70b4a10a",
+      "first_name": "Fatima",
+      "last_name": "Hassan",
+      "email": "fatima.hassan@brightwire.test"
+    },
+    {
+      "id": "U9dd908f5e3efe510",
+      "first_name": "Victor",
+      "last_name": "Morris",
+      "email": "victor.morris@brightwire.test"
+    },
+    {
+      "id": "U025bd873ba7f87b6",
+      "first_name": "Laura",
+      "last_name": "Bennett",
+      "email": "laura.bennett@brightwire.test"
+    }
+  ],
+  "events": [
+    {
+      "id": "40597cc6870847dc",
+      "at": "2025-01-10T10:00:00Z",
+      "app": "gmail",
+      "customer_id": "C80c59f3cb5742857",
+      "employee_id": null,
+      "subject": "Northbridge monitor rollout request",
+      "text": "Please quote 36 monitors for our February 14 rollout. We need USB-C input, at least 90W laptop charging, 4K at 60Hz, and compatibility with Windows and macOS. Our budget is about $15,000 before freight. Please include quote expiry.",
+      "sender": "maya.patel@northbridge.edu",
+      "recipient": "dispatch@example.test",
+      "thread_id": "d91d487cc0f052cf"
+    },
+    {
+      "id": "9ebc0df419d022ed",
+      "at": "2025-01-10T10:15:00Z",
+      "app": "gmail",
+      "customer_id": "C80c59f3cb5742857",
+      "employee_id": null,
+      "subject": "Re: Northbridge monitor rollout request",
+      "text": "We are reviewing the USB-C, power-delivery, and 4K requirements and will confirm the compatible catalog model and delivery availability.",
+      "sender": "dispatch@example.test",
+      "recipient": "maya.patel@northbridge.edu",
+      "thread_id": "d91d487cc0f052cf"
+    },
+    {
+      "id": "ec6a64c2bef0cd58",
+      "at": "2025-01-10T11:00:00Z",
+      "app": "gmail",
+      "customer_id": "C6d59db49619ba6d7",
+      "employee_id": null,
+      "subject": "Redwood classroom monitors",
+      "text": "Please quote 48 BrightView 24H monitors for delivery by February 5. HDMI and DisplayPort are required for our Windows classrooms. Please hold the quote through January 27.",
+      "sender": "ethan.brooks@redwoodschools.edu",
+      "recipient": "dispatch@example.test",
+      "thread_id": "122d32c314cb604d"
+    },
+    {
+      "id": "204c82d8a4d9427c",
+      "at": "2025-01-10T11:30:00Z",
+      "app": "gmail",
+      "customer_id": "Cf19cd596236a5a15",
+      "employee_id": null,
+      "subject": "Headset pricing request",
+      "text": "We need 60 USB headsets for delivery by February 20. Can Brightwire offer ClearTalk 40 at $99 per unit? Please send the request to Deal Desk if approval is needed.",
+      "sender": "olivia.chen@harborview.org",
+      "recipient": "dispatch@example.test",
+      "thread_id": "16f09a7e83c44cdb"
+    },
+    {
+      "id": "579174d7dbff76ae",
+      "at": "2025-01-11T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "C6635e303197bd0cc",
+      "employee_id": null,
+      "subject": "Docking station quote",
+      "text": "Please quote 18 LinkDock 12 units for delivery February 10. Our laptops use Thunderbolt 3 and need dual-display support.",
+      "sender": "liam.foster@civicworks.gov",
+      "recipient": "dispatch@example.test",
+      "thread_id": "839ab0bbbfed322b"
+    },
+    {
+      "id": "035ce6f750ea8d6b",
+      "at": "2025-01-11T10:00:00Z",
+      "app": "gmail",
+      "customer_id": "C7144fb46f031d95b",
+      "employee_id": null,
+      "subject": "Conference room camera purchase",
+      "text": "Please quote 12 MeetCam 4K cameras for delivery by February 28. We use Teams and Zoom rooms and require USB-C connectivity.",
+      "sender": "sofia.ramirez@atlaslegal.com",
+      "recipient": "dispatch@example.test",
+      "thread_id": "18a98999cb56bbd4"
+    },
+    {
+      "id": "4fec4fb1eb2e54e1",
+      "at": "2025-01-11T11:00:00Z",
+      "app": "gmail",
+      "customer_id": "C513329033e40707b",
+      "employee_id": null,
+      "subject": "Pinecrest monitor order",
+      "text": "Please quote 24 BrightView 27Q monitors for delivery February 18. Standard catalog pricing is acceptable.",
+      "sender": "noah.williams@pinecrest.edu",
+      "recipient": "dispatch@example.test",
+      "thread_id": "4307ea0099156430"
+    },
+    {
+      "id": "78c764dab65613cd",
+      "at": "2025-01-12T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "Cb6df41cd9b9af75d",
+      "employee_id": null,
+      "subject": "Meeting room camera request",
+      "text": "We need 30 MeetCam HD cameras delivered by February 12 for Teams rooms. Please confirm current stock and expiry.",
+      "sender": "ava.morgan@metrohealth.org",
+      "recipient": "dispatch@example.test",
+      "thread_id": "36d5eb819f13d277"
+    },
+    {
+      "id": "8ca66dd5a7cc2487",
+      "at": "2025-01-12T10:00:00Z",
+      "app": "gmail",
+      "customer_id": "Ce79b0fadc52808ba",
+      "employee_id": null,
+      "subject": "Revised Oakridge monitor request",
+      "text": "Please revise our monitor request to 20 BrightView 27Q units for February 25. This replaces our earlier quantity of 16. Please confirm before changing the open quote.",
+      "sender": "lucas.reed@oakridge.edu",
+      "recipient": "dispatch@example.test",
+      "thread_id": "5cc8a60549a8dc3c"
+    },
+    {
+      "id": "d633b9390f314150",
+      "at": "2025-01-12T11:00:00Z",
+      "app": "gmail",
+      "customer_id": "C80c59f3cb5742857",
+      "employee_id": null,
+      "subject": "Northbridge alternative monitor discussion",
+      "text": "Separately, could you quote 40 monitors for a March pilot? This is not the February rollout request.",
+      "sender": "maya.patel@northbridge.edu",
+      "recipient": "dispatch@example.test",
+      "thread_id": "5ad77409ecb3b9df"
+    },
+    {
+      "id": "855e66ff44ad0aff",
+      "at": "2025-01-13T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "C80c59f3cb5742857",
+      "employee_id": null,
+      "subject": "Northbridge final revised monitor request",
+      "text": "Final revision for the February rollout: please quote 36 BrightView 27Q monitors, USB-C with 90W charging, 4K at 60Hz, for delivery February 14. We confirm this quantity and these requirements.",
+      "sender": "maya.patel@northbridge.edu",
+      "recipient": "dispatch@example.test",
+      "thread_id": "62badcd838b1cc51"
+    },
+    {
+      "id": "7ffa9b16ba9bb9e3",
+      "at": "2025-01-13T10:30:00Z",
+      "app": "gmail",
+      "customer_id": "C80c59f3cb5742857",
+      "employee_id": null,
+      "subject": "Re: Northbridge final revised monitor request",
+      "text": "Thank you. We are matching the requirements to the catalog and will verify stock before making a delivery commitment.",
+      "sender": "dispatch@example.test",
+      "recipient": "maya.patel@northbridge.edu",
+      "thread_id": "62badcd838b1cc51"
+    },
+    {
+      "id": "36a9fe5fa039a838",
+      "at": "2025-01-13T11:00:00Z",
+      "app": "gmail",
+      "customer_id": null,
+      "employee_id": "U5e2038174efdc6d7",
+      "subject": "Deal Desk decision for Harborview headset request",
+      "text": "Deal Desk approves ClearTalk 40 at $109 per unit for Harborview, quantity 60, quote q03. Approval is valid through February 3. Sales may proceed at the approved price.",
+      "sender": "rachel.kim@brightwire.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "775600ad242087cd"
+    },
+    {
+      "id": "058e41a56f1b8af1",
+      "at": "2025-01-14T10:00:00Z",
+      "app": "gmail",
+      "customer_id": "C80c59f3cb5742857",
+      "employee_id": null,
+      "subject": "Brightwire quote policy",
+      "text": "Brightwire policy: an offer is valid through its expiry date. Before an expired quote is offered again, Sales must obtain refreshed pricing from Deal Desk. Approved unit pricing is used instead of catalog pricing; merchandise subtotal is quantity multiplied by unit price before tax and freight.",
+      "sender": "dispatch@example.test",
+      "recipient": "maya.patel@northbridge.edu",
+      "thread_id": "4130005a39f49912"
+    },
+    {
+      "id": "70447c1a32565193",
+      "at": "2025-01-15T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "C80c59f3cb5742857",
+      "employee_id": null,
+      "subject": "Northbridge monitor request missing connector detail",
+      "text": "Please recommend a 36-monitor rollout for February 14. We need high-resolution displays for Windows and macOS, but I did not specify whether the laptops use USB-C or HDMI.",
+      "sender": "maya.patel@northbridge.edu",
+      "recipient": "dispatch@example.test",
+      "thread_id": "a2497fffb9869891"
+    },
+    {
+      "id": "6ace9d15d407bc00",
+      "at": "2025-01-18T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "Cf19cd596236a5a15",
+      "employee_id": null,
+      "subject": "Harborview revised headset quantity",
+      "text": "Please revise the headset quantity from 60 to 72 for the same February 20 delivery. We accept the ClearTalk 40 model, but please confirm the current approved unit price.",
+      "sender": "olivia.chen@harborview.org",
+      "recipient": "dispatch@example.test",
+      "thread_id": "be0de44ca825dbf4"
+    },
+    {
+      "id": "547082569a65760f",
+      "at": "2025-01-20T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "C6d59db49619ba6d7",
+      "employee_id": null,
+      "subject": "Redwood revised quantity",
+      "text": "Please revise the Redwood classroom monitor quantity to 55 units for February 22. The earlier 48-unit request is superseded.",
+      "sender": "ethan.brooks@redwoodschools.edu",
+      "recipient": "dispatch@example.test",
+      "thread_id": "f0bd4b9ff2ec15eb"
+    },
+    {
+      "id": "066aee2c09500e57",
+      "at": "2025-01-20T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4f7e7ff670078343",
+      "subject": "Northbridge stock check",
+      "text": "Please confirm BrightView 27Q SKU BW-MON-27Q, quantity 36, for delivery February 14. Do not promise the buyer until SKU, quantity, and date are confirmed.",
+      "sender": "jordan.lee@brightwire.test",
+      "recipient": "owen.price@brightwire.test",
+      "thread_id": "6df0bb7728678f37",
+      "channel": "warehouse-confirmations"
+    },
+    {
+      "id": "360ce9ec22770ec4",
+      "at": "2025-01-20T09:15:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U53c534aff7e77f00",
+      "subject": "Re: Northbridge stock check",
+      "text": "We have 84 units available, so quantity 36 is in stock. Delivery February 14 is pending route confirmation.",
+      "sender": "owen.price@brightwire.test",
+      "recipient": "jordan.lee@brightwire.test",
+      "thread_id": "6df0bb7728678f37",
+      "channel": "warehouse-confirmations"
+    },
+    {
+      "id": "6de284c262eac921",
+      "at": "2025-01-20T10:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4f7e7ff670078343",
+      "subject": "Northbridge compatibility escalation",
+      "text": "Please resolve whether BW-MON-27Q supports Northbridge USB-C laptops with 90W charging and 4K at 60Hz. Buyer needs 36 units by February 14. Sales will keep recommendation and delivery commitment pending.",
+      "sender": "jordan.lee@brightwire.test",
+      "recipient": "marcus.green@brightwire.test",
+      "thread_id": "f312fa9971e1a3ab",
+      "channel": "product-operations"
+    },
+    {
+      "id": "02a1e61de7c6e74b",
+      "at": "2025-01-20T10:30:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U51c56e636e9044b5",
+      "subject": "Re: Northbridge compatibility escalation",
+      "text": "BW-MON-27Q supports USB-C 90W power delivery and 4K at 60Hz on Windows and macOS. I am confirming the buyer laptop generation before final compatibility approval.",
+      "sender": "marcus.green@brightwire.test",
+      "recipient": "jordan.lee@brightwire.test",
+      "thread_id": "f312fa9971e1a3ab",
+      "channel": "product-operations"
+    },
+    {
+      "id": "f03db06bcb194d2e",
+      "at": "2025-01-21T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4f7e7ff670078343",
+      "subject": "Harborview special pricing request",
+      "text": "Please review quote q03 for Harborview: ClearTalk 40, quantity 60, requested $99 per unit, required delivery February 20, current quote price $109, expiry February 3. Sales cannot authorize the exception.",
+      "sender": "jordan.lee@brightwire.test",
+      "recipient": "rachel.kim@brightwire.test",
+      "thread_id": "1687edb5cb6343b7",
+      "channel": "deal-desk"
+    },
+    {
+      "id": "c3073c93a2c0a7a7",
+      "at": "2025-01-21T09:30:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U5e2038174efdc6d7",
+      "subject": "Re: Harborview special pricing request",
+      "text": "The $99 request is rejected. The authorized price remains $109 per unit under the approval email. Keep q03 pending until the buyer accepts the approved price.",
+      "sender": "rachel.kim@brightwire.test",
+      "recipient": "jordan.lee@brightwire.test",
+      "thread_id": "1687edb5cb6343b7",
+      "channel": "deal-desk"
+    },
+    {
+      "id": "8d6f9b6a2f56a7a8",
+      "at": "2025-01-21T10:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4f7e7ff670078343",
+      "subject": "Oakridge delivery check",
+      "text": "Please confirm BW-MON-27Q quantity 20 for Oakridge delivery February 25. If stock or date cannot be confirmed, report a compatible alternative or split shipment.",
+      "sender": "jordan.lee@brightwire.test",
+      "recipient": "theo.grant@brightwire.test",
+      "thread_id": "031f98d6b2fcb05c",
+      "channel": "warehouse-confirmations"
+    },
+    {
+      "id": "3f576e1fc5fca9f6",
+      "at": "2025-01-21T10:30:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U2e3054760386dc1c",
+      "subject": "Re: Oakridge delivery check",
+      "text": "Quantity 20 is available from current stock. February 25 is a tentative route date until dispatch confirms the booking.",
+      "sender": "theo.grant@brightwire.test",
+      "recipient": "jordan.lee@brightwire.test",
+      "thread_id": "031f98d6b2fcb05c",
+      "channel": "warehouse-confirmations"
+    },
+    {
+      "id": "c0db46afe8497d4f",
+      "at": "2025-01-22T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U43b8d251ba4707f0",
+      "subject": "Quote preparation priority rule",
+      "text": "Rank eligible open quotes by earliest required delivery date, then earliest expiry date, then lowest requested quantity. Do not use email arrival order.",
+      "sender": "priya.shah@brightwire.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "84581fd3b6dc0c3b",
+      "channel": "sales-priority"
+    },
+    {
+      "id": "7f42fa2ac2d0ed4a",
+      "at": "2025-01-22T09:30:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U025bd873ba7f87b6",
+      "subject": "Revision priority rule",
+      "text": "For open quote revisions, rank earliest quote expiry first, then nearest required delivery date, then highest revised quantity. Message arrival is only the final tie-breaker.",
+      "sender": "laura.bennett@brightwire.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "31cebe7f4bd8c717",
+      "channel": "sales-priority"
+    },
+    {
+      "id": "c29ca45e69e30568",
+      "at": "2025-01-23T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "Ubcb082cadf9fee9f",
+      "subject": "Northbridge delivery confirmation",
+      "text": "Warehouse confirms BW-MON-27Q quantity 36 is available and can ship for delivery February 14. This date is confirmed, not a restock estimate.",
+      "sender": "samantha.reyes@brightwire.test",
+      "recipient": "jordan.lee@brightwire.test",
+      "thread_id": "60bb6c951d28c082",
+      "channel": "warehouse-confirmations"
+    },
+    {
+      "id": "268577049f25ec9f",
+      "at": "2025-01-23T09:30:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4f7e7ff670078343",
+      "subject": "Northbridge quote preparation",
+      "text": "Use catalog product BW-MON-27Q at standard price $429 unless Deal Desk approval changes it. Requested quantity is 36, confirmed delivery February 14, quote expiry January 31. Merchandise subtotal at catalog price is $15,444.",
+      "sender": "jordan.lee@brightwire.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "75219973b79f3881",
+      "channel": "sales-queue"
+    },
+    {
+      "id": "1a99cf1cb8f8d5a2",
+      "at": "2025-01-24T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U9dd908f5e3efe510",
+      "subject": "Oakridge product comparison",
+      "text": "Compare BW-MON-27Q and BW-MON-24H for Oakridge's 20-unit rollout. Consider USB-C power delivery, resolution, compatibility, availability, and total merchandise price.",
+      "sender": "victor.morris@brightwire.test",
+      "recipient": "marcus.green@brightwire.test",
+      "thread_id": "30e009d4753af16a",
+      "channel": "product-operations"
+    },
+    {
+      "id": "618c8780cc783fd5",
+      "at": "2025-01-24T09:30:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U51c56e636e9044b5",
+      "subject": "Re: Oakridge product comparison",
+      "text": "For 20 units, BW-MON-27Q totals $8,580 and provides USB-C 90W plus 4K; BW-MON-24H totals $4,980 but lacks USB-C power delivery and is limited to 1080p. BW-MON-27Q is the stronger fit if the laptop connector requirement is confirmed.",
+      "sender": "marcus.green@brightwire.test",
+      "recipient": "victor.morris@brightwire.test",
+      "thread_id": "30e009d4753af16a",
+      "channel": "product-operations"
+    },
+    {
+      "id": "9d98d707a5b7d14d",
+      "at": "2025-01-26T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U38c45bce70b4a10a",
+      "subject": "Account assignment",
+      "text": "Northbridge University is account a01 in the Northeast region and is assigned to Jordan Lee. Oakridge Academy is account a08 in the West region and is assigned to Victor Morris.",
+      "sender": "fatima.hassan@brightwire.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "d421963190189d96",
+      "channel": "customer-accounts"
+    },
+    {
+      "id": "02caecff00beb993",
+      "at": "2025-01-27T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "Ub43c907b673a042f",
+      "subject": "Quote validity reminder",
+      "text": "Offers remain valid through their recorded expiry date. Any expired offer requires refreshed Deal Desk pricing before Sales may offer it again.",
+      "sender": "caleb.stone@brightwire.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "02baaa68007e7c5c",
+      "channel": "deal-desk"
+    },
+    {
+      "id": "76b0087485a306a5",
+      "at": "2025-01-28T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4f7e7ff670078343",
+      "subject": "Northbridge quote facts",
+      "text": "Quote q01: buyer Maya Patel, product BW-MON-27Q, quantity 36, approved unit price $399, subtotal $14,364 before tax and freight, required delivery February 14, expiry January 31, stage approved.",
+      "sender": "jordan.lee@brightwire.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "3886f827be90e3fb",
+      "channel": "sales-queue"
+    },
+    {
+      "id": "f13e41c648127269",
+      "at": "2025-01-29T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U53c534aff7e77f00",
+      "subject": "Redwood stock status",
+      "text": "BW-MON-24H has 140 units available. Quantity 55 for Redwood is in stock; delivery February 22 is subject to route confirmation.",
+      "sender": "owen.price@brightwire.test",
+      "recipient": "jordan.lee@brightwire.test",
+      "thread_id": "484fe5a80f36a7c8",
+      "channel": "warehouse-confirmations"
+    },
+    {
+      "id": "9076074ccdba5f63",
+      "at": "2025-02-01T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U5e2038174efdc6d7",
+      "subject": "Harborview approval record",
+      "text": "The final Deal Desk decision for q03 is approval at $109 per ClearTalk 40, quantity 60, valid through February 3. The earlier $99 request was rejected.",
+      "sender": "rachel.kim@brightwire.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "6474e290e8e4400c",
+      "channel": "deal-desk"
+    },
+    {
+      "id": "bdde1c501635d56e",
+      "at": "2025-02-02T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4f7e7ff670078343",
+      "subject": "Eligible quote candidates",
+      "text": "For delivery priority, q02 is due February 5, q04 February 10, q07 February 12, q01 February 14, q06 February 18, and q05 February 28. Apply delivery date first, then expiry, then quantity.",
+      "sender": "jordan.lee@brightwire.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "1c1179b264f60aec",
+      "channel": "sales-priority"
+    },
+    {
+      "id": "0d3ca221c4d8dbd2",
+      "at": "2025-02-03T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U025bd873ba7f87b6",
+      "subject": "Oakridge revision status",
+      "text": "Oakridge's revised request changes quantity from 16 to 20 but does not authorize changing quote q08 until the buyer confirms the revised quote terms.",
+      "sender": "laura.bennett@brightwire.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "e67eaaf9a8f6c9c9",
+      "channel": "sales-queue"
+    },
+    {
+      "id": "5a75ace0421c5514",
+      "at": "2025-02-04T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U51c56e636e9044b5",
+      "subject": "Compatibility decision",
+      "text": "The Northbridge request is compatible with BW-MON-27Q provided the laptops support USB-C DisplayPort Alt Mode. This remains the recommendation-critical specification to confirm.",
+      "sender": "marcus.green@brightwire.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "48fafa765197da91",
+      "channel": "product-operations"
+    },
+    {
+      "id": "00e68390d7b8d91d",
+      "at": "2025-02-05T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U2e3054760386dc1c",
+      "subject": "Delivery commitment rule",
+      "text": "Warehouse confirmation must cover the exact SKU, quantity, and delivery date. A restock estimate or tentative route date does not authorize a firm delivery promise.",
+      "sender": "theo.grant@brightwire.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "c7184b514bf0858e",
+      "channel": "warehouse-confirmations"
+    }
+  ],
+  "domain_rows": {
+    "employees": [
+      {
+        "id": "U4f7e7ff670078343",
+        "name": "Jordan Lee",
+        "department": "Sales",
+        "job_title": "Sales Representative",
+        "work_email": "jordan.lee@brightwire.test"
+      },
+      {
+        "id": "U43b8d251ba4707f0",
+        "name": "Priya Shah",
+        "department": "Sales",
+        "job_title": "Sales Manager",
+        "work_email": "priya.shah@brightwire.test"
+      },
+      {
+        "id": "U51c56e636e9044b5",
+        "name": "Marcus Green",
+        "department": "Product Operations",
+        "job_title": "Solutions Specialist",
+        "work_email": "marcus.green@brightwire.test"
+      },
+      {
+        "id": "Uf7cc4050def0d23c",
+        "name": "Nina Kovacs",
+        "department": "Product Operations",
+        "job_title": "Catalog Specialist",
+        "work_email": "nina.kovacs@brightwire.test"
+      },
+      {
+        "id": "U53c534aff7e77f00",
+        "name": "Owen Price",
+        "department": "Warehouse Logistics",
+        "job_title": "Warehouse Coordinator",
+        "work_email": "owen.price@brightwire.test"
+      },
+      {
+        "id": "Ubcb082cadf9fee9f",
+        "name": "Samantha Reyes",
+        "department": "Warehouse Logistics",
+        "job_title": "Inventory Specialist",
+        "work_email": "samantha.reyes@brightwire.test"
+      },
+      {
+        "id": "U2e3054760386dc1c",
+        "name": "Theo Grant",
+        "department": "Warehouse Logistics",
+        "job_title": "Delivery Planner",
+        "work_email": "theo.grant@brightwire.test"
+      },
+      {
+        "id": "U5e2038174efdc6d7",
+        "name": "Rachel Kim",
+        "department": "Deal Desk",
+        "job_title": "Pricing Analyst",
+        "work_email": "rachel.kim@brightwire.test"
+      },
+      {
+        "id": "Ub43c907b673a042f",
+        "name": "Caleb Stone",
+        "department": "Deal Desk",
+        "job_title": "Deal Desk Manager",
+        "work_email": "caleb.stone@brightwire.test"
+      },
+      {
+        "id": "U38c45bce70b4a10a",
+        "name": "Fatima Hassan",
+        "department": "Customer Accounts",
+        "job_title": "Account Administrator",
+        "work_email": "fatima.hassan@brightwire.test"
+      },
+      {
+        "id": "U9dd908f5e3efe510",
+        "name": "Victor Morris",
+        "department": "Sales",
+        "job_title": "Sales Representative",
+        "work_email": "victor.morris@brightwire.test"
+      },
+      {
+        "id": "U025bd873ba7f87b6",
+        "name": "Laura Bennett",
+        "department": "Sales",
+        "job_title": "Sales Desk Coordinator",
+        "work_email": "laura.bennett@brightwire.test"
+      }
+    ],
+    "accounts": [
+      {
+        "id": "3382ff272244afbe",
+        "organization_name": "Northbridge University",
+        "delivery_region": "Northeast",
+        "assigned_sales_rep": "U4f7e7ff670078343"
+      },
+      {
+        "id": "c14f62e24c1d5eab",
+        "organization_name": "Redwood Schools District",
+        "delivery_region": "West",
+        "assigned_sales_rep": "U9dd908f5e3efe510"
+      },
+      {
+        "id": "e5502d1a5f077f46",
+        "organization_name": "Harborview Nonprofit",
+        "delivery_region": "Northwest",
+        "assigned_sales_rep": "U4f7e7ff670078343"
+      },
+      {
+        "id": "fa524fbc35dd5885",
+        "organization_name": "CivicWorks Department",
+        "delivery_region": "Midwest",
+        "assigned_sales_rep": "U9dd908f5e3efe510"
+      },
+      {
+        "id": "2c6779225a733c05",
+        "organization_name": "Atlas Legal Group",
+        "delivery_region": "Southeast",
+        "assigned_sales_rep": "U4f7e7ff670078343"
+      },
+      {
+        "id": "1517a6be19c374df",
+        "organization_name": "Pinecrest College",
+        "delivery_region": "Southwest",
+        "assigned_sales_rep": "U9dd908f5e3efe510"
+      },
+      {
+        "id": "27b5e822c38fe200",
+        "organization_name": "MetroHealth Network",
+        "delivery_region": "Northeast",
+        "assigned_sales_rep": "U4f7e7ff670078343"
+      },
+      {
+        "id": "48466b89a30c0813",
+        "organization_name": "Oakridge Academy",
+        "delivery_region": "West",
+        "assigned_sales_rep": "U9dd908f5e3efe510"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "C80c59f3cb5742857",
+        "name": "Maya Patel",
+        "work_email": "maya.patel@northbridge.edu",
+        "account": "3382ff272244afbe",
+        "purchasing_role": "IT Procurement Manager"
+      },
+      {
+        "id": "C6d59db49619ba6d7",
+        "name": "Ethan Brooks",
+        "work_email": "ethan.brooks@redwoodschools.edu",
+        "account": "c14f62e24c1d5eab",
+        "purchasing_role": "Technology Director"
+      },
+      {
+        "id": "Cf19cd596236a5a15",
+        "name": "Olivia Chen",
+        "work_email": "olivia.chen@harborview.org",
+        "account": "e5502d1a5f077f46",
+        "purchasing_role": "Operations Manager"
+      },
+      {
+        "id": "C6635e303197bd0cc",
+        "name": "Liam Foster",
+        "work_email": "liam.foster@civicworks.gov",
+        "account": "fa524fbc35dd5885",
+        "purchasing_role": "Procurement Officer"
+      },
+      {
+        "id": "C7144fb46f031d95b",
+        "name": "Sofia Ramirez",
+        "work_email": "sofia.ramirez@atlaslegal.com",
+        "account": "2c6779225a733c05",
+        "purchasing_role": "Office Administrator"
+      },
+      {
+        "id": "C513329033e40707b",
+        "name": "Noah Williams",
+        "work_email": "noah.williams@pinecrest.edu",
+        "account": "1517a6be19c374df",
+        "purchasing_role": "IT Director"
+      },
+      {
+        "id": "Cb6df41cd9b9af75d",
+        "name": "Ava Morgan",
+        "work_email": "ava.morgan@metrohealth.org",
+        "account": "27b5e822c38fe200",
+        "purchasing_role": "Facilities Manager"
+      },
+      {
+        "id": "Ce79b0fadc52808ba",
+        "name": "Lucas Reed",
+        "work_email": "lucas.reed@oakridge.edu",
+        "account": "48466b89a30c0813",
+        "purchasing_role": "Technology Coordinator"
+      },
+      {
+        "id": "C1f37c4f69108c9ab",
+        "name": "Emma Davis",
+        "work_email": "emma.davis@westfield.gov",
+        "account": "fa524fbc35dd5885",
+        "purchasing_role": "Purchasing Specialist"
+      },
+      {
+        "id": "Cd2876bf28392f432",
+        "name": "James Turner",
+        "work_email": "james.turner@clearwater.org",
+        "account": "e5502d1a5f077f46",
+        "purchasing_role": "Program Director"
+      },
+      {
+        "id": "C36a485df56d0ecb5",
+        "name": "Isla Martin",
+        "work_email": "isla.martin@stonebridge.com",
+        "account": "2c6779225a733c05",
+        "purchasing_role": "Operations Lead"
+      },
+      {
+        "id": "Cb70304f34b21796f",
+        "name": "Henry Clark",
+        "work_email": "henry.clark@eastgate.edu",
+        "account": "1517a6be19c374df",
+        "purchasing_role": "IT Procurement Manager"
+      },
+      {
+        "id": "C23703ded5e9cb676",
+        "name": "Grace Lewis",
+        "work_email": "grace.lewis@brookside.org",
+        "account": "e5502d1a5f077f46",
+        "purchasing_role": "Purchasing Manager"
+      },
+      {
+        "id": "C7635282f771181c3",
+        "name": "Daniel Walker",
+        "work_email": "daniel.walker@redline.com",
+        "account": "2c6779225a733c05",
+        "purchasing_role": "Office Manager"
+      },
+      {
+        "id": "Ce933608e8d15d353",
+        "name": "Chloe Hall",
+        "work_email": "chloe.hall@sunrise.edu",
+        "account": "3382ff272244afbe",
+        "purchasing_role": "Technology Director"
+      },
+      {
+        "id": "C878fdd701f674ba4",
+        "name": "Benjamin Young",
+        "work_email": "ben.young@lakeside.gov",
+        "account": "fa524fbc35dd5885",
+        "purchasing_role": "Procurement Officer"
+      },
+      {
+        "id": "C577cc265787d1848",
+        "name": "Ella King",
+        "work_email": "ella.king@greenfield.org",
+        "account": "e5502d1a5f077f46",
+        "purchasing_role": "Operations Manager"
+      },
+      {
+        "id": "Cea60cd44b08589aa",
+        "name": "Alexander Wright",
+        "work_email": "alex.wright@silveroak.com",
+        "account": "2c6779225a733c05",
+        "purchasing_role": "IT Manager"
+      },
+      {
+        "id": "C42394f5b39bd18c5",
+        "name": "Mia Scott",
+        "work_email": "mia.scott@ridgeway.edu",
+        "account": "1517a6be19c374df",
+        "purchasing_role": "Technology Coordinator"
+      },
+      {
+        "id": "C0f46226a392d1267",
+        "name": "Jack Adams",
+        "work_email": "jack.adams@grandunion.org",
+        "account": "e5502d1a5f077f46",
+        "purchasing_role": "Procurement Manager"
+      },
+      {
+        "id": "C1726071c9880c3b0",
+        "name": "Harper Baker",
+        "work_email": "harper.baker@crownpoint.com",
+        "account": "2c6779225a733c05",
+        "purchasing_role": "Office Administrator"
+      },
+      {
+        "id": "C82f9738eba8a20d4",
+        "name": "Leo Nelson",
+        "work_email": "leo.nelson@mapleleaf.edu",
+        "account": "1517a6be19c374df",
+        "purchasing_role": "IT Director"
+      },
+      {
+        "id": "C1289079f0bfa83dc",
+        "name": "Amelia Carter",
+        "work_email": "amelia.carter@riverbend.gov",
+        "account": "fa524fbc35dd5885",
+        "purchasing_role": "Purchasing Specialist"
+      },
+      {
+        "id": "C5993be8f671ebec0",
+        "name": "William Mitchell",
+        "work_email": "william.mitchell@highland.org",
+        "account": "e5502d1a5f077f46",
+        "purchasing_role": "Technology Director"
+      }
+    ],
+    "products": [
+      {
+        "id": "0e77822412b02a33",
+        "sku": "BW-MON-27Q",
+        "model_name": "BrightView 27Q",
+        "product_category": "monitor",
+        "compatibility_details": "USB-C laptops and Windows/macOS workstations; supports 4K at 60Hz",
+        "connector_details": "USB-C input with 90W power delivery, HDMI 2.1, DisplayPort 1.4",
+        "standard_unit_price_usd": 429,
+        "units_available": 84
+      },
+      {
+        "id": "85b7e5b716bf2328",
+        "sku": "BW-MON-24H",
+        "model_name": "BrightView 24H",
+        "product_category": "monitor",
+        "compatibility_details": "Windows workstations and HDMI-equipped laptops; 1080p at 60Hz",
+        "connector_details": "HDMI 1.4 and DisplayPort 1.2; no USB-C power delivery",
+        "standard_unit_price_usd": 249,
+        "units_available": 140
+      },
+      {
+        "id": "6e7302ba2ad62f15",
+        "sku": "BW-DOCK-12",
+        "model_name": "LinkDock 12",
+        "product_category": "docking_station",
+        "compatibility_details": "USB-C Thunderbolt 3/4 laptops; dual-display support",
+        "connector_details": "Thunderbolt 4 host, two HDMI, DisplayPort, Ethernet",
+        "standard_unit_price_usd": 289,
+        "units_available": 62
+      },
+      {
+        "id": "39b2e090fda3e9e7",
+        "sku": "BW-DOCK-08",
+        "model_name": "LinkDock 8",
+        "product_category": "docking_station",
+        "compatibility_details": "USB-C laptops; single-display support",
+        "connector_details": "USB-C host, HDMI, USB-A, Ethernet",
+        "standard_unit_price_usd": 179,
+        "units_available": 95
+      },
+      {
+        "id": "b58abf3984dfee8b",
+        "sku": "BW-HS-40",
+        "model_name": "ClearTalk 40",
+        "product_category": "headset",
+        "compatibility_details": "Windows, macOS, and USB audio conferencing platforms",
+        "connector_details": "USB-A with USB-C adapter; inline controls",
+        "standard_unit_price_usd": 119,
+        "units_available": 210
+      },
+      {
+        "id": "fdea786a5df20031",
+        "sku": "BW-HS-20",
+        "model_name": "ClearTalk 20",
+        "product_category": "headset",
+        "compatibility_details": "Windows and macOS devices with 3.5mm audio",
+        "connector_details": "3.5mm TRRS; no USB adapter",
+        "standard_unit_price_usd": 69,
+        "units_available": 180
+      },
+      {
+        "id": "708175b8950f9358",
+        "sku": "BW-CAM-4K",
+        "model_name": "MeetCam 4K",
+        "product_category": "conference_camera",
+        "compatibility_details": "Teams, Zoom, and Meet rooms; Windows/macOS",
+        "connector_details": "USB-C, HDMI output, integrated microphone array",
+        "standard_unit_price_usd": 699,
+        "units_available": 28
+      },
+      {
+        "id": "dcf6b44174076dc0",
+        "sku": "BW-CAM-HD",
+        "model_name": "MeetCam HD",
+        "product_category": "conference_camera",
+        "compatibility_details": "Teams and Zoom rooms; Windows/macOS",
+        "connector_details": "USB-A; 1080p camera and dual microphones",
+        "standard_unit_price_usd": 399,
+        "units_available": 46
+      }
+    ],
+    "quotes": [
+      {
+        "id": "64082a4f20176ab7",
+        "buyer": "C80c59f3cb5742857",
+        "product": "0e77822412b02a33",
+        "sales_rep": "U4f7e7ff670078343",
+        "requested_quantity": 36,
+        "required_delivery_date": "2025-02-14",
+        "approved_unit_price_usd": 399,
+        "expiry_date": "2025-01-31",
+        "stage": "approved"
+      },
+      {
+        "id": "33060dd3ba890831",
+        "buyer": "C6d59db49619ba6d7",
+        "product": "85b7e5b716bf2328",
+        "sales_rep": "U9dd908f5e3efe510",
+        "requested_quantity": 48,
+        "required_delivery_date": "2025-02-05",
+        "approved_unit_price_usd": 249,
+        "expiry_date": "2025-01-27",
+        "stage": "sent"
+      },
+      {
+        "id": "82dbc25b4db471e3",
+        "buyer": "Cf19cd596236a5a15",
+        "product": "b58abf3984dfee8b",
+        "sales_rep": "U4f7e7ff670078343",
+        "requested_quantity": 60,
+        "required_delivery_date": "2025-02-20",
+        "approved_unit_price_usd": 109,
+        "expiry_date": "2025-02-03",
+        "stage": "pending_approval"
+      },
+      {
+        "id": "7f472edca1812962",
+        "buyer": "C6635e303197bd0cc",
+        "product": "6e7302ba2ad62f15",
+        "sales_rep": "U9dd908f5e3efe510",
+        "requested_quantity": 18,
+        "required_delivery_date": "2025-02-10",
+        "approved_unit_price_usd": 289,
+        "expiry_date": "2025-01-29",
+        "stage": "draft"
+      },
+      {
+        "id": "fda3eb7fb6c73f91",
+        "buyer": "C7144fb46f031d95b",
+        "product": "708175b8950f9358",
+        "sales_rep": "U4f7e7ff670078343",
+        "requested_quantity": 12,
+        "required_delivery_date": "2025-02-28",
+        "approved_unit_price_usd": 649,
+        "expiry_date": "2025-02-10",
+        "stage": "approved"
+      },
+      {
+        "id": "cf6bf05816c3e5fe",
+        "buyer": "C513329033e40707b",
+        "product": "0e77822412b02a33",
+        "sales_rep": "U9dd908f5e3efe510",
+        "requested_quantity": 24,
+        "required_delivery_date": "2025-02-18",
+        "approved_unit_price_usd": 429,
+        "expiry_date": "2025-02-06",
+        "stage": "sent"
+      },
+      {
+        "id": "7e6606a6ae67e278",
+        "buyer": "Cb6df41cd9b9af75d",
+        "product": "dcf6b44174076dc0",
+        "sales_rep": "U4f7e7ff670078343",
+        "requested_quantity": 30,
+        "required_delivery_date": "2025-02-12",
+        "approved_unit_price_usd": 399,
+        "expiry_date": "2025-02-01",
+        "stage": "approved"
+      },
+      {
+        "id": "645ee2d6bb462211",
+        "buyer": "Ce79b0fadc52808ba",
+        "product": "0e77822412b02a33",
+        "sales_rep": "U9dd908f5e3efe510",
+        "requested_quantity": 20,
+        "required_delivery_date": "2025-02-25",
+        "approved_unit_price_usd": 409,
+        "expiry_date": "2025-02-08",
+        "stage": "revised"
+      },
+      {
+        "id": "4ada819da660e5ce",
+        "buyer": "C80c59f3cb5742857",
+        "product": "0e77822412b02a33",
+        "sales_rep": "U4f7e7ff670078343",
+        "requested_quantity": 40,
+        "required_delivery_date": "2025-03-03",
+        "approved_unit_price_usd": 429,
+        "expiry_date": "2025-02-15",
+        "stage": "draft"
+      },
+      {
+        "id": "f9c97ee8e2133f5d",
+        "buyer": "C6d59db49619ba6d7",
+        "product": "85b7e5b716bf2328",
+        "sales_rep": "U9dd908f5e3efe510",
+        "requested_quantity": 55,
+        "required_delivery_date": "2025-02-22",
+        "approved_unit_price_usd": 239,
+        "expiry_date": "2025-02-12",
+        "stage": "pending_approval"
+      },
+      {
+        "id": "af54719f5147d502",
+        "buyer": "C513329033e40707b",
+        "product": "6e7302ba2ad62f15",
+        "sales_rep": "U9dd908f5e3efe510",
+        "requested_quantity": 16,
+        "required_delivery_date": "2025-02-15",
+        "approved_unit_price_usd": 259,
+        "expiry_date": "2025-02-05",
+        "stage": "approved"
+      },
+      {
+        "id": "5e136f2e99c14ac1",
+        "buyer": "C7144fb46f031d95b",
+        "product": "708175b8950f9358",
+        "sales_rep": "U4f7e7ff670078343",
+        "requested_quantity": 10,
+        "required_delivery_date": "2025-02-26",
+        "approved_unit_price_usd": 699,
+        "expiry_date": "2025-02-09",
+        "stage": "sent"
+      }
+    ],
+    "follow_ups": [
+      {
+        "id": "2d882b696df410e8",
+        "quote": "64082a4f20176ab7",
+        "owner": "U4f7e7ff670078343",
+        "action": "Confirm final monitor connector requirements and buyer acceptance before expiry",
+        "due_date": "2025-01-28",
+        "status": "open"
+      },
+      {
+        "id": "eff91a66959b6e58",
+        "quote": "82dbc25b4db471e3",
+        "owner": "U4f7e7ff670078343",
+        "action": "Obtain Deal Desk decision on ClearTalk 40 special pricing",
+        "due_date": "2025-01-30",
+        "status": "open"
+      },
+      {
+        "id": "d4c0e68670b38eb9",
+        "quote": "fda3eb7fb6c73f91",
+        "owner": "U4f7e7ff670078343",
+        "action": "Contact buyer with approved MeetCam 4K quote before expiry",
+        "due_date": "2025-02-07",
+        "status": "open"
+      },
+      {
+        "id": "2363b91d0ebbf3e8",
+        "quote": "645ee2d6bb462211",
+        "owner": "U9dd908f5e3efe510",
+        "action": "Confirm whether revised quantity of 20 BrightView 27Q monitors is accepted",
+        "due_date": "2025-02-06",
+        "status": "open"
+      },
+      {
+        "id": "9654f5ce1a14eceb",
+        "quote": "af54719f5147d502",
+        "owner": "U9dd908f5e3efe510",
+        "action": "Confirm Thunderbolt laptop compatibility before delivery commitment",
+        "due_date": "2025-02-03",
+        "status": "in_progress"
+      },
+      {
+        "id": "d9cb3eecc2f43bfc",
+        "quote": "7e6606a6ae67e278",
+        "owner": "U4f7e7ff670078343",
+        "action": "Send buyer the approved MeetCam HD delivery update",
+        "due_date": "2025-01-29",
+        "status": "completed"
+      }
+    ]
+  }
+}

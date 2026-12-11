@@ -1,0 +1,14 @@
+{
+  "scenario_id": "calculate_039-v001",
+  "task_plan_id": "calculate_039",
+  "family_id": "family_009",
+  "instruction": "Please calculate the merchandise subtotal for the Northbridge University February 14 monitor rollout quote: 36 monitors, using the quote's approved unit price of $399 per unit. Return the requested quantity, approved unit price, multiplication relationship with units, and merchandise subtotal in USD. The subtotal must be calculated before tax and freight. Follow Brightwire's quote-price policy: use the quote's approved unit price; if no special price is approved, use the catalog price, and do not substitute another quantity or price.",
+  "required_tool_ids": [
+    "quotes_search"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "quotes_get"
+  ],
+  "difficulty": "easy"
+}

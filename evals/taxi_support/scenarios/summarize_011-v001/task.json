@@ -1,0 +1,21 @@
+{
+  "scenario_id": "summarize_011-v001",
+  "task_plan_id": "summarize_011",
+  "family_id": "family_001",
+  "instruction": "Please locate the single Lantern Ride trip matching Ava Morgan's latest receipt request in the support inbox. Review the latest message in the conversation and disregard any superseded earlier request. Use Ava's registered rider record and trip records to verify the match. Return a concise summary identifying Ava, the trip's pickup and drop-off areas, pickup date, and receipt reference.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "trips_get",
+    "riders_get"
+  ],
+  "difficulty": "easy"
+}

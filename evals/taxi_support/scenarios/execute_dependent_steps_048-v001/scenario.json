@@ -1,0 +1,10 @@
+{
+  "id": "execute_dependent_steps_048-v001",
+  "world_revision": "662ce5396d36fd215fa4f5e7f4c2214440abf51bf2afb71090b05d9e7790ea7c",
+  "task_plan_id": "execute_dependent_steps_048",
+  "family_id": "family_008",
+  "state_revision": "e03a5e3a97c6f40dffdbb8ab92542bc0a7a3d6269b87a3f89e2e9792ce29ea2a",
+  "verifier_revision": "ee5dca0b4b85962b777cc34dcc410ce85e8228c4b63c1af8103a270921ce9119",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

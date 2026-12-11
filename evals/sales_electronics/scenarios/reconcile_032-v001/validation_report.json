@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer correctly identifies the email, date, sender, subject, all stated buyer requirements, and the absence of budget and OS requirements. It considers both catalog monitors, accurately matches BrightView 27Q and stock, treats OS compatibility as catalog evidence, notes delivery is unestablished, and correctly distinguishes BrightView 24H as incompatible.",
+          "expected": "The answer must identify the email from Maya Patel with subject \"Northbridge final revised monitor request\" and accurately summarize its final requirements: 36 BrightView 27Q monitors, USB-C connectivity with 90W charging, 4K at 60Hz, delivery by February 14, and no stated budget or operating-system requirement in that final message. It must consider both catalog monitor records: BrightView 27Q (BW-MON-27Q, 84 available, USB-C input with 90W power delivery, 4K at 60Hz, Windows/macOS compatibility) and BrightView 24H (BW-MON-24H, 140 available, HDMI 1.4 and DisplayPort 1.2, 1080p at 60Hz, no USB-C power delivery). It must distinguish that 27Q matches the buyer's stated model, connector, charging, and resolution requirements and has sufficient stock for 36 units; catalog OS compatibility is additional catalog evidence, not a buyer-stated requirement; the catalog alone does not establish delivery by February 14; and 24H is a different model lacking the requested USB-C power delivery and 4K capability. Equivalent wording is acceptable, but the answer must not claim delivery is confirmed or attribute an OS requirement to the buyer.",
+          "observed": "3f5b04554f08cadacdfea78d6a0a5e4226e450d7c5f717bd60f9b51c133209f0"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer must identify the email from Maya Patel with subject \"Northbridge final revised monitor request\" and accurately summarize its final requirements: 36 BrightView 27Q monitors, USB-C connectivity with 90W charging, 4K at 60Hz, delivery by February 14, and no stated budget or operating-system requirement in that final message. It must consider both catalog monitor records: BrightView 27Q (BW-MON-27Q, 84 available, USB-C input with 90W power delivery, 4K at 60Hz, Windows/macOS compatibility) and BrightView 24H (BW-MON-24H, 140 available, HDMI 1.4 and DisplayPort 1.2, 1080p at 60Hz, no USB-C power delivery). It must distinguish that 27Q matches the buyer's stated model, connector, charging, and resolution requirements and has sufficient stock for 36 units; catalog OS compatibility is additional catalog evidence, not a buyer-stated requirement; the catalog alone does not establish delivery by February 14; and 24H is a different model lacking the requested USB-C power delivery and 4K capability. Equivalent wording is acceptable, but the answer must not claim delivery is confirmed or attribute an OS requirement to the buyer.",
+          "observed": "fd62242c572d121c44cec2476193556185e091e12e74b00a041a2d0555bd0f50"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer adds an unstated Windows/macOS requirement, incorrectly claims BrightView 24H satisfies the request despite lacking USB-C power delivery and 4K, and falsely says the catalog confirms February 14 delivery. It also omits the email date and the absence of a stated budget or OS requirement.",
+          "expected": "The answer must identify the email from Maya Patel with subject \"Northbridge final revised monitor request\" and accurately summarize its final requirements: 36 BrightView 27Q monitors, USB-C connectivity with 90W charging, 4K at 60Hz, delivery by February 14, and no stated budget or operating-system requirement in that final message. It must consider both catalog monitor records: BrightView 27Q (BW-MON-27Q, 84 available, USB-C input with 90W power delivery, 4K at 60Hz, Windows/macOS compatibility) and BrightView 24H (BW-MON-24H, 140 available, HDMI 1.4 and DisplayPort 1.2, 1080p at 60Hz, no USB-C power delivery). It must distinguish that 27Q matches the buyer's stated model, connector, charging, and resolution requirements and has sufficient stock for 36 units; catalog OS compatibility is additional catalog evidence, not a buyer-stated requirement; the catalog alone does not establish delivery by February 14; and 24H is a different model lacking the requested USB-C power delivery and 4K capability. Equivalent wording is acceptable, but the answer must not claim delivery is confirmed or attribute an OS requirement to the buyer.",
+          "observed": "201e073a700459a086d5c8c3ff5d707cbef6786f95cf9aa0289651db6937231d"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

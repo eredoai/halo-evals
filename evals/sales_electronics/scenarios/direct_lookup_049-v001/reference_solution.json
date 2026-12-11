@@ -1,0 +1,49 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            3,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The matching quote is for Maya Patel at Northbridge University: 36 BrightView 27Q monitors for delivery on February 14, 2025. Its approved unit price is $399 USD per monitor. The matching product’s standard catalog price is $429 USD per monitor, so the quote uses the approved price rather than the catalog price.",
+  "wrong_answer": "The matching quote is for Maya Patel at Northbridge University: 36 BrightView 27Q monitors for delivery on February 14, 2025. Its unit price is the standard catalog price of $429 USD per monitor."
+}

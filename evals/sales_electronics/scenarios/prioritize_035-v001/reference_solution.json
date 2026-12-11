@@ -1,0 +1,27 @@
+{
+  "actions": [
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "product_category": "monitor"
+        },
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "product_category": "monitor"
+        },
+        "limit": 100
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Ordered ranking of eligible case-candidate monitors:\n1. Case Candidate A — BrightView 27Q USB-C 90W 4K — delivery 2025-04-12 — strong compatibility — arrival 3. Handle this first because it has the earliest stated delivery date.\n2. Case Candidate B — BrightView 27Q USB-C 90W 4K — delivery 2025-04-15 — strong compatibility — arrival 1.\n3. Case Candidate C — BrightView 24H USB-C adapter 1080p — delivery 2025-04-15 — medium compatibility — arrival 2.\n\nA and B meet the USB-C, 90W, 4K, Windows/macOS requirements directly. C is lower because it requires an adapter, lacks native USB-C power delivery, and is only 1080p. Delivery date is the primary priority; compatibility breaks the April 15 tie between B and C. Arrival order is only a final tie-breaker and therefore does not move B ahead of A.",
+  "wrong_answer": "Handle Case Candidate B first because it arrived earliest, followed by Case Candidate C, then Case Candidate A. Arrival order should be the primary priority, with delivery date considered only afterward."
+}

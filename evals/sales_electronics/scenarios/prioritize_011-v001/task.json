@@ -1,0 +1,14 @@
+{
+  "scenario_id": "prioritize_011-v001",
+  "task_plan_id": "prioritize_011",
+  "family_id": "family_001",
+  "instruction": "Review all saved Brightwire Electronics quote records that are still open (not accepted, expired, declined, or closed). Return the complete priority ranking of which quotes Sales should prepare first. Apply this rule in order: earliest required delivery date, then earliest quote expiry date, then lowest requested quantity; preserve ties if all three criteria are equal. For every ranked quote, include its quote identifier, buyer, product, quantity, required delivery date, expiry date, and a brief explanation of the comparison. Do not use record or search arrival order.",
+  "required_tool_ids": [
+    "quotes_search"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "quotes_get"
+  ],
+  "difficulty": "easy"
+}

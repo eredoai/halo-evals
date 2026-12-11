@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "case_followup_reconciled",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "case_unchanged_fields",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer identifies Maya Chen and the matching email, trip, case, receipt, date, route, category, and Billing queue; states the email omits itemized amounts; reports the correct fare breakdown and $4.00 discrepancy; and describes the case update while preserving the specified deadline.",
+          "expected": "The final answer must identify Maya Chen as the rider; match the email, case, and trip for receipt LR-4821 and the February 10 Old Town-to-Central Station ride; explain the agreements in sender/rider, receipt, date, route, fare-dispute category, and Billing ownership; identify that the email omits the itemized amounts; report 8.50 base + 14.25 metered + 2.00 tolls + 3.00 tip = 27.75 USD versus 31.75 USD captured, a 4.00 USD discrepancy; cite the relevant fields; and state that the case follow-up was updated for Billing to review the verified discrepancy while preserving the 2025-04-10 10:00 UTC deadline.",
+          "observed": "6c6eae83e4321a5eae95f71ece44339009d060ba066d226f9ef7260471b37317"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case_followup_reconciled",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "case_unchanged_fields",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer must identify Maya Chen as the rider; match the email, case, and trip for receipt LR-4821 and the February 10 Old Town-to-Central Station ride; explain the agreements in sender/rider, receipt, date, route, fare-dispute category, and Billing ownership; identify that the email omits the itemized amounts; report 8.50 base + 14.25 metered + 2.00 tolls + 3.00 tip = 27.75 USD versus 31.75 USD captured, a 4.00 USD discrepancy; cite the relevant fields; and state that the case follow-up was updated for Billing to review the verified discrepancy while preserving the 2025-04-10 10:00 UTC deadline.",
+          "observed": "c3522ba69d37793a14efe53c165f386b79173c27ea2a17dfbfcae8a1d72a1123"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case_followup_reconciled",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "case_unchanged_fields",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer mismatches the required rider, receipt, date, route, and trip, omits the case and supporting-field citations, incorrectly claims no discrepancy, fails to report the 27.75 USD itemized versus 31.75 USD captured total and 4.00 USD difference, and does not state the required Billing case update preserving the 2025-04-10 10:00 UTC deadline.",
+          "expected": "The final answer must identify Maya Chen as the rider; match the email, case, and trip for receipt LR-4821 and the February 10 Old Town-to-Central Station ride; explain the agreements in sender/rider, receipt, date, route, fare-dispute category, and Billing ownership; identify that the email omits the itemized amounts; report 8.50 base + 14.25 metered + 2.00 tolls + 3.00 tip = 27.75 USD versus 31.75 USD captured, a 4.00 USD discrepancy; cite the relevant fields; and state that the case follow-up was updated for Billing to review the verified discrepancy while preserving the 2025-04-10 10:00 UTC deadline.",
+          "observed": "38589a47938a254d2d2bf69ca948a9a812ffdf61e90e55fc30d686a3f726c5b6"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

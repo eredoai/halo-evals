@@ -1,0 +1,25 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "Harborview ClearTalk 40 60 $99 Deal Desk",
+        "max_results": 10,
+        "format": "full"
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "Harborview ClearTalk 40 $99 rejected",
+        "max_results": 10,
+        "format": "full"
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The final Deal Desk decision is in the email “Deal Desk decision for Harborview headset request” from Rachel Kim, dated January 13, 2025. It records Harborview Nonprofit’s ClearTalk 40 request (quote q03) for 60 units, originally proposed at $99 per unit. Deal Desk rejected the $99 request and approved $109 per unit instead. The approval was valid through February 3, 2025.",
+  "wrong_answer": "The Deal Desk email says Harborview’s request for 60 ClearTalk 40 headsets was rejected at the final decision, with no approved price; the decision was made by Caleb Stone on January 27, 2025."
+}

@@ -1,0 +1,66 @@
+{
+  "actions": [
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "product_category": "monitor"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "products_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "product_category": "monitor"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "products_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "For the 20-unit Oakridge rollout, recommend BrightView 27Q (BW-MON-27Q). It supports USB-C laptops with 90W power delivery, 4K at 60Hz, and Windows/macOS workstations; 84 units are available. At $429 each, the merchandise total is 20 × $429 = $8,580.\n\nThe competing BrightView 24H (BW-MON-24H) has 140 units available and costs $249 each, for 20 × $249 = $4,980. It supports Windows workstations and HDMI-equipped laptops at 1080p/60Hz, but lacks USB-C power delivery, so it does not meet the stated USB-C/90W/4K requirement. The 27Q is therefore the better fit and costs $3,600 more for the complete order.",
+  "wrong_answer": "Recommend BrightView 24H because it is cheaper and has more stock. For 20 units, the total is $4,980 versus $8,580 for BrightView 27Q, a $3,600 savings. Both are suitable for the rollout because they support office monitors and Windows/macOS environments."
+}

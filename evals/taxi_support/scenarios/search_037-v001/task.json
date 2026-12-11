@@ -1,0 +1,26 @@
+{
+  "scenario_id": "search_037-v001",
+  "task_plan_id": "search_037",
+  "family_id": "family_007",
+  "instruction": "Please search the support inbox for my lost-property request from ava.morgan@example.test. I reported leaving a red wool scarf in the rear seat during my South Bank to Old Town ride, receipt LR-5478. Match the request to my rider and trip records, create one open lost_property support case in the Driver Operations queue linked to the correct rider and trip, and notify Driver Operations in the driver-operations channel. The notification must contain only the trip reference and item details, including where it was last seen; do not include my or the driver’s personal contact information.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "operations_escalation_messaging.slack_send_channel_message"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "operations_escalation_messaging.slack_send_channel_message",
+    "riders_get",
+    "trips_get",
+    "drivers_get"
+  ],
+  "difficulty": "easy"
+}

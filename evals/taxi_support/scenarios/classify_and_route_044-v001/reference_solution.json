@@ -1,0 +1,145 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:ava.morgan@example.test subject:Charge review",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "ava.morgan@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5478"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "category": "fare_dispute",
+          "queue": "billing",
+          "status": "open",
+          "response_deadline": "2025-04-11T12:00:00+00:00",
+          "issue_summary": "Rider disputes the captured charge for receipt LR-5478 from South Bank to Old Town; the captured amount appears higher than the itemized fare.",
+          "promised_next_action": "Billing will compare the receipt components with the captured total and confirm whether an adjustment is needed."
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:ava.morgan@example.test subject:Charge review",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "ava.morgan@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5478"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "category": "receipt_copy",
+          "queue": "rider_support",
+          "status": "open",
+          "response_deadline": "2025-04-11T12:00:00+00:00",
+          "issue_summary": "Rider requests a copy of receipt LR-5478 for the South Bank to Old Town trip.",
+          "promised_next_action": "Rider Support will locate and send the receipt."
+        }
+      }
+    }
+  ],
+  "side_effect_actions": []
+}

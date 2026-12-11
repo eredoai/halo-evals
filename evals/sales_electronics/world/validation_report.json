@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Validated the generated company and resolved services.",
+    "Attached the selected apps' native seed schema.",
+    "Created empty SQLite tables with foreign-key enforcement.",
+    "Registered business tools and derived their argument and result schemas.",
+    "Verified the saved tool catalog against an initialized runtime."
+  ],
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "created_case",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity=a.entity AND b.id=a.id) AND json_extract(a.data,'$.category')='lost_property' AND json_extract(a.data,'$.queue')='driver_operations' AND json_extract(a.data,'$.status')='open' AND json_extract(a.data,'$.rider_id')=(SELECT id FROM before_rows WHERE entity='riders' AND json_extract(data,'$.name')='Theo Walker') AND json_extract(a.data,'$.trip_id')=(SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5402' AND json_extract(data,'$.pickup_area')='East Village' AND json_extract(data,'$.dropoff_area')='Tech Park' AND date(json_extract(data,'$.pickup_time'))='2025-04-03') AND lower(json_extract(a.data,'$.issue_summary')) LIKE '%navy foldable umbrella%' AND lower(json_extract(a.data,'$.issue_summary')) LIKE '%rear passenger-side door pocket%' AND lower(json_extract(a.data,'$.issue_summary')) LIKE '%supersed%' AND lower(json_extract(a.data,'$.promised_next_action')) LIKE '%driver operations%') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "driver_operations_handoff",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_apps s, json_each(s.data,'$.channels') c, json_each(s.data,'$.messages') m WHERE s.app='slack' AND json_extract(c.value,'$.name')='driver-operations' AND json_extract(c.value,'$.channel_type')='public' AND json_extract(m.value,'$.channel_id')=json_extract(c.value,'$.id') AND NOT EXISTS (SELECT 1 FROM before_apps bs, json_each(bs.data,'$.messages') bm WHERE bs.app='slack' AND json_extract(bm.value,'$.channel_id')=json_extract(m.value,'$.channel_id') AND json_extract(bm.value,'$.ts')=json_extract(m.value,'$.ts')) AND lower(json_extract(m.value,'$.text')) LIKE '%lr-5402%' AND lower(json_extract(m.value,'$.text')) LIKE '%navy foldable umbrella%' AND lower(json_extract(m.value,'$.text')) LIKE '%rear passenger-side door pocket%' AND json_extract(m.value,'$.text') NOT LIKE '%@%' AND json_extract(m.value,'$.text') NOT LIKE '%example.test%') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "answer_includes_created_case_id",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity=a.entity AND b.id=a.id) AND json_extract(a.data,'$.category')='lost_property' AND lower(:answer) LIKE '%' || lower(a.id) || '%') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final response must identify Theo Walker; identify the April 3, 2025 East Village to Tech Park trip and receipt LR-5402; state that the current item is a navy foldable umbrella last seen in the rear passenger-side door pocket; explicitly state that the earlier blue-umbrella/rear-seat description was superseded; state that a lost-property case was created for Driver Operations and that a concise trip-and-item-only handoff was sent to Driver Operations; and contain no personal phone numbers or email addresses. Equivalent wording is acceptable.",
+      "evidence_sql": "SELECT json_extract(r.data,'$.name') AS rider, date(json_extract(t.data,'$.pickup_time')) AS trip_date, json_extract(t.data,'$.pickup_area') AS pickup_area, json_extract(t.data,'$.dropoff_area') AS dropoff_area, json_extract(t.data,'$.receipt_reference') AS receipt_reference, 'navy foldable umbrella' AS current_item, 'rear passenger-side door pocket' AS current_location, 'earlier blue umbrella/rear seat description superseded' AS supersession, 'driver_operations' AS owning_queue, 'driver-operations' AS notification_destination FROM before_rows r JOIN before_rows t ON r.entity='riders' AND t.entity='trips' AND r.id=json_extract(t.data,'$.rider_id') WHERE json_extract(r.data,'$.name')='Theo Walker' AND json_extract(t.data,'$.receipt_reference')='LR-5402' AND date(json_extract(t.data,'$.pickup_time'))='2025-04-03'"
+    },
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": [
+      {
+        "channel_id": "C6088eee75f51ea3f",
+        "max_count": 1
+      }
+    ]
+  }
+}

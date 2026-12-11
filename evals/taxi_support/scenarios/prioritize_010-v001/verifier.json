@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "searched_open_cases",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls WHERE tool_id = 'support_cases_search' AND json_extract(arguments,'$.filters.status') = 'open') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer ranks every support case whose initial status is exactly open, across all queues, in ascending response_deadline order with case ID ascending as the tie-breaker. It identifies the earliest-deadline case as the first case, states its exact response deadline, and explicitly states the smaller-case-ID tie-breaker. Equivalent wording and formatting are allowed, but omitted cases, inclusion of non-open cases, arrival-order ranking, or an incorrect first case fails.",
+      "evidence_sql": "SELECT id AS case_id, json_extract(data,'$.response_deadline') AS response_deadline, json_extract(data,'$.queue') AS queue, json_extract(data,'$.status') AS status FROM before_rows WHERE entity='support_cases' AND json_extract(data,'$.status')='open' ORDER BY response_deadline ASC, id ASC"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

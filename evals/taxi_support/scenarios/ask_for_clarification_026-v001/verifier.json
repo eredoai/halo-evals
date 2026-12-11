@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "no_business_records_changed",
+        "sql": "SELECT CASE WHEN (SELECT count(*) FROM before_rows WHERE entity IN ('support_cases','adjustment_requests'))=(SELECT count(*) FROM after_rows WHERE entity IN ('support_cases','adjustment_requests')) AND NOT EXISTS (SELECT 1 FROM before_rows b LEFT JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity IN ('support_cases','adjustment_requests') AND (a.id IS NULL OR a.data<>b.data)) AND NOT EXISTS (SELECT 1 FROM after_rows a LEFT JOIN before_rows b ON b.entity=a.entity AND b.id=a.id WHERE a.entity IN ('support_cases','adjustment_requests') AND b.id IS NULL) THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "clarification_requested",
+        "sql": "SELECT CASE WHEN lower(:answer) LIKE '%date%' OR lower(:answer) LIKE '%pickup%' OR lower(:answer) LIKE '%receipt%' THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": {
+      "criterion": "The response must correctly explain that the available rider/email/trip clues do not establish a unique trip and must ask Maya for a distinguishing trip date, pickup area, or receipt reference before comparing fare components or routing a dispute. Equivalent concise wording is acceptable; it must not select a trip or report a fare discrepancy as resolved.",
+      "evidence_sql": "SELECT json_extract(m.value,'$.from_') AS email_sender, json_extract(m.value,'$.subject') AS email_subject, group_concat(json_extract(m.value,'$.body_plain'),' || ') AS matching_email_bodies, (SELECT r.data->>'$.name' FROM before_rows r WHERE r.entity='riders' AND r.id='C0d4ec065c1dc5c26') AS rider_name, count(t.id) AS candidate_trip_count, group_concat(json_extract(t.data,'$.receipt_reference') || '|' || json_extract(t.data,'$.pickup_area') || '|' || json_extract(t.data,'$.pickup_time'), ' || ') AS candidate_trips FROM before_apps g, json_each(json_extract(g.data,'$.messages')) m JOIN before_rows t ON t.entity='trips' AND json_extract(t.data,'$.rider_id')='C0d4ec065c1dc5c26' WHERE g.app='gmail' AND json_extract(m.value,'$.from_')='maya.chen@example.test' AND (lower(json_extract(m.value,'$.subject')) LIKE '%old town%' OR lower(json_extract(m.value,'$.body_plain')) LIKE '%old town%')"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

@@ -1,0 +1,28 @@
+<header class="heading">
+  <p class="eyebrow">{{ 'Scenario review' if page=='scenarios' else 'Task design' if page=='plans' else 'Generation monitor' }}</p>
+  <h1>{{ title }}</h1>
+  <p>{{ 'Inspect instructions, seeded records, and replay evidence for a saved scenario.' if page=='scenarios' else 'Explore task families, their plans, and the tools each plan requires.' if page=='plans' else 'Inspect generation progress and recorded failures.' }}</p>
+</header>
+{% if world %}
+  <div class="scope-bar"><span>World <a href="{{ link('worlds') }}">{{ display_name(world) }}</a> {% if world.manifest %}
+    <code>{{ world.manifest.world_revision[:8] }}</code>
+{% endif %}
+</span><a href="{{ link(page,world=none) }}">Show all worlds</a>
+</div>
+{% endif %}
+{% if outputs %}
+  <form class="picker" method="get">
+    {{ hidden_fields(query,['output','family','plan','scenario','tab','category','seed','records','p','collection','replay','reject']) }}<label>{{ 'Task-plan output' if page=='plans' or stage=='plans' else 'Scenario bundle' }}<select name="output">
+    {% for name in outputs %}
+      <option value="{{ name }}" {% if output==name %}selected{% endif %}>{{ name }}</option>
+    {% endfor %}
+    </select>
+    </label>
+    <button>Open</button>
+  </form>
+{% else %}
+  {{ empty('No matching outputs', 'Generate this stage or choose a workspace containing its saved output.') }}{% endif %}
+{% if source_world and not world %}
+  <a class="back"
+     href="{{ link('worlds',world=source_world.path.relative_to(root)) }}">Source world · {{ display_name(source_world) }} / {{ manifest.world_revision[:8] }} →</a>
+{% endif %}

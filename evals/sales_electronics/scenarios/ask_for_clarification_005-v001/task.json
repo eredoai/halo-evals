@@ -1,0 +1,20 @@
+{
+  "scenario_id": "ask_for_clarification_005-v001",
+  "task_plan_id": "ask_for_clarification_005",
+  "family_id": "family_005",
+  "instruction": "Review Maya Patel's latest Northbridge University email dated April 10, 2025, with the subject “Re: Northbridge monitor request missing connector detail.” Reply in the same Gmail thread asking for the specific missing recommendation-critical connector specification: whether the laptops support USB-C DisplayPort Alt Mode and require 90W charging, or instead use HDMI/DisplayPort without USB-C charging. Phrase the question so the answer distinguishes the compatible monitor options. Do not recommend a product until this is clarified, and do not create or modify any quote, product, contact, or follow-up record.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "products_search",
+    "sales_email.gmail_reply_to_email"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "products_search",
+    "sales_email.gmail_reply_to_email",
+    "contacts_search"
+  ],
+  "difficulty": "easy"
+}

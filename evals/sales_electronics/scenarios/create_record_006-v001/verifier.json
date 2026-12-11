@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "sunrise_quote_created",
+        "sql": "SELECT CASE WHEN (SELECT count(*) FROM after_rows q WHERE q.entity='quotes' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='quotes' AND b.id=q.id))=1 AND EXISTS (SELECT 1 FROM after_rows q JOIN before_rows p ON p.entity='products' AND p.id=json_extract(q.data,'$.product') JOIN before_rows c ON c.entity='contacts' AND c.id=json_extract(q.data,'$.buyer') JOIN before_rows e ON e.entity='employees' AND e.id=json_extract(q.data,'$.sales_rep') WHERE q.entity='quotes' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='quotes' AND b.id=q.id) AND json_extract(p.data,'$.model_name')='MeetCam HD' AND json_extract(p.data,'$.standard_unit_price_usd')=json_extract(q.data,'$.approved_unit_price_usd') AND json_extract(c.data,'$.name')='Chloe Hall' AND json_extract(e.data,'$.name')='Jordan Lee' AND json_extract(q.data,'$.requested_quantity')=8 AND json_extract(q.data,'$.required_delivery_date')='2025-04-25' AND json_extract(q.data,'$.expiry_date')='2025-04-15' AND json_extract(q.data,'$.stage')='draft') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "quotes",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

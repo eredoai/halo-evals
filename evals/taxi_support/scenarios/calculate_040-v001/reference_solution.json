@@ -1,0 +1,86 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "category": "fare_dispute",
+          "status": "open"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              1,
+              "rider_id"
+            ]
+          },
+          "receipt_reference": "LR-5012"
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "category": "fare_dispute",
+          "status": "open"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              1,
+              "rider_id"
+            ]
+          },
+          "receipt_reference": "LR-5012",
+          "trip_status": "canceled"
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The itemized fare is 31.25 USD (8.50 base + 15.75 metered + 3.00 tolls + 4.00 tip). The captured charge is 35.25 USD, so the signed unexplained difference is +4.00 USD. The captured charge is higher than the itemized total.",
+  "wrong_answer": "The itemized fare is 31.25 USD and the captured charge is 35.25 USD, so the unexplained difference is 35.25 USD; the captured charge is higher."
+}

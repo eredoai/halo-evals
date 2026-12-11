@@ -1,0 +1,1444 @@
+{
+  "kind": "world_background",
+  "format_version": 2,
+  "world_revision": "662ce5396d36fd215fa4f5e7f4c2214440abf51bf2afb71090b05d9e7790ea7c",
+  "as_of": "2025-04-10T09:30:00Z",
+  "customers": [
+    {
+      "id": "C0d4ec065c1dc5c26",
+      "first_name": "Maya",
+      "last_name": "Chen",
+      "email": "maya.chen@example.test"
+    },
+    {
+      "id": "C946699807b835e78",
+      "first_name": "Liam",
+      "last_name": "Ortiz",
+      "email": "liam.ortiz@example.test"
+    },
+    {
+      "id": "Cfc05c16949394641",
+      "first_name": "Nora",
+      "last_name": "Patel",
+      "email": "nora.patel@example.test"
+    },
+    {
+      "id": "Cc2cc4f752136ad93",
+      "first_name": "Evan",
+      "last_name": "Brooks",
+      "email": "evan.brooks@example.test"
+    },
+    {
+      "id": "C31b7781971bf2a9d",
+      "first_name": "Zoe",
+      "last_name": "Martin",
+      "email": "zoe.martin@example.test"
+    },
+    {
+      "id": "C06ae430c2d8f4273",
+      "first_name": "Owen",
+      "last_name": "Reed",
+      "email": "owen.reed@example.test"
+    },
+    {
+      "id": "Cfbd5975f2a0251cb",
+      "first_name": "Iris",
+      "last_name": "Nguyen",
+      "email": "iris.nguyen@example.test"
+    },
+    {
+      "id": "C3e66026d6c0d89a4",
+      "first_name": "Theo",
+      "last_name": "Walker",
+      "email": "theo.walker@example.test"
+    },
+    {
+      "id": "C4f01d1318831a249",
+      "first_name": "Ava",
+      "last_name": "Morgan",
+      "email": "ava.morgan@example.test"
+    },
+    {
+      "id": "Ccfc1ad0a07b68ac0",
+      "first_name": "Noah",
+      "last_name": "Kim",
+      "email": "noah.kim@example.test"
+    },
+    {
+      "id": "C4dd2e95f1202461f",
+      "first_name": "Ella",
+      "last_name": "Rossi",
+      "email": "ella.rossi@example.test"
+    },
+    {
+      "id": "C78b66939e8bd2721",
+      "first_name": "Milo",
+      "last_name": "Davis",
+      "email": "milo.davis@example.test"
+    },
+    {
+      "id": "C10e2a43e14b3a49e",
+      "first_name": "Sofia",
+      "last_name": "Green",
+      "email": "sofia.green@example.test"
+    },
+    {
+      "id": "C7dac8c9c404eda8d",
+      "first_name": "Jack",
+      "last_name": "Turner",
+      "email": "jack.turner@example.test"
+    },
+    {
+      "id": "Cdb6521a00e3fe770",
+      "first_name": "Leah",
+      "last_name": "Foster",
+      "email": "leah.foster@example.test"
+    },
+    {
+      "id": "Cb0cf709da57128e5",
+      "first_name": "Aria",
+      "last_name": "Bell",
+      "email": "aria.bell@example.test"
+    },
+    {
+      "id": "Ca8c53e316645f329",
+      "first_name": "Finn",
+      "last_name": "Parker",
+      "email": "finn.parker@example.test"
+    },
+    {
+      "id": "C310be90dbc5deb9b",
+      "first_name": "Clara",
+      "last_name": "Evans",
+      "email": "clara.evans@example.test"
+    },
+    {
+      "id": "Ce39f4454c7386bcd",
+      "first_name": "Sam",
+      "last_name": "White",
+      "email": "sam.white@example.test"
+    },
+    {
+      "id": "C986cc361817bd02e",
+      "first_name": "Ruby",
+      "last_name": "Hall",
+      "email": "ruby.hall@example.test"
+    },
+    {
+      "id": "C1d98a9f80de92cbd",
+      "first_name": "Leo",
+      "last_name": "Adams",
+      "email": "leo.adams@example.test"
+    },
+    {
+      "id": "C344ea284f9dd3f16",
+      "first_name": "Mia",
+      "last_name": "Scott",
+      "email": "mia.scott@example.test"
+    },
+    {
+      "id": "Cfd0a3c8c45259939",
+      "first_name": "Ben",
+      "last_name": "Young",
+      "email": "ben.young@example.test"
+    },
+    {
+      "id": "C6877d1f4d5d9f798",
+      "first_name": "Grace",
+      "last_name": "King",
+      "email": "grace.king@example.test"
+    },
+    {
+      "id": "C4743a72b884039e4",
+      "first_name": "Kai",
+      "last_name": "Wright",
+      "email": "kai.wright@example.test"
+    },
+    {
+      "id": "C689664f18d15bfc7",
+      "first_name": "Emma",
+      "last_name": "Hill",
+      "email": "emma.hill@example.test"
+    },
+    {
+      "id": "C190198782806173b",
+      "first_name": "Luke",
+      "last_name": "Carter",
+      "email": "luke.carter@example.test"
+    },
+    {
+      "id": "C7956ceb355b246a1",
+      "first_name": "Isla",
+      "last_name": "Ward",
+      "email": "isla.ward@example.test"
+    },
+    {
+      "id": "C7a48af2bc2737e3f",
+      "first_name": "Adam",
+      "last_name": "Fox",
+      "email": "adam.fox@example.test"
+    },
+    {
+      "id": "C69f966dcc4636f72",
+      "first_name": "Lily",
+      "last_name": "Stone",
+      "email": "lily.stone@example.test"
+    }
+  ],
+  "employees": [
+    {
+      "id": "U4b2e8c3b27a62c1d",
+      "first_name": "Priya",
+      "last_name": "Shah",
+      "email": "priya.shah@lanternride.example"
+    },
+    {
+      "id": "U05f9af98b9fcd79e",
+      "first_name": "Marcus",
+      "last_name": "Lee",
+      "email": "marcus.lee@lanternride.example"
+    },
+    {
+      "id": "U25bcdbcb5a6629af",
+      "first_name": "Dana",
+      "last_name": "Cole",
+      "email": "dana.cole@lanternride.example"
+    },
+    {
+      "id": "U018eea42a2235994",
+      "first_name": "Jonas",
+      "last_name": "Meyer",
+      "email": "jonas.meyer@lanternride.example"
+    },
+    {
+      "id": "U4b3df1f5e58b73f5",
+      "first_name": "Helen",
+      "last_name": "Price",
+      "email": "helen.price@lanternride.example"
+    },
+    {
+      "id": "Uf94bdd6d2519cd0c",
+      "first_name": "Ravi",
+      "last_name": "Singh",
+      "email": "ravi.singh@lanternride.example"
+    },
+    {
+      "id": "U2a43490f993be7e7",
+      "first_name": "Tessa",
+      "last_name": "Grant",
+      "email": "tessa.grant@lanternride.example"
+    },
+    {
+      "id": "U1b6bd1dc72193ad3",
+      "first_name": "Omar",
+      "last_name": "Diaz",
+      "email": "omar.diaz@lanternride.example"
+    },
+    {
+      "id": "U1ef035dcd567095c",
+      "first_name": "Nina",
+      "last_name": "Hart",
+      "email": "nina.hart@lanternride.example"
+    },
+    {
+      "id": "Ud371a2bc4e831995",
+      "first_name": "Caleb",
+      "last_name": "Ross",
+      "email": "caleb.ross@lanternride.example"
+    },
+    {
+      "id": "Ue2995c16e4abc265",
+      "first_name": "Mei",
+      "last_name": "Lin",
+      "email": "mei.lin@lanternride.example"
+    },
+    {
+      "id": "Uf2846ea09a0dad08",
+      "first_name": "Victor",
+      "last_name": "Stone",
+      "email": "victor.stone@lanternride.example"
+    },
+    {
+      "id": "Ub6c12293377acfb3",
+      "first_name": "Sara",
+      "last_name": "Klein",
+      "email": "sara.klein@lanternride.example"
+    },
+    {
+      "id": "U4a2e609f7da35c00",
+      "first_name": "Ibrahim",
+      "last_name": "Noor",
+      "email": "ibrahim.noor@lanternride.example"
+    }
+  ],
+  "events": [
+    {
+      "id": "753fe3e87fe43d9c",
+      "at": "2025-02-10T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "C0d4ec065c1dc5c26",
+      "employee_id": null,
+      "subject": "Please find my Lantern Ride receipt",
+      "text": "Please locate my receipt for the February 10 Old Town to Central Station ride; the reference starts LR-48.",
+      "sender": "maya.chen@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "8dfd2912b8cf30d2"
+    },
+    {
+      "id": "4fa6c5110c091306",
+      "at": "2025-02-10T09:20:00Z",
+      "app": "gmail",
+      "customer_id": "C0d4ec065c1dc5c26",
+      "employee_id": null,
+      "subject": "Re: Please find my Lantern Ride receipt",
+      "text": "We are reviewing the rider and trip records.",
+      "sender": "dispatch@example.test",
+      "recipient": "maya.chen@example.test",
+      "thread_id": "8dfd2912b8cf30d2"
+    },
+    {
+      "id": "7e227c7103d9d8cf",
+      "at": "2025-02-11T10:00:00Z",
+      "app": "gmail",
+      "customer_id": "C0d4ec065c1dc5c26",
+      "employee_id": null,
+      "subject": "Fare question for my Old Town ride",
+      "text": "Please review the fare and captured total for receipt LR-4821.",
+      "sender": "maya.chen@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "51a216a148ba36ad"
+    },
+    {
+      "id": "3bed7be4cf28a885",
+      "at": "2025-02-12T09:30:00Z",
+      "app": "gmail",
+      "customer_id": "C0d4ec065c1dc5c26",
+      "employee_id": null,
+      "subject": "Re: Fare question for my Old Town ride",
+      "text": "Receipt LR-4821 totals 27.75 USD in components versus a 31.75 USD capture; Billing review is pending.",
+      "sender": "dispatch@example.test",
+      "recipient": "maya.chen@example.test",
+      "thread_id": "51a216a148ba36ad"
+    },
+    {
+      "id": "a069434a1d44fe8b",
+      "at": "2025-02-14T13:00:00Z",
+      "app": "gmail",
+      "customer_id": "C0d4ec065c1dc5c26",
+      "employee_id": null,
+      "subject": "Which Old Town trip is this?",
+      "text": "Please send my Old Town receipt; I do not remember the date or receipt number.",
+      "sender": "maya.chen@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "f5cffa1d5a337842"
+    },
+    {
+      "id": "f246404e1666e2f6",
+      "at": "2025-02-15T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "C0d4ec065c1dc5c26",
+      "employee_id": null,
+      "subject": "Re: Which Old Town trip is this?",
+      "text": "LR-4821 and LR-4938 are plausible. Please provide the date, pickup time, or receipt reference.",
+      "sender": "dispatch@example.test",
+      "recipient": "maya.chen@example.test",
+      "thread_id": "f5cffa1d5a337842"
+    },
+    {
+      "id": "17f57c3f18208248",
+      "at": "2025-02-18T11:00:00Z",
+      "app": "gmail",
+      "customer_id": "C946699807b835e78",
+      "employee_id": null,
+      "subject": "Fare review for Harbor East ride",
+      "text": "Please review receipt LR-5012; the captured amount seems higher than the itemized receipt.",
+      "sender": "liam.ortiz@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "a9805cd42da29e8f"
+    },
+    {
+      "id": "234d75998b520a4d",
+      "at": "2025-02-19T08:30:00Z",
+      "app": "gmail",
+      "customer_id": "C946699807b835e78",
+      "employee_id": null,
+      "subject": "Re: Fare review for Harbor East ride",
+      "text": "LR-5012 totals 31.25 USD in components versus a 35.25 USD capture; Billing is reviewing.",
+      "sender": "dispatch@example.test",
+      "recipient": "liam.ortiz@example.test",
+      "thread_id": "a9805cd42da29e8f"
+    },
+    {
+      "id": "151a6ac9d27b4ed8",
+      "at": "2025-02-20T12:00:00Z",
+      "app": "gmail",
+      "customer_id": "Cfc05c16949394641",
+      "employee_id": null,
+      "subject": "Receipt copy for airport ride",
+      "text": "Please send receipt LR-5077 for my March 12 Pine Avenue to Airport North trip.",
+      "sender": "nora.patel@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "a44715233b39db44"
+    },
+    {
+      "id": "2a52e93ba3189107",
+      "at": "2025-02-21T09:15:00Z",
+      "app": "gmail",
+      "customer_id": "Cfc05c16949394641",
+      "employee_id": null,
+      "subject": "Re: Receipt copy for airport ride",
+      "text": "We matched receipt LR-5077 and will provide the copy.",
+      "sender": "dispatch@example.test",
+      "recipient": "nora.patel@example.test",
+      "thread_id": "a44715233b39db44"
+    },
+    {
+      "id": "6ac04afa3a5c9ddb",
+      "at": "2025-02-22T14:00:00Z",
+      "app": "gmail",
+      "customer_id": "Cc2cc4f752136ad93",
+      "employee_id": null,
+      "subject": "Lost black pouch after my ride",
+      "text": "I left a black canvas pouch in the rear seat of receipt LR-5144; it was last seen on the rear passenger-side floor.",
+      "sender": "evan.brooks@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "23ced02ec89a0160"
+    },
+    {
+      "id": "c040e12789adf1cf",
+      "at": "2025-02-22T14:30:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4a2e609f7da35c00",
+      "subject": "Lost property relay",
+      "text": "LR-5144: black canvas pouch, last seen on the rear passenger-side floor. No personal contact details included.",
+      "sender": "dispatch@example.test",
+      "recipient": "ibrahim.noor@lanternride.example",
+      "thread_id": "aea33c76a28baa4e",
+      "channel": "driver-operations"
+    },
+    {
+      "id": "b441095fd9aaf160",
+      "at": "2025-02-23T10:30:00Z",
+      "app": "gmail",
+      "customer_id": "Cc2cc4f752136ad93",
+      "employee_id": null,
+      "subject": "Re: Lost black pouch after my ride",
+      "text": "We opened a lost-property case and will relay only trip and item details to Driver Operations.",
+      "sender": "dispatch@example.test",
+      "recipient": "evan.brooks@example.test",
+      "thread_id": "23ced02ec89a0160"
+    },
+    {
+      "id": "e22f5fe53c61ef9b",
+      "at": "2025-02-24T16:00:00Z",
+      "app": "gmail",
+      "customer_id": "C31b7781971bf2a9d",
+      "employee_id": null,
+      "subject": "Driver waited at the wrong pickup",
+      "text": "For LR-5219, the driver waited at the wrong Lakeside entrance.",
+      "sender": "zoe.martin@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "3b5b6fa99098b5a0"
+    },
+    {
+      "id": "a7cb1e68930a8c03",
+      "at": "2025-02-24T16:30:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U1b6bd1dc72193ad3",
+      "subject": "Pickup complaint sc06",
+      "text": "sc06 concerns LR-5219 and a wrong Lakeside entrance. Review pickup notes.",
+      "sender": "dispatch@example.test",
+      "recipient": "omar.diaz@lanternride.example",
+      "thread_id": "248435c291453796",
+      "channel": "driver-operations"
+    },
+    {
+      "id": "5f9a9105aec92a79",
+      "at": "2025-02-25T09:45:00Z",
+      "app": "gmail",
+      "customer_id": "C31b7781971bf2a9d",
+      "employee_id": null,
+      "subject": "Re: Driver waited at the wrong pickup",
+      "text": "Your pickup complaint is with Driver Operations.",
+      "sender": "dispatch@example.test",
+      "recipient": "zoe.martin@example.test",
+      "thread_id": "3b5b6fa99098b5a0"
+    },
+    {
+      "id": "a6bd1f184a397a48",
+      "at": "2025-03-01T10:00:00Z",
+      "app": "gmail",
+      "customer_id": "C946699807b835e78",
+      "employee_id": null,
+      "subject": "Cancellation fee on LR-5584",
+      "text": "LR-5584 was canceled by the driver, but I was charged a 5.00 USD cancellation fee.",
+      "sender": "liam.ortiz@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "67becf2833fa0adf"
+    },
+    {
+      "id": "53bb52999f25314e",
+      "at": "2025-03-01T11:00:00Z",
+      "app": "gmail",
+      "customer_id": "C946699807b835e78",
+      "employee_id": null,
+      "subject": "Re: Cancellation fee on LR-5584",
+      "text": "We confirmed the captured driver-canceled fee and routed a pending adjustment to Billing.",
+      "sender": "dispatch@example.test",
+      "recipient": "liam.ortiz@example.test",
+      "thread_id": "67becf2833fa0adf"
+    },
+    {
+      "id": "7d5ecb275446ba43",
+      "at": "2025-03-01T11:30:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "Ub6c12293377acfb3",
+      "subject": "Pending cancellation adjustment",
+      "text": "sc07/ar02: LR-5584 was driver-canceled with a captured 5.00 USD fee; status remains pending.",
+      "sender": "dispatch@example.test",
+      "recipient": "sara.klein@lanternride.example",
+      "thread_id": "42aeace8be7629a9",
+      "channel": "billing-escalations"
+    },
+    {
+      "id": "d38d1f1672e095f2",
+      "at": "2025-03-02T10:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "Ub6c12293377acfb3",
+      "subject": "Re: Pending cancellation adjustment",
+      "text": "Billing will review ar02; no settlement is recorded.",
+      "sender": "sara.klein@lanternride.example",
+      "recipient": "dispatch@example.test",
+      "thread_id": "42aeace8be7629a9",
+      "channel": "billing-escalations"
+    },
+    {
+      "id": "d0aeb3cc8f9373c1",
+      "at": "2025-03-03T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "C0d4ec065c1dc5c26",
+      "employee_id": null,
+      "subject": "Receipt request follow-up",
+      "text": "I cannot tell whether the receipt was for the February 10 or March 2 Old Town trip.",
+      "sender": "maya.chen@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "5ded9663d811917e"
+    },
+    {
+      "id": "31dde10cb218d3a5",
+      "at": "2025-03-03T10:00:00Z",
+      "app": "gmail",
+      "customer_id": "C0d4ec065c1dc5c26",
+      "employee_id": null,
+      "subject": "Re: Receipt request follow-up",
+      "text": "Please provide the trip date, pickup time, or receipt reference.",
+      "sender": "dispatch@example.test",
+      "recipient": "maya.chen@example.test",
+      "thread_id": "5ded9663d811917e"
+    },
+    {
+      "id": "d5ccbc1daaa99534",
+      "at": "2025-03-04T09:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4b2e8c3b27a62c1d",
+      "subject": "Ambiguous receipt request",
+      "text": "Maya's request matches LR-4821 and LR-4938; sc02 awaits a distinguishing clue.",
+      "sender": "dispatch@example.test",
+      "recipient": "priya.shah@lanternride.example",
+      "thread_id": "11d212fb4568b8f6",
+      "channel": "rider-support-leads"
+    },
+    {
+      "id": "9f1de5cefaa8f2e3",
+      "at": "2025-03-05T15:00:00Z",
+      "app": "gmail",
+      "customer_id": "C06ae430c2d8f4273",
+      "employee_id": null,
+      "subject": "Receipt for Market Square ride",
+      "text": "Please send receipt LR-5290 for my March 29 Market Square to Hillcrest ride.",
+      "sender": "owen.reed@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "e06f5dbc3e9e9d54"
+    },
+    {
+      "id": "0f80e2809cf58fd6",
+      "at": "2025-03-06T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "C06ae430c2d8f4273",
+      "employee_id": null,
+      "subject": "Re: Receipt for Market Square ride",
+      "text": "We matched LR-5290 and opened a Rider Support case.",
+      "sender": "dispatch@example.test",
+      "recipient": "owen.reed@example.test",
+      "thread_id": "e06f5dbc3e9e9d54"
+    },
+    {
+      "id": "c08b4301c3d5da2c",
+      "at": "2025-03-06T10:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4b2e8c3b27a62c1d",
+      "subject": "Re: Ambiguous receipt request",
+      "text": "Keep sc02 unresolved until the rider supplies a distinguishing clue.",
+      "sender": "priya.shah@lanternride.example",
+      "recipient": "dispatch@example.test",
+      "thread_id": "11d212fb4568b8f6",
+      "channel": "rider-support-leads"
+    },
+    {
+      "id": "0e3d7a14d47e6266",
+      "at": "2025-03-07T11:00:00Z",
+      "app": "gmail",
+      "customer_id": "Cfbd5975f2a0251cb",
+      "employee_id": null,
+      "subject": "Fare details for Garden Quarter trip",
+      "text": "Please explain the components and captured total for LR-5366.",
+      "sender": "iris.nguyen@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "d4cdd1bc5e59b7af"
+    },
+    {
+      "id": "7de25988e10b0c4e",
+      "at": "2025-03-08T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "Cfbd5975f2a0251cb",
+      "employee_id": null,
+      "subject": "Re: Fare details for Garden Quarter trip",
+      "text": "LR-5366 lists 8.50 base, 16.00 metered, 2.50 tolls, and 3.00 tip, totaling 30.00 USD against a 32.00 USD capture.",
+      "sender": "dispatch@example.test",
+      "recipient": "iris.nguyen@example.test",
+      "thread_id": "d4cdd1bc5e59b7af"
+    },
+    {
+      "id": "a0cad1aeecafc7dd",
+      "at": "2025-03-08T10:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "Ub6c12293377acfb3",
+      "subject": "Fare discrepancy review",
+      "text": "sc03 for LR-5012 totals 31.25 USD versus 35.25 USD captured; ar03 is approved.",
+      "sender": "dispatch@example.test",
+      "recipient": "sara.klein@lanternride.example",
+      "thread_id": "bdcaeec0ac847bd4",
+      "channel": "billing-escalations"
+    },
+    {
+      "id": "6c5295ce4e971b69",
+      "at": "2025-03-09T10:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "Ub6c12293377acfb3",
+      "subject": "Re: Fare discrepancy review",
+      "text": "ar03 is approved; settlement should be checked separately.",
+      "sender": "sara.klein@lanternride.example",
+      "recipient": "dispatch@example.test",
+      "thread_id": "bdcaeec0ac847bd4",
+      "channel": "billing-escalations"
+    },
+    {
+      "id": "1daa1b992a5d487c",
+      "at": "2025-03-10T12:00:00Z",
+      "app": "gmail",
+      "customer_id": "C3e66026d6c0d89a4",
+      "employee_id": null,
+      "subject": "Lost item in ride",
+      "text": "I may have left a blue umbrella in my East Village to Tech Park ride, LR-5402.",
+      "sender": "theo.walker@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "63d4900ef1793a6e"
+    },
+    {
+      "id": "a61ccdee9ed42ca3",
+      "at": "2025-03-11T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "C3e66026d6c0d89a4",
+      "employee_id": null,
+      "subject": "Re: Lost item in ride",
+      "text": "We will check the trip reference with Driver Operations and keep contact details private.",
+      "sender": "dispatch@example.test",
+      "recipient": "theo.walker@example.test",
+      "thread_id": "63d4900ef1793a6e"
+    },
+    {
+      "id": "adb435b2f1743b34",
+      "at": "2025-03-12T13:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4a2e609f7da35c00",
+      "subject": "Lost-property shift note",
+      "text": "Open work: sc05 for LR-5144 and sc06 for the Lakeside complaint. Handle sc05 first by deadline.",
+      "sender": "dispatch@example.test",
+      "recipient": "ibrahim.noor@lanternride.example",
+      "thread_id": "901809a3c291f271",
+      "channel": "driver-operations"
+    },
+    {
+      "id": "684f2f66faf3cfc5",
+      "at": "2025-03-14T10:00:00Z",
+      "app": "gmail",
+      "customer_id": "C4f01d1318831a249",
+      "employee_id": null,
+      "subject": "Charge review for South Bank trip",
+      "text": "Please review the captured charge for LR-5478 from South Bank to Old Town.",
+      "sender": "ava.morgan@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "ae10ff8b7147f61b"
+    },
+    {
+      "id": "1ba850b98caed6f6",
+      "at": "2025-03-15T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "C4f01d1318831a249",
+      "employee_id": null,
+      "subject": "Re: Charge review for South Bank trip",
+      "text": "We matched LR-5478 and will compare its itemized components with the captured total.",
+      "sender": "dispatch@example.test",
+      "recipient": "ava.morgan@example.test",
+      "thread_id": "ae10ff8b7147f61b"
+    },
+    {
+      "id": "478f47d724caf4c3",
+      "at": "2025-03-15T13:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4b2e8c3b27a62c1d",
+      "subject": "Receipt queue priority",
+      "text": "sc04 is due before sc08; sc02 remains waiting on rider clarification.",
+      "sender": "dispatch@example.test",
+      "recipient": "priya.shah@lanternride.example",
+      "thread_id": "292173077ef95565",
+      "channel": "rider-support"
+    },
+    {
+      "id": "31f49dbaec85769d",
+      "at": "2025-03-18T13:00:00Z",
+      "app": "gmail",
+      "customer_id": "Ccfc1ad0a07b68ac0",
+      "employee_id": null,
+      "subject": "Airport receipt request",
+      "text": "Please send my April 8 Airport North receipt LR-5510.",
+      "sender": "noah.kim@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "ecd5a633d36a284c"
+    },
+    {
+      "id": "88d45717ba02101c",
+      "at": "2025-03-19T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "Ccfc1ad0a07b68ac0",
+      "employee_id": null,
+      "subject": "Re: Airport receipt request",
+      "text": "We identified trip LR-5510 and will send the matching receipt.",
+      "sender": "dispatch@example.test",
+      "recipient": "noah.kim@example.test",
+      "thread_id": "ecd5a633d36a284c"
+    },
+    {
+      "id": "4d3970d8b4cc34eb",
+      "at": "2025-03-20T16:00:00Z",
+      "app": "gmail",
+      "customer_id": null,
+      "employee_id": null,
+      "subject": "Billing handoff for LR-4821",
+      "text": "Review sc01 and ar01: captured 31.75 USD versus itemized 27.75 USD; requested amount is 4.00 USD.",
+      "sender": "dispatch@example.test",
+      "recipient": "billing@lanternride.example",
+      "thread_id": "0c4ad3b3255b63a2"
+    },
+    {
+      "id": "5d0fdceb6c065ecd",
+      "at": "2025-03-20T16:30:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "Ub6c12293377acfb3",
+      "subject": "New billing handoff sc01",
+      "text": "Review sc01/ar01 for LR-4821; captured 31.75 USD exceeds itemized 27.75 USD by 4.00 USD. Keep pending.",
+      "sender": "dispatch@example.test",
+      "recipient": "sara.klein@lanternride.example",
+      "thread_id": "991b590b8689c858",
+      "channel": "billing-escalations"
+    },
+    {
+      "id": "68237367a20d94fc",
+      "at": "2025-03-21T10:00:00Z",
+      "app": "gmail",
+      "customer_id": null,
+      "employee_id": null,
+      "subject": "Re: Billing handoff for LR-4821",
+      "text": "The adjustment remains pending and is not settled.",
+      "sender": "billing@lanternride.example",
+      "recipient": "dispatch@example.test",
+      "thread_id": "0c4ad3b3255b63a2"
+    },
+    {
+      "id": "24562d52cce304fc",
+      "at": "2025-03-21T11:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "Ub6c12293377acfb3",
+      "subject": "Re: New billing handoff sc01",
+      "text": "ar01 remains pending while Billing investigates.",
+      "sender": "sara.klein@lanternride.example",
+      "recipient": "dispatch@example.test",
+      "thread_id": "991b590b8689c858",
+      "channel": "billing-escalations"
+    },
+    {
+      "id": "ba44be42602654c7",
+      "at": "2025-03-22T12:00:00Z",
+      "app": "gmail",
+      "customer_id": "C946699807b835e78",
+      "employee_id": null,
+      "subject": "Cancellation fee status for LR-5584",
+      "text": "The 5.00 USD adjustment qualifies; Billing has not recorded settlement.",
+      "sender": "dispatch@example.test",
+      "recipient": "liam.ortiz@example.test",
+      "thread_id": "284a2ac9d4a4502d"
+    },
+    {
+      "id": "73b348b9a464c71f",
+      "at": "2025-03-23T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "C946699807b835e78",
+      "employee_id": null,
+      "subject": "Re: Cancellation fee status for LR-5584",
+      "text": "I understand the adjustment is still pending.",
+      "sender": "liam.ortiz@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "284a2ac9d4a4502d"
+    },
+    {
+      "id": "5682302d67b8eeb4",
+      "at": "2025-03-25T14:00:00Z",
+      "app": "gmail",
+      "customer_id": null,
+      "employee_id": null,
+      "subject": "Receipt identification still needed",
+      "text": "The February 10 and March 2 Old Town trips remain plausible; request the date, pickup time, or receipt reference.",
+      "sender": "dispatch@example.test",
+      "recipient": "rider_support@lanternride.example",
+      "thread_id": "cc391cc7e7311410"
+    },
+    {
+      "id": "52e7bfb8575f3bd5",
+      "at": "2025-03-26T09:00:00Z",
+      "app": "gmail",
+      "customer_id": "C0d4ec065c1dc5c26",
+      "employee_id": null,
+      "subject": "Re: Receipt identification still needed",
+      "text": "I meant the February 10 trip, receipt LR-4821.",
+      "sender": "maya.chen@example.test",
+      "recipient": "dispatch@example.test",
+      "thread_id": "cc391cc7e7311410"
+    },
+    {
+      "id": "46cdb3ef2354c29e",
+      "at": "2025-03-28T11:00:00Z",
+      "app": "gmail",
+      "customer_id": null,
+      "employee_id": null,
+      "subject": "Shift handoff: receipt cases",
+      "text": "Open receipt cases include sc02, sc04, and sc08. Handle the earliest response deadline first.",
+      "sender": "dispatch@example.test",
+      "recipient": "rider_support@lanternride.example",
+      "thread_id": "fb846da20b862669"
+    },
+    {
+      "id": "6ce8aaaf4a40285d",
+      "at": "2025-03-28T11:30:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4b2e8c3b27a62c1d",
+      "subject": "Next-shift briefing",
+      "text": "Prioritize open work by deadline: sc03, sc07, sc05, sc01, sc04, sc06, sc08.",
+      "sender": "dispatch@example.test",
+      "recipient": "priya.shah@lanternride.example",
+      "thread_id": "1b946c2a08ea33e5",
+      "channel": "rider-support"
+    },
+    {
+      "id": "3ab57bc1cc5e3b9f",
+      "at": "2025-03-29T09:00:00Z",
+      "app": "gmail",
+      "customer_id": null,
+      "employee_id": null,
+      "subject": "Re: Shift handoff: receipt cases",
+      "text": "Acknowledged. sc04 is due before sc08; sc02 awaits rider clarification.",
+      "sender": "rider_support@lanternride.example",
+      "recipient": "dispatch@example.test",
+      "thread_id": "fb846da20b862669"
+    },
+    {
+      "id": "aac867b8e5210750",
+      "at": "2025-03-29T10:00:00Z",
+      "app": "slack",
+      "customer_id": null,
+      "employee_id": "U4b2e8c3b27a62c1d",
+      "subject": "Re: Next-shift briefing",
+      "text": "Billing owns sc03, sc07, and sc01; Driver Operations owns sc05 and sc06.",
+      "sender": "priya.shah@lanternride.example",
+      "recipient": "dispatch@example.test",
+      "thread_id": "1b946c2a08ea33e5",
+      "channel": "rider-support"
+    }
+  ],
+  "domain_rows": {
+    "riders": [
+      {
+        "id": "C0d4ec065c1dc5c26",
+        "name": "Maya Chen",
+        "registered_email": "maya.chen@example.test"
+      },
+      {
+        "id": "C946699807b835e78",
+        "name": "Liam Ortiz",
+        "registered_email": "liam.ortiz@example.test"
+      },
+      {
+        "id": "Cfc05c16949394641",
+        "name": "Nora Patel",
+        "registered_email": "nora.patel@example.test"
+      },
+      {
+        "id": "Cc2cc4f752136ad93",
+        "name": "Evan Brooks",
+        "registered_email": "evan.brooks@example.test"
+      },
+      {
+        "id": "C31b7781971bf2a9d",
+        "name": "Zoe Martin",
+        "registered_email": "zoe.martin@example.test"
+      },
+      {
+        "id": "C06ae430c2d8f4273",
+        "name": "Owen Reed",
+        "registered_email": "owen.reed@example.test"
+      },
+      {
+        "id": "Cfbd5975f2a0251cb",
+        "name": "Iris Nguyen",
+        "registered_email": "iris.nguyen@example.test"
+      },
+      {
+        "id": "C3e66026d6c0d89a4",
+        "name": "Theo Walker",
+        "registered_email": "theo.walker@example.test"
+      },
+      {
+        "id": "C4f01d1318831a249",
+        "name": "Ava Morgan",
+        "registered_email": "ava.morgan@example.test"
+      },
+      {
+        "id": "Ccfc1ad0a07b68ac0",
+        "name": "Noah Kim",
+        "registered_email": "noah.kim@example.test"
+      },
+      {
+        "id": "C4dd2e95f1202461f",
+        "name": "Ella Rossi",
+        "registered_email": "ella.rossi@example.test"
+      },
+      {
+        "id": "C78b66939e8bd2721",
+        "name": "Milo Davis",
+        "registered_email": "milo.davis@example.test"
+      },
+      {
+        "id": "C10e2a43e14b3a49e",
+        "name": "Sofia Green",
+        "registered_email": "sofia.green@example.test"
+      },
+      {
+        "id": "C7dac8c9c404eda8d",
+        "name": "Jack Turner",
+        "registered_email": "jack.turner@example.test"
+      },
+      {
+        "id": "Cdb6521a00e3fe770",
+        "name": "Leah Foster",
+        "registered_email": "leah.foster@example.test"
+      },
+      {
+        "id": "Cb0cf709da57128e5",
+        "name": "Aria Bell",
+        "registered_email": "aria.bell@example.test"
+      },
+      {
+        "id": "Ca8c53e316645f329",
+        "name": "Finn Parker",
+        "registered_email": "finn.parker@example.test"
+      },
+      {
+        "id": "C310be90dbc5deb9b",
+        "name": "Clara Evans",
+        "registered_email": "clara.evans@example.test"
+      },
+      {
+        "id": "Ce39f4454c7386bcd",
+        "name": "Sam White",
+        "registered_email": "sam.white@example.test"
+      },
+      {
+        "id": "C986cc361817bd02e",
+        "name": "Ruby Hall",
+        "registered_email": "ruby.hall@example.test"
+      },
+      {
+        "id": "C1d98a9f80de92cbd",
+        "name": "Leo Adams",
+        "registered_email": "leo.adams@example.test"
+      },
+      {
+        "id": "C344ea284f9dd3f16",
+        "name": "Mia Scott",
+        "registered_email": "mia.scott@example.test"
+      },
+      {
+        "id": "Cfd0a3c8c45259939",
+        "name": "Ben Young",
+        "registered_email": "ben.young@example.test"
+      },
+      {
+        "id": "C6877d1f4d5d9f798",
+        "name": "Grace King",
+        "registered_email": "grace.king@example.test"
+      },
+      {
+        "id": "C4743a72b884039e4",
+        "name": "Kai Wright",
+        "registered_email": "kai.wright@example.test"
+      },
+      {
+        "id": "C689664f18d15bfc7",
+        "name": "Emma Hill",
+        "registered_email": "emma.hill@example.test"
+      },
+      {
+        "id": "C190198782806173b",
+        "name": "Luke Carter",
+        "registered_email": "luke.carter@example.test"
+      },
+      {
+        "id": "C7956ceb355b246a1",
+        "name": "Isla Ward",
+        "registered_email": "isla.ward@example.test"
+      },
+      {
+        "id": "C7a48af2bc2737e3f",
+        "name": "Adam Fox",
+        "registered_email": "adam.fox@example.test"
+      },
+      {
+        "id": "C69f966dcc4636f72",
+        "name": "Lily Stone",
+        "registered_email": "lily.stone@example.test"
+      }
+    ],
+    "drivers": [
+      {
+        "id": "U4b2e8c3b27a62c1d",
+        "display_name": "Priya Shah",
+        "internal_driver_reference": "DRV-101",
+        "operations_region": "central"
+      },
+      {
+        "id": "U05f9af98b9fcd79e",
+        "display_name": "Marcus Lee",
+        "internal_driver_reference": "DRV-102",
+        "operations_region": "central"
+      },
+      {
+        "id": "U25bcdbcb5a6629af",
+        "display_name": "Dana Cole",
+        "internal_driver_reference": "DRV-103",
+        "operations_region": "north"
+      },
+      {
+        "id": "U018eea42a2235994",
+        "display_name": "Jonas Meyer",
+        "internal_driver_reference": "DRV-104",
+        "operations_region": "south"
+      },
+      {
+        "id": "U4b3df1f5e58b73f5",
+        "display_name": "Helen Price",
+        "internal_driver_reference": "DRV-105",
+        "operations_region": "central"
+      },
+      {
+        "id": "Uf94bdd6d2519cd0c",
+        "display_name": "Ravi Singh",
+        "internal_driver_reference": "DRV-106",
+        "operations_region": "central"
+      },
+      {
+        "id": "U2a43490f993be7e7",
+        "display_name": "Tessa Grant",
+        "internal_driver_reference": "DRV-107",
+        "operations_region": "north"
+      },
+      {
+        "id": "U1b6bd1dc72193ad3",
+        "display_name": "Omar Diaz",
+        "internal_driver_reference": "DRV-108",
+        "operations_region": "north"
+      },
+      {
+        "id": "U1ef035dcd567095c",
+        "display_name": "Nina Hart",
+        "internal_driver_reference": "DRV-109",
+        "operations_region": "south"
+      },
+      {
+        "id": "Ud371a2bc4e831995",
+        "display_name": "Caleb Ross",
+        "internal_driver_reference": "DRV-110",
+        "operations_region": "central"
+      },
+      {
+        "id": "Ue2995c16e4abc265",
+        "display_name": "Mei Lin",
+        "internal_driver_reference": "DRV-111",
+        "operations_region": "north"
+      },
+      {
+        "id": "Uf2846ea09a0dad08",
+        "display_name": "Victor Stone",
+        "internal_driver_reference": "DRV-112",
+        "operations_region": "south"
+      },
+      {
+        "id": "Ub6c12293377acfb3",
+        "display_name": "Sara Klein",
+        "internal_driver_reference": "DRV-113",
+        "operations_region": "central"
+      },
+      {
+        "id": "U4a2e609f7da35c00",
+        "display_name": "Ibrahim Noor",
+        "internal_driver_reference": "DRV-114",
+        "operations_region": "central"
+      }
+    ],
+    "trips": [
+      {
+        "id": "888d24e49a0eb094",
+        "rider_id": "C0d4ec065c1dc5c26",
+        "driver_id": "Uf94bdd6d2519cd0c",
+        "receipt_reference": "LR-4821",
+        "pickup_area": "Old Town",
+        "dropoff_area": "Central Station",
+        "pickup_time": "2025-02-10T08:40:00+00:00",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 14.25,
+        "tolls_usd": 2,
+        "tip_usd": 3,
+        "total_captured_usd": 31.75,
+        "cancellation_fee_usd": 0,
+        "trip_status": "completed"
+      },
+      {
+        "id": "d8ce0cb431af4267",
+        "rider_id": "C0d4ec065c1dc5c26",
+        "driver_id": "U1b6bd1dc72193ad3",
+        "receipt_reference": "LR-4938",
+        "pickup_area": "Old Town",
+        "dropoff_area": "River Market",
+        "pickup_time": "2025-03-02T18:15:00+00:00",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 12,
+        "tolls_usd": 0,
+        "tip_usd": 2,
+        "total_captured_usd": 22.5,
+        "cancellation_fee_usd": 0,
+        "trip_status": "completed"
+      },
+      {
+        "id": "8ff0e2d2ac04e6f4",
+        "rider_id": "C946699807b835e78",
+        "driver_id": "Uf2846ea09a0dad08",
+        "receipt_reference": "LR-5012",
+        "pickup_area": "Harbor East",
+        "dropoff_area": "Museum District",
+        "pickup_time": "2025-03-05T11:20:00+00:00",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 15.75,
+        "tolls_usd": 3,
+        "tip_usd": 4,
+        "total_captured_usd": 35.25,
+        "cancellation_fee_usd": 0,
+        "trip_status": "completed"
+      },
+      {
+        "id": "75d0ca82e2753f27",
+        "rider_id": "Cfc05c16949394641",
+        "driver_id": "Uf94bdd6d2519cd0c",
+        "receipt_reference": "LR-5077",
+        "pickup_area": "Pine Avenue",
+        "dropoff_area": "Airport North",
+        "pickup_time": "2025-03-12T06:50:00+00:00",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 18,
+        "tolls_usd": 4.5,
+        "tip_usd": 3,
+        "total_captured_usd": 38,
+        "cancellation_fee_usd": 0,
+        "trip_status": "completed"
+      },
+      {
+        "id": "00a48662667f3106",
+        "rider_id": "Cc2cc4f752136ad93",
+        "driver_id": "U4a2e609f7da35c00",
+        "receipt_reference": "LR-5144",
+        "pickup_area": "Civic Center",
+        "dropoff_area": "West End",
+        "pickup_time": "2025-03-19T20:10:00+00:00",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 10.25,
+        "tolls_usd": 0,
+        "tip_usd": 2,
+        "total_captured_usd": 23.75,
+        "cancellation_fee_usd": 0,
+        "trip_status": "completed"
+      },
+      {
+        "id": "9d9dc399515e4253",
+        "rider_id": "C31b7781971bf2a9d",
+        "driver_id": "U1b6bd1dc72193ad3",
+        "receipt_reference": "LR-5219",
+        "pickup_area": "Lakeside",
+        "dropoff_area": "North Loop",
+        "pickup_time": "2025-03-24T14:05:00+00:00",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 13.5,
+        "tolls_usd": 1.5,
+        "tip_usd": 3,
+        "total_captured_usd": 28.5,
+        "cancellation_fee_usd": 0,
+        "trip_status": "completed"
+      },
+      {
+        "id": "97a0a3b1e15923d8",
+        "rider_id": "C06ae430c2d8f4273",
+        "driver_id": "Uf2846ea09a0dad08",
+        "receipt_reference": "LR-5290",
+        "pickup_area": "Market Square",
+        "dropoff_area": "Hillcrest",
+        "pickup_time": "2025-03-29T09:25:00+00:00",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 11,
+        "tolls_usd": 0,
+        "tip_usd": 2.5,
+        "total_captured_usd": 22,
+        "cancellation_fee_usd": 0,
+        "trip_status": "completed"
+      },
+      {
+        "id": "91a8c99e48498780",
+        "rider_id": "Cfbd5975f2a0251cb",
+        "driver_id": "U4a2e609f7da35c00",
+        "receipt_reference": "LR-5366",
+        "pickup_area": "Garden Quarter",
+        "dropoff_area": "Union Terminal",
+        "pickup_time": "2025-04-01T17:45:00+00:00",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 16,
+        "tolls_usd": 2.5,
+        "tip_usd": 3,
+        "total_captured_usd": 32,
+        "cancellation_fee_usd": 0,
+        "trip_status": "completed"
+      },
+      {
+        "id": "9a6695f29f31baf8",
+        "rider_id": "C3e66026d6c0d89a4",
+        "driver_id": "Uf94bdd6d2519cd0c",
+        "receipt_reference": "LR-5402",
+        "pickup_area": "East Village",
+        "dropoff_area": "Tech Park",
+        "pickup_time": "2025-04-03T12:30:00+00:00",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 9.75,
+        "tolls_usd": 0,
+        "tip_usd": 2,
+        "total_captured_usd": 20.25,
+        "cancellation_fee_usd": 0,
+        "trip_status": "completed"
+      },
+      {
+        "id": "607c76012b32e63c",
+        "rider_id": "C4f01d1318831a249",
+        "driver_id": "U1b6bd1dc72193ad3",
+        "receipt_reference": "LR-5478",
+        "pickup_area": "South Bank",
+        "dropoff_area": "Old Town",
+        "pickup_time": "2025-04-06T21:10:00+00:00",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 14,
+        "tolls_usd": 2,
+        "tip_usd": 3,
+        "total_captured_usd": 27.5,
+        "cancellation_fee_usd": 0,
+        "trip_status": "completed"
+      },
+      {
+        "id": "ffad113836270581",
+        "rider_id": "Ccfc1ad0a07b68ac0",
+        "driver_id": "Uf2846ea09a0dad08",
+        "receipt_reference": "LR-5510",
+        "pickup_area": "Airport North",
+        "dropoff_area": "Pine Avenue",
+        "pickup_time": "2025-04-08T07:35:00+00:00",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 17,
+        "tolls_usd": 4,
+        "tip_usd": 3,
+        "total_captured_usd": 32.5,
+        "cancellation_fee_usd": 0,
+        "trip_status": "completed"
+      },
+      {
+        "id": "76b4c6f87eb08210",
+        "rider_id": "C946699807b835e78",
+        "driver_id": "U4a2e609f7da35c00",
+        "receipt_reference": "LR-5584",
+        "pickup_area": "Harbor East",
+        "dropoff_area": "Civic Center",
+        "pickup_time": "2025-04-09T16:20:00+00:00",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 12.5,
+        "tolls_usd": 1,
+        "tip_usd": 2,
+        "total_captured_usd": 24,
+        "cancellation_fee_usd": 5,
+        "trip_status": "canceled",
+        "canceled_by": "driver"
+      }
+    ],
+    "support_cases": [
+      {
+        "id": "fce4aec370a9a480",
+        "rider_id": "C0d4ec065c1dc5c26",
+        "trip_id": "888d24e49a0eb094",
+        "category": "fare_dispute",
+        "queue": "billing",
+        "status": "escalated",
+        "response_deadline": "2025-04-11T12:00:00+00:00",
+        "issue_summary": "Receipt LR-4821 itemized fare totals 27.75 USD but captured charge is 31.75 USD; rider disputes the 4.00 USD difference.",
+        "promised_next_action": "Billing to review the unexplained 4.00 USD difference and advise on adjustment."
+      },
+      {
+        "id": "433f3718cff84dd6",
+        "rider_id": "C0d4ec065c1dc5c26",
+        "trip_id": null,
+        "category": "trip_identification",
+        "queue": "rider_support",
+        "status": "waiting_on_rider",
+        "response_deadline": "2025-04-12T15:00:00+00:00",
+        "issue_summary": "Receipt request names Old Town but omits a date and receipt reference; trips LR-4821 and LR-4938 remain plausible.",
+        "promised_next_action": "Ask the rider for the trip date, pickup area, or receipt reference before sending a receipt."
+      },
+      {
+        "id": "222d10b2fb67311e",
+        "rider_id": "C946699807b835e78",
+        "trip_id": "8ff0e2d2ac04e6f4",
+        "category": "fare_dispute",
+        "queue": "billing",
+        "status": "open",
+        "response_deadline": "2025-04-10T10:00:00+00:00",
+        "issue_summary": "Rider asks Billing to review the captured total for receipt LR-5012 against the itemized fare.",
+        "promised_next_action": "Billing to compare receipt components and confirm whether an adjustment is needed."
+      },
+      {
+        "id": "185a69db0dbb5900",
+        "rider_id": "Cfc05c16949394641",
+        "trip_id": "75d0ca82e2753f27",
+        "category": "receipt_copy",
+        "queue": "rider_support",
+        "status": "open",
+        "response_deadline": "2025-04-13T09:00:00+00:00",
+        "issue_summary": "Rider requests a copy of receipt LR-5077 for the Pine Avenue to Airport North trip.",
+        "promised_next_action": "Rider Support to locate and send the receipt."
+      },
+      {
+        "id": "fdbccf1595dfe4cb",
+        "rider_id": "Cc2cc4f752136ad93",
+        "trip_id": "00a48662667f3106",
+        "category": "lost_property",
+        "queue": "driver_operations",
+        "status": "open",
+        "response_deadline": "2025-04-10T14:00:00+00:00",
+        "issue_summary": "Black canvas pouch last seen in the rear seat on receipt LR-5144, Civic Center to West End.",
+        "promised_next_action": "Relay trip reference and item details to Driver Operations without sharing personal contact information."
+      },
+      {
+        "id": "95e14522f63d95a9",
+        "rider_id": "C31b7781971bf2a9d",
+        "trip_id": "9d9dc399515e4253",
+        "category": "pickup_complaint",
+        "queue": "driver_operations",
+        "status": "in_progress",
+        "response_deadline": "2025-04-14T11:00:00+00:00",
+        "issue_summary": "Rider reports the driver waited at the wrong Lakeside entrance for receipt LR-5219.",
+        "promised_next_action": "Driver Operations to review pickup notes and provide an operational finding."
+      },
+      {
+        "id": "94ef0a89cf57def7",
+        "rider_id": "C946699807b835e78",
+        "trip_id": "76b4c6f87eb08210",
+        "category": "cancellation_fee",
+        "queue": "billing",
+        "status": "escalated",
+        "response_deadline": "2025-04-10T11:30:00+00:00",
+        "issue_summary": "Driver-canceled trip LR-5584 has a captured 5.00 USD cancellation fee; policy permits an equal pending adjustment.",
+        "promised_next_action": "Billing to review the driver-canceled fee and settle or reject the pending adjustment."
+      },
+      {
+        "id": "442bdfc0e9ae2735",
+        "rider_id": "C06ae430c2d8f4273",
+        "trip_id": "97a0a3b1e15923d8",
+        "category": "receipt_copy",
+        "queue": "rider_support",
+        "status": "open",
+        "response_deadline": "2025-04-15T09:30:00+00:00",
+        "issue_summary": "Rider requests receipt LR-5290 and confirms the Market Square pickup date.",
+        "promised_next_action": "Rider Support to send the matching receipt after verification."
+      }
+    ],
+    "adjustment_requests": [
+      {
+        "id": "50eed4e8c3d8eb88",
+        "case_id": "fce4aec370a9a480",
+        "trip_id": "888d24e49a0eb094",
+        "charge_type": "total_charge",
+        "requested_amount_usd": 4,
+        "reason": "Captured total exceeds the sum of base fare, metered fare, tolls, and tip by 4.00 USD.",
+        "billing_status": "pending"
+      },
+      {
+        "id": "cfd6606837915b68",
+        "case_id": "94ef0a89cf57def7",
+        "trip_id": "76b4c6f87eb08210",
+        "charge_type": "cancellation_fee",
+        "requested_amount_usd": 5,
+        "reason": "Driver canceled the trip and a 5.00 USD cancellation fee was captured; request equals the fee under cancellation_credit policy.",
+        "billing_status": "pending"
+      },
+      {
+        "id": "5fa71919b4227e41",
+        "case_id": "222d10b2fb67311e",
+        "trip_id": "8ff0e2d2ac04e6f4",
+        "charge_type": "total_charge",
+        "requested_amount_usd": 4,
+        "reason": "Receipt components total 31.25 USD while captured charge is 35.25 USD.",
+        "billing_status": "approved"
+      }
+    ]
+  }
+}

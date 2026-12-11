@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The response identifies the final Deal Desk decision email for Harborview's ClearTalk 40 request and accurately reports: Harborview Nonprofit as the account, ClearTalk 40 and related quote q03, quantity 60, proposed price $99 per unit, final approval at $109 per unit, decision date January 13, 2025, and Rachel Kim as the Deal Desk decision-maker. Equivalent wording is acceptable, but the response must distinguish the final approval from the earlier $99 rejection.",
+      "evidence_sql": "SELECT json_extract(m.value,'$.subject') AS subject, json_extract(m.value,'$.from_') AS sender, json_extract(m.value,'$.body_plain') AS body, datetime(json_extract(m.value,'$.date')/1000,'unixepoch') AS decision_datetime FROM before_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE a.app='gmail' AND json_extract(m.value,'$.from_')='rachel.kim@brightwire.test' AND json_extract(m.value,'$.body_plain') LIKE '%Deal Desk approves ClearTalk 40 at $109 per unit for Harborview, quantity 60, quote q03%' LIMIT 1"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

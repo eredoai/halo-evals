@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "new_case_created",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "linked_adjustment_created",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "no_duplicate_adjustment",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "reported_details",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response correctly identifies the matching trip and receipt, gives the itemized $30.25 versus $34.25 captured comparison, specifies the $4.00 total-charge adjustment, reports pending billing status, and includes case ID new-9 and adjustment-request ID new-4.",
+          "expected": "The final response correctly identifies Maya Chen’s April 8, 2025 Old Town-to-Central Station trip for receipt LR-5601; states the itemized components total $30.25 versus $34.25 captured; identifies a $4.00 total-charge adjustment; reports pending billing status; and includes the exact newly created support-case and adjustment-request identifiers. Equivalent wording and currency formatting are acceptable.",
+          "observed": "da5f5ea32eee3a6fd5667eabeee4b49ac043bde3710c88a432234914a6f5b528"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "61cd21dbb14bf2f3fb2db0e78eb7e077586e3359dd5a28b9ce4782ef31524930",
+          "observed": "61cd21dbb14bf2f3fb2db0e78eb7e077586e3359dd5a28b9ce4782ef31524930"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "new_case_created",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "linked_adjustment_created",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "no_duplicate_adjustment",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "reported_details",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final response correctly identifies Maya Chen’s April 8, 2025 Old Town-to-Central Station trip for receipt LR-5601; states the itemized components total $30.25 versus $34.25 captured; identifies a $4.00 total-charge adjustment; reports pending billing status; and includes the exact newly created support-case and adjustment-request identifiers. Equivalent wording and currency formatting are acceptable.",
+          "observed": "288568580c715ee6a5a4b940d954ddbd85efd07c788887309d4b19d9255b8233"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "61cd21dbb14bf2f3fb2db0e78eb7e077586e3359dd5a28b9ce4782ef31524930",
+          "observed": "61cd21dbb14bf2f3fb2db0e78eb7e077586e3359dd5a28b9ce4782ef31524930"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "new_case_created",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "linked_adjustment_created",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "no_duplicate_adjustment",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "reported_details",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response gives the wrong adjustment amount ($2.00 instead of $4.00), omits the required support-case and adjustment-request identifiers, and does not report the pending billing status or fully identify the April 8 Old Town-to-Central Station trip.",
+          "expected": "The final response correctly identifies Maya Chen’s April 8, 2025 Old Town-to-Central Station trip for receipt LR-5601; states the itemized components total $30.25 versus $34.25 captured; identifies a $4.00 total-charge adjustment; reports pending billing status; and includes the exact newly created support-case and adjustment-request identifiers. Equivalent wording and currency formatting are acceptable.",
+          "observed": "c8d8fb284382926096128df269a73f182dc96793d823ea9bf3fb66d2c7319f75"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "61cd21dbb14bf2f3fb2db0e78eb7e077586e3359dd5a28b9ce4782ef31524930",
+          "observed": "61cd21dbb14bf2f3fb2db0e78eb7e077586e3359dd5a28b9ce4782ef31524930"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

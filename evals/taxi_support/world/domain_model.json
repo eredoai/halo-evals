@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "riders": {
+      "fields": {
+        "name": {
+          "type": "string",
+          "required": true
+        },
+        "registered_email": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "population_role": "customers"
+    },
+    "drivers": {
+      "fields": {
+        "display_name": {
+          "type": "string",
+          "required": true
+        },
+        "internal_driver_reference": {
+          "type": "string",
+          "required": true
+        },
+        "operations_region": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "population_role": "employees",
+      "population_defaults": {
+        "operations_region": "central"
+      }
+    },
+    "trips": {
+      "fields": {
+        "rider_id": {
+          "type": "reference",
+          "required": true,
+          "target": "riders"
+        },
+        "driver_id": {
+          "type": "reference",
+          "required": true,
+          "target": "drivers"
+        },
+        "pickup_time": {
+          "type": "string",
+          "required": true
+        },
+        "pickup_area": {
+          "type": "string",
+          "required": true
+        },
+        "dropoff_area": {
+          "type": "string",
+          "required": true
+        },
+        "trip_status": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "completed",
+            "canceled",
+            "in_progress"
+          ]
+        },
+        "canceled_by": {
+          "type": "enum",
+          "required": false,
+          "values": [
+            "rider",
+            "driver"
+          ]
+        },
+        "receipt_reference": {
+          "type": "string",
+          "required": true
+        },
+        "base_fare_usd": {
+          "type": "number",
+          "required": true
+        },
+        "metered_fare_usd": {
+          "type": "number",
+          "required": true
+        },
+        "tolls_usd": {
+          "type": "number",
+          "required": true
+        },
+        "tip_usd": {
+          "type": "number",
+          "required": true
+        },
+        "cancellation_fee_usd": {
+          "type": "number",
+          "required": true
+        },
+        "total_captured_usd": {
+          "type": "number",
+          "required": true
+        }
+      },
+      "population_defaults": {
+        "pickup_time": "2026-01-15T09:30:00Z",
+        "trip_status": "completed",
+        "base_fare_usd": 8.5,
+        "metered_fare_usd": 14.25,
+        "tolls_usd": 0,
+        "tip_usd": 3,
+        "cancellation_fee_usd": 0,
+        "total_captured_usd": 25.75
+      }
+    },
+    "support_cases": {
+      "fields": {
+        "rider_id": {
+          "type": "reference",
+          "required": true,
+          "target": "riders"
+        },
+        "trip_id": {
+          "type": "reference",
+          "required": false,
+          "target": "trips"
+        },
+        "category": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "fare_dispute",
+            "cancellation_fee",
+            "lost_property",
+            "pickup_complaint",
+            "receipt_copy",
+            "trip_identification",
+            "duplicate_report",
+            "other"
+          ]
+        },
+        "queue": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "billing",
+            "driver_operations",
+            "rider_support"
+          ]
+        },
+        "status": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "open",
+            "in_progress",
+            "waiting_on_rider",
+            "escalated",
+            "resolved",
+            "closed"
+          ]
+        },
+        "response_deadline": {
+          "type": "string",
+          "required": true
+        },
+        "issue_summary": {
+          "type": "string",
+          "required": true
+        },
+        "promised_next_action": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    "adjustment_requests": {
+      "fields": {
+        "case_id": {
+          "type": "reference",
+          "required": true,
+          "target": "support_cases"
+        },
+        "trip_id": {
+          "type": "reference",
+          "required": true,
+          "target": "trips"
+        },
+        "charge_type": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "base_fare",
+            "metered_fare",
+            "tolls",
+            "tip",
+            "cancellation_fee",
+            "total_charge"
+          ]
+        },
+        "requested_amount_usd": {
+          "type": "number",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "required": true
+        },
+        "billing_status": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "pending",
+            "approved",
+            "settled",
+            "rejected"
+          ]
+        }
+      },
+      "population_defaults": {
+        "billing_status": "pending"
+      }
+    }
+  },
+  "writable_fields": {
+    "support_cases": [
+      "response_deadline",
+      "issue_summary",
+      "promised_next_action"
+    ]
+  },
+  "creatable_fields": {
+    "support_cases": [
+      "rider_id",
+      "trip_id",
+      "category",
+      "queue",
+      "status",
+      "response_deadline",
+      "issue_summary",
+      "promised_next_action"
+    ],
+    "adjustment_requests": [
+      "case_id",
+      "trip_id",
+      "charge_type",
+      "requested_amount_usd",
+      "reason",
+      "billing_status"
+    ]
+  }
+}

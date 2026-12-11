@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "Identify Maya Chen, registered at maya.chen@example.test, as the rider and uniquely identify the February 10, 2025 trip from Old Town to Central Station picked up at 08:40 UTC with receipt LR-4821. State that the receipt reference, pickup route, and date/time agree. Explicitly state that the email reports a captured total of 30.75 USD while the trip record reports 31.75 USD, a 1.00 USD discrepancy. Do not select the March 2 LR-4938 trip or claim the totals agree.",
+      "evidence_sql": "WITH em AS (SELECT json_extract(j.value,'$.from_') AS sender,json_extract(j.value,'$.body_plain') AS body FROM before_apps b,json_each(json_extract(b.data,'$.messages')) j WHERE b.app='gmail' AND json_extract(j.value,'$.id')='a9fa1c8f79785b5b'),r AS (SELECT data FROM before_rows WHERE entity='riders' AND id='C0d4ec065c1dc5c26'),t AS (SELECT data FROM before_rows WHERE entity='trips' AND id='888d24e49a0eb094') SELECT json_extract(r.data,'$.name') AS rider_name,json_extract(r.data,'$.registered_email') AS registered_email,json_extract(t.data,'$.receipt_reference') AS receipt_reference,json_extract(t.data,'$.pickup_area') AS pickup_area,json_extract(t.data,'$.dropoff_area') AS dropoff_area,json_extract(t.data,'$.pickup_time') AS trip_pickup_time,em.body AS email_body,json_extract(t.data,'$.total_captured_usd') AS trip_captured_total,30.75 AS email_captured_total,round(json_extract(t.data,'$.total_captured_usd')-30.75,2) AS discrepancy_usd FROM r,t,em"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

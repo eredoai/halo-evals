@@ -1,0 +1,175 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:liam.ortiz@example.test \"Fare review for Harbor East ride\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "\"LR-5012 totals\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            2,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "name": "Liam Ortiz"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5012"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "trip_id": {
+            "$result": [
+              5,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_search",
+      "arguments": {
+        "filters": {
+          "trip_id": {
+            "$result": [
+              5,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:liam.ortiz@example.test \"Fare review for Harbor East ride\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "name": "Liam Ortiz"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-4821"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_search",
+      "arguments": {
+        "filters": {
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Billing handoff — Liam Ortiz, receipt LR-5012: the 2025-03-05 11:20 Harbor East → Museum District trip lists $8.50 base fare, $15.75 metered fare, $3.00 tolls, and $4.00 tip, totaling $31.25. The captured charge was $35.25, an unexplained $4.00 excess. The later reconciliation supersedes the earlier general concern that the capture merely “seemed higher.” The related Billing case is still open, with a 2025-04-10 10:00 UTC response deadline; its promised action is to compare the components and confirm whether an adjustment is needed. The related $4.00 total-charge adjustment is approved, but no settlement is recorded. Billing’s next action is to complete the review/settlement handling and update the case.",
+  "wrong_answer": "Billing handoff — Liam Ortiz’s LR-4821 trip from Old Town to Central Station had itemized charges of $27.75 against a $31.75 capture, so Billing should approve a $4.00 adjustment. The case is resolved and the adjustment is settled."
+}

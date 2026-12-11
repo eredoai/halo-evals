@@ -1,0 +1,23 @@
+{
+  "scenario_id": "create_record_006-v001",
+  "task_plan_id": "create_record_006",
+  "family_id": "family_006",
+  "instruction": "Please find Chloe Hall’s Sunrise University email requesting a quote for 8 MeetCam HD cameras, then create exactly one quote in the quotes system. Use Chloe Hall as the buyer, MeetCam HD as the product, Jordan Lee as the sales representative, quantity 8, required delivery date April 25, 2025, and expiry date April 15, 2025. Standard catalog pricing is acceptable, so use the catalog unit price because no special price was requested. Set the initial quote stage to draft. Do not create a duplicate.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "contacts_search",
+    "products_search",
+    "employees_search",
+    "quotes_create"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "contacts_search",
+    "products_search",
+    "employees_search",
+    "quotes_create"
+  ],
+  "difficulty": "easy"
+}

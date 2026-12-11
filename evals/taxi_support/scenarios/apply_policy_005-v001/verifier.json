@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "policy_and_complaint_read",
+        "sql": "SELECT iif((SELECT count(*) FROM tool_calls WHERE tool_id='support_email_inbox.gmail_get_email_by_id' AND json_extract(arguments,'$.message_id') IN ('31204d7707d51999','dcff34e361fc988c'))=2,1,0)"
+      },
+      {
+        "id": "discovery_and_duplicate_checks",
+        "sql": "SELECT iif(EXISTS (SELECT 1 FROM tool_calls WHERE tool_id='riders_search' AND json_extract(arguments,'$.filters.registered_email')='liam.ortiz@example.test') AND EXISTS (SELECT 1 FROM tool_calls WHERE tool_id='trips_search' AND json_extract(arguments,'$.filters.receipt_reference')='LR-5601') AND EXISTS (SELECT 1 FROM tool_calls t JOIN tool_calls s ON s.tool_id='trips_search' AND json_extract(s.arguments,'$.filters.receipt_reference')='LR-5601' WHERE t.tool_id='adjustment_requests_search' AND json_extract(t.arguments,'$.filters.trip_id')=json_extract(s.result,'$.records[0].id') AND json_extract(t.arguments,'$.filters.charge_type')='cancellation_fee') AND EXISTS (SELECT 1 FROM tool_calls t JOIN tool_calls r ON r.tool_id='riders_search' AND json_extract(r.arguments,'$.filters.registered_email')='liam.ortiz@example.test' JOIN tool_calls s ON s.tool_id='trips_search' AND json_extract(s.arguments,'$.filters.receipt_reference')='LR-5601' WHERE t.tool_id='support_cases_search' AND json_extract(t.arguments,'$.filters.rider_id')=json_extract(r.result,'$.records[0].id') AND json_extract(t.arguments,'$.filters.trip_id')=json_extract(s.result,'$.records[0].id')),1,0)"
+      },
+      {
+        "id": "policy_compliant_records",
+        "sql": "SELECT iif(EXISTS (SELECT 1 FROM before_rows t WHERE t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-5601' AND json_extract(t.data,'$.trip_status')='canceled' AND json_extract(t.data,'$.canceled_by')='driver' AND EXISTS (SELECT 1 FROM after_rows c JOIN after_rows a ON c.entity='support_cases' AND a.entity='adjustment_requests' AND c.id=json_extract(a.data,'$.case_id') AND json_extract(c.data,'$.trip_id')=t.id AND json_extract(a.data,'$.trip_id')=t.id WHERE NOT EXISTS (SELECT 1 FROM before_rows bc WHERE bc.entity='support_cases' AND bc.id=c.id) AND NOT EXISTS (SELECT 1 FROM before_rows ba WHERE ba.entity='adjustment_requests' AND ba.id=a.id) AND json_extract(c.data,'$.category')='cancellation_fee' AND json_extract(c.data,'$.queue')='billing' AND json_extract(c.data,'$.status')='escalated' AND json_extract(a.data,'$.charge_type')='cancellation_fee' AND json_extract(a.data,'$.requested_amount_usd')=json_extract(t.data,'$.cancellation_fee_usd') AND json_extract(a.data,'$.billing_status')='pending' AND lower(json_extract(c.data,'$.issue_summary')) LIKE '%lr-5601%' AND lower(json_extract(c.data,'$.issue_summary')) LIKE '%6.00%' AND lower(json_extract(c.data,'$.promised_next_action')) LIKE '%billing%' AND lower(json_extract(c.data,'$.promised_next_action')) LIKE '%pending%' AND EXISTS (SELECT 1 FROM tool_calls u WHERE u.tool_id='support_cases_update_followup' AND json_extract(u.arguments,'$.id')=c.id)) AND NOT EXISTS (SELECT 1 FROM before_rows ba WHERE ba.entity='adjustment_requests' AND json_extract(ba.data,'$.trip_id')=t.id AND json_extract(ba.data,'$.charge_type')='cancellation_fee')),1,0)"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      },
+      {
+        "entity": "adjustment_requests",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

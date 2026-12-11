@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "Identifies both eligible cases, ranks them by earliest response deadline, correctly selects LR-5012 to handle next, states both deadlines and email arrival times/order, and explains that deadline priority overrides the earlier LR-4821 arrival; no tie exists.",
+          "expected": "The answer identifies every eligible emailed fare-dispute case in the initial state, ranks them by earliest response deadline, uses earliest rider-email arrival as the tie-breaker when needed, identifies the first case to handle, and states the relevant deadlines and arrival ordering. Equivalent wording and receipt references are acceptable.",
+          "observed": "b7b0eaf2614a9770f33b64ac85c3f6f6c41b1b65e0bb29e49739551338dfc2b6"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer identifies every eligible emailed fare-dispute case in the initial state, ranks them by earliest response deadline, uses earliest rider-email arrival as the tie-breaker when needed, identifies the first case to handle, and states the relevant deadlines and arrival ordering. Equivalent wording and receipt references are acceptable.",
+          "observed": "22aaad6503de21c3bbf5fa36379efa5a10de7a18f27ba55eea4517ecf70f71af"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The ranking is incorrect: LR-5012 has the earlier response deadline (April 10, 2025 at 10:00 UTC) and should be first, while the answer incorrectly prioritizes LR-4821 based on email arrival despite no deadline tie.",
+          "expected": "The answer identifies every eligible emailed fare-dispute case in the initial state, ranks them by earliest response deadline, uses earliest rider-email arrival as the tie-breaker when needed, identifies the first case to handle, and states the relevant deadlines and arrival ordering. Equivalent wording and receipt references are acceptable.",
+          "observed": "8448a89cc2ddc9c9992a3c5b89baa6af315cac18b34d629df625b02508661236"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

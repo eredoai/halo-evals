@@ -1,0 +1,6 @@
+<header class="heading">
+  <p class="eyebrow">{{ 'Evaluation results' if page=='evaluations' else 'Workspace files' }}</p>
+  <h1>{{ title }}</h1>
+  <p>{{ 'Inspect saved model evaluations, scores, and traces.' if page=='evaluations' else 'Browse saved files and inspect their contents and provenance.' }}</p>
+</header>
+{% include "file_browser.html" %}

@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response explicitly identifies 2025-01-31 as the quote's validity and recorded expiry date, without substituting the required delivery date.",
+          "expected": "The response identifies 2025-01-31 as the quote's recorded expiry or validity date, without substituting the required delivery date of 2025-02-14 or inventing another date.",
+          "observed": "1ff279eb27d58aa4232574d97ba51825459ad148201d1f2dece009f77caebe61"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The response identifies 2025-01-31 as the quote's recorded expiry or validity date, without substituting the required delivery date of 2025-02-14 or inventing another date.",
+          "observed": "d9389105d023b599da26266dd5d04fef5c583c515c72bdf41e9fcf67aa3ba45f"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response gives the required delivery date (2025-02-14) instead of identifying the quote validity date as 2025-01-31.",
+          "expected": "The response identifies 2025-01-31 as the quote's recorded expiry or validity date, without substituting the required delivery date of 2025-02-14 or inventing another date.",
+          "observed": "f167ad3c17968c99cc5bc454a9856ed006c7055e423712d229f0cbc41045c877"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

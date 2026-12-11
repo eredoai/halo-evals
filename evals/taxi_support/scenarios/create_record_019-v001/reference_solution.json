@@ -1,0 +1,217 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "subject:(Cancellation fee on LR-5584)"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5584"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "trip_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_search",
+      "arguments": {
+        "filters": {
+          "charge_type": "cancellation_fee",
+          "trip_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_create",
+      "arguments": {
+        "values": {
+          "billing_status": "pending",
+          "case_id": {
+            "$result": [
+              4,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "charge_type": "cancellation_fee",
+          "reason": "Driver-canceled trip LR-5584 had a captured 5.00 USD cancellation fee; request equals the captured fee under the cancellation credit policy.",
+          "requested_amount_usd": 5.0,
+          "trip_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "subject:(Cancellation fee on LR-5584)"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5584"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "trip_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_search",
+      "arguments": {
+        "filters": {
+          "charge_type": "cancellation_fee",
+          "trip_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_create",
+      "arguments": {
+        "values": {
+          "billing_status": "pending",
+          "case_id": {
+            "$result": [
+              4,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "charge_type": "cancellation_fee",
+          "reason": "Driver-canceled trip LR-5584 had a captured cancellation fee; request equals the captured fee.",
+          "requested_amount_usd": 24.0,
+          "trip_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Created exactly one pending cancellation-fee adjustment for the driver-canceled LR-5584 trip, linked to its existing support case and requested for the captured 5.00 USD fee.",
+  "wrong_answer": "I found the cancellation-fee request but did not create an adjustment because the existing record was sufficient."
+}

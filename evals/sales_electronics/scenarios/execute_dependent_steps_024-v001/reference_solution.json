@@ -1,0 +1,162 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "revised"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "contacts_search",
+      "arguments": {
+        "filters": {
+          "work_email": "lucas.reed@oakridge.edu"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "employees_search",
+      "arguments": {
+        "filters": {
+          "job_title": "Sales Representative"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "product_category": "monitor"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "products_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "product"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_get",
+      "arguments": {
+        "id": "85b7e5b716bf2328"
+      }
+    },
+    {
+      "tool_id": "follow_ups_create",
+      "arguments": {
+        "values": {
+          "quote": {
+            "$result": [
+              0,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "owner": {
+            "$result": [
+              0,
+              "records",
+              0,
+              "sales_rep"
+            ]
+          },
+          "action": "Communicate the monitor comparison and recommendation to the buyer",
+          "due_date": "2025-02-20",
+          "status": "open"
+        }
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_send_email",
+      "arguments": {
+        "to": "lucas.reed@oakridge.edu",
+        "subject": "Oakridge Academy monitor rollout comparison and recommendation",
+        "body": {
+          "$concat": [
+            "For the 20-unit Oakridge Academy rollout due February 25, 2025, I compared BrightView 27Q and BrightView 24H. BrightView 27Q supports USB-C input with 90W power delivery and 4K at 60Hz for Windows/macOS workstations; 84 units are available. At the approved quote price of $409 per unit, 20 units total $8,180 before tax and freight. BrightView 24H supports HDMI 1.4 and DisplayPort 1.2 for Windows workstations and HDMI-equipped laptops, has no USB-C power delivery, and is limited to 1080p at 60Hz; 140 units are available. At the catalog price of $249 per unit, 20 units total $4,980 before tax and freight. The price difference is $3,200, with BrightView 27Q higher. I recommend BrightView 27Q because it is the stronger fit for USB-C, 90W charging, and 4K requirements. Warehouse information indicates February 25 is a tentative route date, not a confirmed delivery commitment. Follow-up identifier: ",
+            {
+              "$result": [
+                6,
+                "id"
+              ]
+            }
+          ]
+        },
+        "body_type": "plain"
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "revised"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "contacts_search",
+      "arguments": {
+        "filters": {
+          "work_email": "lucas.reed@oakridge.edu"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "product_category": "monitor"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "follow_ups_create",
+      "arguments": {
+        "values": {
+          "quote": {
+            "$result": [
+              0,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "owner": "U4f7e7ff670078343",
+          "action": "Communicate the monitor comparison and recommendation to the buyer",
+          "due_date": "2025-02-20",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_send_email",
+      "arguments": {
+        "to": "lucas.reed@oakridge.edu",
+        "subject": "Oakridge monitor recommendation",
+        "body": "I recommend BrightView 24H for the 20-unit rollout. Total merchandise price is $4,980 before tax and freight. Follow-up identifier: follow-up-001.",
+        "body_type": "plain"
+      }
+    }
+  ],
+  "side_effect_actions": []
+}

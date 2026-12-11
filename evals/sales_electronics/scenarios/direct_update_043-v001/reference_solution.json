@@ -1,0 +1,89 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            3,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_update_dates",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "id"
+          ]
+        },
+        "changes": {
+          "required_delivery_date": "2025-03-14",
+          "expiry_date": {
+            "$result": [
+              1,
+              "expiry_date"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            3,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_update_dates",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "id"
+          ]
+        },
+        "changes": {
+          "required_delivery_date": "2025-03-21",
+          "expiry_date": {
+            "$result": [
+              1,
+              "expiry_date"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The required delivery date was updated to March 14, 2025. The target quote’s product, buyer, quantity, price, expiry, sales representative, and stage were preserved, and the separate Oakridge BrightView 27Q quote was left unchanged.",
+  "wrong_answer": "The required delivery date was updated to March 21, 2025, and the other quote details were preserved."
+}

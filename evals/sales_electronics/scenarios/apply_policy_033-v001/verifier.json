@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "quote_state",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM before_rows WHERE entity='quotes' AND id='64082a4f20176ab7' AND json_extract(data,'$.expiry_date') < '2025-04-10' AND json_extract(data,'$.stage') = 'approved') THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer must correctly apply the policy as of 2025-04-10: the matching quote expired on 2025-01-31, so it cannot be reused or offered as-is and requires refreshed Deal Desk pricing before reoffering. It must identify that offers are valid only through their recorded expiry date and distinguish this expired quote from an active offer. Equivalent wording is acceptable.",
+      "evidence_sql": "SELECT json_extract(q.data,'$.expiry_date') AS quote_expiry, json_extract(q.data,'$.stage') AS quote_stage, 'An offer is valid through its expiry date; refreshed Deal Desk pricing is required before an expired quote is offered again.' AS governing_policy FROM before_rows q WHERE q.entity='quotes' AND q.id='64082a4f20176ab7'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

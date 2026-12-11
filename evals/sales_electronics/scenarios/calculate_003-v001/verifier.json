@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The answer must identify BrightView 27Q (SKU BW-MON-27Q), state quantity 36 and approved unit price $399 per monitor, show 36 × $399, and give the merchandise subtotal as $14,364 USD before tax and freight. Equivalent wording and formatting are acceptable, but copying either operand, adding them, or omitting the pre-tax/pre-freight scope fails.",
+      "evidence_sql": "SELECT json_extract(q.data,'$.requested_quantity') AS quantity, json_extract(q.data,'$.approved_unit_price_usd') AS approved_unit_price_usd, json_extract(p.data,'$.model_name') AS model_name, json_extract(p.data,'$.sku') AS sku, json_extract(q.data,'$.requested_quantity') * json_extract(q.data,'$.approved_unit_price_usd') AS merchandise_subtotal_usd FROM before_rows q JOIN before_rows p ON p.entity='products' AND p.id=json_extract(q.data,'$.product') WHERE q.entity='quotes' AND q.id='64082a4f20176ab7' AND p.id='0e77822412b02a33'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

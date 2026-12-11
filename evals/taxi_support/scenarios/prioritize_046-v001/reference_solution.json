@@ -1,0 +1,47 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "LR-4821 OR LR-5012 OR LR-5366"
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "category": "fare_dispute",
+          "queue": "billing",
+          "status": "open"
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "LR-4821 OR LR-5012 OR LR-5366"
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "category": "fare_dispute",
+          "queue": "billing",
+          "status": "open"
+        },
+        "limit": 25
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Priority order as of 2025-04-10 09:30 UTC:\n\n1. LR-5012 — support case 222d10b2fb67311e — response deadline 2025-04-10 10:00 UTC; rider email arrived 2025-02-18 11:00 UTC.\n2. LR-4821 — support case fce4aec370a9a480 — response deadline 2025-04-11 12:00 UTC; rider email arrived 2025-02-11 09:20 UTC.\n3. LR-5366 — support case 3d7d18c36893e074 — response deadline 2025-04-12 13:00 UTC; rider email arrived 2025-03-07 11:00 UTC.\n\nThis differs from simple email-arrival order, which is LR-4821, LR-5012, LR-5366: the deadline rule moves the later-arriving LR-5012 ahead of LR-4821.",
+  "wrong_answer": "Priority order by email arrival is LR-4821, LR-5012, LR-5366. LR-4821 should be handled first because its rider email arrived first, followed by LR-5012 and then LR-5366."
+}

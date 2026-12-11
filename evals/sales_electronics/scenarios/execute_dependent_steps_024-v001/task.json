@@ -1,0 +1,29 @@
+{
+  "scenario_id": "execute_dependent_steps_024-v001",
+  "task_plan_id": "execute_dependent_steps_024",
+  "family_id": "family_004",
+  "instruction": "For Oakridge Academy’s revised office rollout, compare the two compatible monitor products in the saved company records for 20 units needed by February 25, 2025. Recommend the better option using capability, connector and compatibility fit, availability, and total merchandise price. Create an open follow-up for the selected quote, owned by its sales representative, with an action to communicate the recommendation to the buyer. Then email Lucas Reed at lucas.reed@oakridge.edu with the full comparison, recommendation, both total merchandise prices, the price difference, any delivery or stock distinction, and the exact follow-up identifier returned when you create it. Do not invent the identifier. Apply Brightwire’s policies: use the quote’s approved unit price when available, otherwise catalog price; calculate merchandise subtotal as quantity times unit price before tax and freight; promise delivery only when warehouse has confirmed the exact SKU, quantity, and date; and obtain refreshed Deal Desk pricing before offering an expired quote again.",
+  "required_tool_ids": [
+    "quotes_search",
+    "contacts_search",
+    "employees_search",
+    "products_search",
+    "follow_ups_create",
+    "sales_email.gmail_send_email"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "contacts_search",
+    "employees_search",
+    "products_search",
+    "follow_ups_create",
+    "sales_email.gmail_send_email",
+    "quotes_get",
+    "products_get",
+    "contacts_get",
+    "employees_get",
+    "follow_ups_get",
+    "sales_email.gmail_create_draft"
+  ],
+  "difficulty": "easy"
+}

@@ -1,0 +1,24 @@
+{
+  "scenario_id": "create_record_031-v001",
+  "task_plan_id": "create_record_031",
+  "family_id": "family_001",
+  "instruction": "Find the receipt-request email from noah.kim@example.test for the April 8 Airport North trip, match it to the correct Lantern Ride trip record, and create exactly one new open Rider Support case for sending receipt LR-5510. Set the queue to rider_support, category to receipt_copy, response deadline to 2025-04-11T12:00:00+00:00, include the email and matched receipt reference in the issue summary, and state that Rider Support will send the matching receipt as the promised next action. Do not create a duplicate case or link the case to a different trip.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "trips_get",
+    "riders_get",
+    "support_cases_search"
+  ],
+  "difficulty": "easy"
+}

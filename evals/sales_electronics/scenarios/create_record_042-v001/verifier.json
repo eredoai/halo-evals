@@ -1,0 +1,28 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "exactly_one_new_quote",
+        "sql": "SELECT CASE WHEN (SELECT COUNT(*) FROM after_rows WHERE entity='quotes')=(SELECT COUNT(*) FROM before_rows WHERE entity='quotes')+1 AND (SELECT COUNT(*) FROM after_rows a WHERE a.entity='quotes' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='quotes' AND b.id=a.id))=1 THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "quote_matches_request",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows q JOIN before_rows c ON c.entity='contacts' AND json_extract(c.data,'$.work_email')='maya.patel@northbridge.edu' JOIN before_rows a ON a.entity='accounts' AND a.id=json_extract(c.data,'$.account') JOIN before_rows e ON e.entity='employees' AND e.id=json_extract(a.data,'$.assigned_sales_rep') JOIN before_rows p ON p.entity='products' AND json_extract(p.data,'$.model_name')='BrightView 27Q' AND json_extract(p.data,'$.product_category')='monitor' WHERE q.entity='quotes' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='quotes' AND b.id=q.id) AND json_extract(q.data,'$.buyer')=json_extract(c.data,'$.id') AND json_extract(q.data,'$.product')=json_extract(p.data,'$.id') AND json_extract(q.data,'$.sales_rep')=json_extract(e.data,'$.id') AND json_extract(q.data,'$.requested_quantity')=36 AND json_extract(q.data,'$.required_delivery_date')='2025-02-14' AND json_extract(q.data,'$.approved_unit_price_usd')=json_extract(p.data,'$.standard_unit_price_usd') AND json_extract(q.data,'$.expiry_date')='2025-01-31' AND json_extract(q.data,'$.stage')='draft') THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "quotes",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

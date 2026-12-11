@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-world-studio"
+version = "0.1.0"
+description = "Build reusable, executable business worlds for agent evaluation."
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.12.5,<3",
+]
+
+[project.optional-dependencies]
+automationbench = ["automation-bench @ git+https://github.com/zapier/AutomationBench.git@4a8e1061254004d9dac807054eed33fad7d1ff14"]
+generation = [
+    "httpx>=0.28,<1",
+    "jinja2>=3.1,<4",
+    "rich>=15,<16",
+    "tomli-w>=1.2,<2",
+]
+dashboard = [
+    "jinja2>=3.1,<4",
+    "starlette>=1.0,<2",
+    "uvicorn>=0.27,<1",
+]
+runtime = [
+    "mcp==2.2.0",
+    "starlette>=1.0,<2",
+    "uvicorn>=0.52,<1",
+]
+env0 = [
+    "httpx>=0.28,<1",
+    "mock-gmail @ git+https://github.com/benchflow-ai/env0.git@a292cc5aae29b12a0779da895616175485a526af#subdirectory=packages/environments/mock-gmail",
+    "mock-slack @ git+https://github.com/benchflow-ai/env0.git@a292cc5aae29b12a0779da895616175485a526af#subdirectory=packages/environments/mock-slack",
+    "uvicorn>=0.27,<1",
+]
+inspect = [
+    "agent-client-protocol>=0.12,<1",
+    "inspect-ai==0.3.257",
+    "openai>=2.45,<3",
+]
+
+[project.scripts]
+agws = "agent_world_studio.cli:main"
+
+[tool.hatch.metadata]
+allow-direct-references = true

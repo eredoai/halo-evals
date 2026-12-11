@@ -1,0 +1,27 @@
+{
+  "scenario_id": "summarize_023-v001",
+  "task_plan_id": "summarize_023",
+  "family_id": "family_003",
+  "instruction": "Find the rider’s fare-discrepancy request in the support inbox and prepare a concise billing handoff for the Billing owner. Identify the rider and matching trip, reconcile the receipt’s base fare, metered fare, tolls, tip, and captured total, state whether the itemized sum agrees with the capture and explain any difference, report the current support-case and adjustment-request statuses, distinguish the latest update from any superseded earlier update, and state the promised next action. Use the newest available update as current; do not present an unresolved case as resolved or an approved adjustment as settled unless the records support that.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "adjustment_requests_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "adjustment_requests_search",
+    "support_email_inbox.gmail_get_thread",
+    "support_cases_get",
+    "adjustment_requests_get",
+    "trips_get"
+  ],
+  "difficulty": "easy"
+}

@@ -1,0 +1,34 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "used_email_search",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls WHERE tool_id = 'sales_email.gmail_find_email') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "used_email_read",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls WHERE tool_id = 'sales_email.gmail_get_email_by_id') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "used_quote_search",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls WHERE tool_id = 'quotes_search') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "used_quote_read",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls WHERE tool_id = 'quotes_get') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer must correctly identify the buyer-confirmed revised quantity as 24 units, the matching quote's approved unit price as $409 per unit, the revised merchandise subtotal as $9,816 before tax and freight, the original quote subtotal as $8,180 before tax and freight, and the directional difference as a $1,636 increase. Equivalent wording and formatting are acceptable, but using the original quantity or catalog price is incorrect.",
+      "evidence_sql": "SELECT json_extract(q.data,'$.requested_quantity') AS original_quantity, json_extract(q.data,'$.approved_unit_price_usd') AS approved_unit_price_usd, json_extract(q.data,'$.requested_quantity') * json_extract(q.data,'$.approved_unit_price_usd') AS original_subtotal_before_tax_freight, json_extract(m.value,'$.body_plain') AS buyer_confirmed_revised_request FROM before_rows q JOIN before_apps g ON g.app = 'gmail' JOIN json_each(json_extract(g.data,'$.messages')) m ON json_extract(m.value,'$.id') = 'e1c15d81b12ea6f8' WHERE q.entity = 'quotes' AND q.id = '645ee2d6bb462211'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

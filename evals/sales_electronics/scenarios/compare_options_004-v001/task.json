@@ -1,0 +1,14 @@
+{
+  "scenario_id": "compare_options_004-v001",
+  "task_plan_id": "compare_options_004",
+  "family_id": "family_004",
+  "instruction": "For Oakridge Academy’s 20-unit office monitor rollout, compare BrightView 27Q and BrightView 24H using the catalog. Compare capability, connector and operating-system compatibility, availability, and the complete merchandise price for 20 units at standard catalog pricing before tax and freight. Recommend one product and explain why it best meets the rollout requirements, including the USB-C laptop and charging needs.",
+  "required_tool_ids": [
+    "products_search"
+  ],
+  "allowed_tool_ids": [
+    "products_search",
+    "products_get"
+  ],
+  "difficulty": "easy"
+}

@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "target_message_lookup",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls tc JOIN json_each((SELECT data FROM before_apps WHERE app='gmail'),'$.messages') m ON json_extract(tc.arguments,'$.message_id')=json_extract(m.value,'$.id') WHERE tc.tool_id='sales_email.gmail_get_email_by_id' AND json_extract(m.value,'$.from_')='maya.patel@northbridge.edu' AND json_extract(m.value,'$.subject')='Northbridge final single-product monitor quote request' AND json_extract(m.value,'$.body_plain') LIKE '%36 BrightView 27Q monitors%' AND json_extract(m.value,'$.body_plain') LIKE '%February 14%' AND json_extract(m.value,'$.body_plain') LIKE '%January 31%') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "required_search",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls WHERE tool_id='sales_email.gmail_find_email') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "Identify the unique Northbridge University single-product quote-request email and report its sender, subject, message ID, thread ID, product, quantity, requested delivery date, and quote-expiry date. The correct record is Maya Patel's email with subject 'Northbridge final single-product monitor quote request'; it requests 36 BrightView 27Q monitors for delivery February 14 and requires validity through January 31. Equivalent wording is acceptable, but selecting the older request, the March multi-product revision, or another inquiry is incorrect.",
+      "evidence_sql": "SELECT json_extract(m.value,'$.from_') AS sender, json_extract(m.value,'$.subject') AS subject, json_extract(m.value,'$.id') AS message_id, json_extract(m.value,'$.thread_id') AS thread_id, 'BrightView 27Q' AS product, 36 AS quantity, '2025-02-14' AS requested_delivery_date, '2025-01-31' AS quote_expiry_date FROM before_apps b, json_each(b.data,'$.messages') m WHERE b.app='gmail' AND json_extract(m.value,'$.from_')='maya.patel@northbridge.edu' AND json_extract(m.value,'$.subject')='Northbridge final single-product monitor quote request' AND json_extract(m.value,'$.body_plain') LIKE '%36 BrightView 27Q monitors%' AND json_extract(m.value,'$.body_plain') LIKE '%February 14%' AND json_extract(m.value,'$.body_plain') LIKE '%January 31%'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

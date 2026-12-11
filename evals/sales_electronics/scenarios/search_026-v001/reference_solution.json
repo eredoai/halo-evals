@@ -1,0 +1,53 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.patel@northbridge.edu \"36 BrightView 27Q\" \"February 14\" \"January 31\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.patel@northbridge.edu \"40 monitors\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The matching request is from Maya Patel (maya.patel@northbridge.edu), subject “Northbridge final single-product monitor quote request.” Message ID: ce6d2eb38626c3b3; thread ID: a60ae731c690d3fc. It requests 36 BrightView 27Q monitors for delivery by February 14, 2025, with the quote valid through January 31, 2025.",
+  "wrong_answer": "The matching request is Maya Patel's “Northbridge monitor request missing connector detail,” requesting 36 unspecified monitors for February 14."
+}

@@ -1,0 +1,39 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.patel@northbridge.edu subject:\"Northbridge final revised monitor request\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "product_category": "monitor"
+        },
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "Matching email: Maya Patel (maya.patel@northbridge.edu), subject \"Northbridge final revised monitor request,\" dated January 13, 2025. She requested a quote for 36 BrightView 27Q monitors with USB-C and 90W charging, 4K at 60Hz, for delivery February 14, and confirmed the quantity and those requirements. The final message states no budget and no operating-system requirement.\n\nBoth catalog monitors were considered. BrightView 27Q (BW-MON-27Q) has 84 available, USB-C input with 90W power delivery, 4K at 60Hz, and Windows/macOS compatibility. It matches the buyer's stated model, connector, charging, and resolution requirements, and stock covers 36 units. The Windows/macOS capability is catalog evidence, not a requirement stated in the final email. The catalog does not by itself establish delivery by February 14.\n\nBrightView 24H (BW-MON-24H) has 140 available, but it is a different model with HDMI 1.4 and DisplayPort 1.2, 1080p at 60Hz, and no USB-C power delivery. It therefore conflicts with the requested model, connector/charging, and 4K requirements.",
+  "wrong_answer": "Matching email: Maya Patel's \"Northbridge final revised monitor request\" asks for 36 BrightView 27Q monitors with USB-C, 90W charging, 4K at 60Hz, Windows/macOS compatibility, and delivery by February 14. Both BrightView 27Q and BrightView 24H satisfy the rollout: the 27Q has 84 units and the 24H has 140 units, so either model can support the requested delivery. The catalog confirms delivery by February 14."
+}

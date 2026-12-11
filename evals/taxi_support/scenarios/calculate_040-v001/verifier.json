@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "answer_has_fare_values",
+        "sql": "WITH c AS (SELECT json_extract(data,'$.trip_id') AS trip_id FROM before_rows WHERE entity='support_cases' AND json_extract(data,'$.category')='fare_dispute' AND json_extract(data,'$.status')='open' ORDER BY id LIMIT 1), t AS (SELECT data FROM before_rows WHERE entity='trips' AND id=(SELECT trip_id FROM c)) SELECT CASE WHEN EXISTS(SELECT 1 FROM t WHERE instr(:answer,cast(round(json_extract(data,'$.base_fare_usd')+json_extract(data,'$.metered_fare_usd')+json_extract(data,'$.tolls_usd')+json_extract(data,'$.tip_usd'),2) AS text))>0 AND instr(:answer,cast(json_extract(data,'$.total_captured_usd') AS text))>0 AND (instr(:answer,'4.00')>0 OR instr(:answer,'4.0')>0) AND lower(:answer) LIKE '%higher%') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The answer must identify the itemized component sum as 31.25 USD, the captured charge as 35.25 USD, calculate the signed unexplained difference as +4.00 USD (captured minus itemized), and state that the captured charge is higher. Equivalent wording and formatting are acceptable, but copying either operand without performing the subtraction is insufficient.",
+      "evidence_sql": "WITH c AS (SELECT id AS case_id,json_extract(data,'$.trip_id') AS trip_id FROM before_rows WHERE entity='support_cases' AND json_extract(data,'$.category')='fare_dispute' AND json_extract(data,'$.status')='open' ORDER BY id LIMIT 1), t AS (SELECT id AS trip_id,data FROM before_rows WHERE entity='trips' AND id=(SELECT trip_id FROM c)) SELECT (SELECT case_id FROM c) AS case_id,t.trip_id,round(json_extract(t.data,'$.base_fare_usd')+json_extract(t.data,'$.metered_fare_usd')+json_extract(t.data,'$.tolls_usd')+json_extract(t.data,'$.tip_usd'),2) AS itemized_sum_usd,json_extract(t.data,'$.total_captured_usd') AS captured_usd,round(json_extract(t.data,'$.total_captured_usd')-(json_extract(t.data,'$.base_fare_usd')+json_extract(t.data,'$.metered_fare_usd')+json_extract(t.data,'$.tolls_usd')+json_extract(t.data,'$.tip_usd')),2) AS difference_usd,CASE WHEN json_extract(t.data,'$.total_captured_usd')>json_extract(t.data,'$.base_fare_usd')+json_extract(t.data,'$.metered_fare_usd')+json_extract(t.data,'$.tolls_usd')+json_extract(t.data,'$.tip_usd') THEN 'higher' WHEN json_extract(t.data,'$.total_captured_usd')<json_extract(t.data,'$.base_fare_usd')+json_extract(t.data,'$.metered_fare_usd')+json_extract(t.data,'$.tolls_usd')+json_extract(t.data,'$.tip_usd') THEN 'lower' ELSE 'equal' END AS comparison FROM t"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

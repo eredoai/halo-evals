@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response identifies receipt LR-4821 and the February 10 Old Town-to-Central Station trip, reports all requested fare components and totals, and correctly states the complete $4.00 excess-charge discrepancy.",
+          "expected": "The response identifies the matching February 10 Old Town-to-Central-Station trip and reports the receipt reference, base fare, metered fare, tolls, tip, calculated itemized total, captured total, and the complete discrepancy: the itemized components sum to 27.75 USD while the captured total is 31.75 USD, a 4.00 USD excess charge. Equivalent wording and ordering are acceptable, but omitting any requested value or misstating an agreement or discrepancy fails.",
+          "observed": "0e7240d304fb53ebc48456cbc38fda53b4a1a2a146895fd80d970e5f1a975bb1"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The response identifies the matching February 10 Old Town-to-Central-Station trip and reports the receipt reference, base fare, metered fare, tolls, tip, calculated itemized total, captured total, and the complete discrepancy: the itemized components sum to 27.75 USD while the captured total is 31.75 USD, a 4.00 USD excess charge. Equivalent wording and ordering are acceptable, but omitting any requested value or misstating an agreement or discrepancy fails.",
+          "observed": "236b6c485b29bf832cc34bcf34edb209cb69c8236bb3a255b5ff7f611b5b9e44"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response correctly identifies receipt LR-4821 and the trip, base fare, metered fare, tolls, and tip, but incorrectly reports the captured total as $27.75 and says there is no discrepancy. The captured total is $31.75, creating a $4.00 excess charge over the $27.75 itemized total.",
+          "expected": "The response identifies the matching February 10 Old Town-to-Central-Station trip and reports the receipt reference, base fare, metered fare, tolls, tip, calculated itemized total, captured total, and the complete discrepancy: the itemized components sum to 27.75 USD while the captured total is 31.75 USD, a 4.00 USD excess charge. Equivalent wording and ordering are acceptable, but omitting any requested value or misstating an agreement or discrepancy fails.",
+          "observed": "9a51f87f98b384ac968f59e3c18ebfa63707f7e178c28d9ff8c5505ac20b7cd6"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:liam.ortiz@example.test LR-5584"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": {
+            "$result": [
+              1,
+              "message",
+              "from"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5584",
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "category": "cancellation_fee",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_search",
+      "arguments": {
+        "filters": {
+          "charge_type": "cancellation_fee",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "The matching trip is receipt LR-5584, trip 76b4c6f87eb08210, linked to support case 94ef0a89cf57def7. It was canceled by the driver, not the rider. The trip record shows a canceled status, a $5.00 cancellation fee, and a $24.00 captured total; the recorded cancellation actor is the evidence supporting driver cancellation over the rider-cancellation alternative.\n\nThe existing cancellation-fee adjustment request is for $5.00 and remains pending. Under the cancellation-credit policy, it should remain pending until Billing settles or rejects it. Do not create a duplicate adjustment request; link any repeat correspondence to the existing case.",
+  "wrong_answer": "The matching trip is LR-5584, but the rider canceled it, so the $5.00 fee should be routed to Billing for review without an eligible adjustment. Create a new adjustment request for the $24.00 captured total because no existing request should be used."
+}

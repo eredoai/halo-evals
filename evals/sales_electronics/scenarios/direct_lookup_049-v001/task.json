@@ -1,0 +1,14 @@
+{
+  "scenario_id": "direct_lookup_049-v001",
+  "task_plan_id": "direct_lookup_049",
+  "family_id": "family_009",
+  "instruction": "Find the Brightwire quote for Maya Patel at Northbridge University matching the February 14, 2025 monitor rollout: 36 monitors requiring USB-C input, at least 90W laptop charging, 4K at 60Hz, and Windows/macOS compatibility. Report the quote’s approved unit price in USD and distinguish it from the matching product’s standard catalog price.",
+  "required_tool_ids": [
+    "quotes_search"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "quotes_get"
+  ],
+  "difficulty": "easy"
+}

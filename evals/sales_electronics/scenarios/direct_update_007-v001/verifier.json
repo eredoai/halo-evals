@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "target_updated_only",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows a JOIN before_rows b ON a.entity='quotes' AND b.entity='quotes' AND a.id=b.id WHERE a.id='645ee2d6bb462211' AND json_extract(a.data,'$.required_delivery_date')='2025-02-27' AND json_remove(a.data,'$.required_delivery_date')=json_remove(b.data,'$.required_delivery_date')) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "unrelated_quotes_preserved",
+        "sql": "SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM before_rows b LEFT JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity='quotes' AND b.id<>'645ee2d6bb462211' AND (a.id IS NULL OR a.data<>b.data)) AND NOT EXISTS (SELECT 1 FROM after_rows a LEFT JOIN before_rows b ON b.entity=a.entity AND b.id=a.id WHERE a.entity='quotes' AND a.id<>'645ee2d6bb462211' AND b.id IS NULL) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [
+      {
+        "entity": "quotes",
+        "record_id": "645ee2d6bb462211",
+        "fields": [
+          "required_delivery_date"
+        ]
+      }
+    ],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

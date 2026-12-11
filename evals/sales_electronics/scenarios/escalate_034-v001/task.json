@@ -1,0 +1,26 @@
+{
+  "scenario_id": "escalate_034-v001",
+  "task_plan_id": "escalate_034",
+  "family_id": "family_004",
+  "instruction": "For Oakridge Academy’s 20-unit office monitor rollout requested by Lucas Reed, compare BrightView 27Q (BW-MON-27Q) and BrightView 24H (BW-MON-24H) for delivery by February 25. Include each model’s capability, connector and compatibility differences, availability, and total merchandise price for all 20 units. The unresolved question is whether the buyer’s laptops require or support USB-C DisplayPort Alt Mode, and this exceeds current Sales owner Victor Morris’s product-compatibility authority. Escalate the complete comparison and unresolved question by direct Slack message to the Product Operations Solutions Specialist Marcus Green. Include the buyer and rollout context, quantity and delivery date, both product identifiers and comparison facts, each total price, the escalation trigger, and that the recommendation and any buyer delivery or purchase commitment remain pending until the specialist responds. Do not make a final recommendation, change any quote, or commit to the buyer.",
+  "required_tool_ids": [
+    "contacts_search",
+    "products_search",
+    "employees_search",
+    "operations_messaging.slack_find_user_by_email",
+    "operations_messaging.slack_send_direct_message"
+  ],
+  "allowed_tool_ids": [
+    "contacts_search",
+    "products_search",
+    "employees_search",
+    "operations_messaging.slack_find_user_by_email",
+    "operations_messaging.slack_send_direct_message",
+    "contacts_get",
+    "products_get",
+    "employees_get",
+    "operations_messaging.slack_find_user_by_name",
+    "sales_email.gmail_create_draft"
+  ],
+  "difficulty": "easy"
+}

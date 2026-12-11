@@ -1,0 +1,13 @@
+{
+  "scenario_id": "direct_lookup_025-v001",
+  "task_plan_id": "direct_lookup_025",
+  "family_id": "family_005",
+  "instruction": "For buyer quote 64082a4f20176ab7, report the expiry date currently recorded on the quote. Identify it explicitly as the quote validity date, and do not substitute the required delivery date.",
+  "required_tool_ids": [
+    "quotes_get"
+  ],
+  "allowed_tool_ids": [
+    "quotes_get"
+  ],
+  "difficulty": "easy"
+}

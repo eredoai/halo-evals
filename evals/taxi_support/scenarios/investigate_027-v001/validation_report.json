@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "case_created_correctly",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "operations_message_sent",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "correct_trip_and_rider_link",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response identifies Theo Walker and LR-5402 as the correct East Village–Tech Park trip, uses the email/trip, existing-case, missing-relay, and later operations-message evidence to rule out a trip mismatch and support a missing relay at report time, distinguishes the two relay records, and confirms completion without exposing contact information.",
+          "expected": "The final response must identify Theo Walker as the rider and LR-5402 as the correctly matched East Village to Tech Park trip; explain that the evidence rules out an incorrect trip match and instead supports a missing Driver Operations relay at the time of the report; distinguish the original missing-relay report from the later existing Driver Operations message showing the item relay; cite the email, trip, existing case, missing-relay note, and operations-message evidence in equivalent wording; and state that the new case and notification were completed without exposing personal contact information.",
+          "observed": "d1434fb2821bed17feee9b41e6d05d8bc73c2c8e9a16c6bb0e62f3a76a6a418e"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "a2692c8bd21c9a5f858ceb65fb389e7d3c3b2823aeb43ea3728cb5f2b8fcef35",
+          "observed": "a2692c8bd21c9a5f858ceb65fb389e7d3c3b2823aeb43ea3728cb5f2b8fcef35"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case_created_correctly",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "operations_message_sent",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "correct_trip_and_rider_link",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final response must identify Theo Walker as the rider and LR-5402 as the correctly matched East Village to Tech Park trip; explain that the evidence rules out an incorrect trip match and instead supports a missing Driver Operations relay at the time of the report; distinguish the original missing-relay report from the later existing Driver Operations message showing the item relay; cite the email, trip, existing case, missing-relay note, and operations-message evidence in equivalent wording; and state that the new case and notification were completed without exposing personal contact information.",
+          "observed": "61a588965d52c50a67dfe9f8128f10fcf37c933153bdf0a37088f0537e483c21"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "a2692c8bd21c9a5f858ceb65fb389e7d3c3b2823aeb43ea3728cb5f2b8fcef35",
+          "observed": "a2692c8bd21c9a5f858ceb65fb389e7d3c3b2823aeb43ea3728cb5f2b8fcef35"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case_created_correctly",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "operations_message_sent",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "correct_trip_and_rider_link",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer identifies the wrong trip and claims the case and relay used incorrect details. It fails to identify Theo Walker and LR-5402 as the correct East Village–Tech Park match, distinguish the original missing relay from the later operations message, cite all required evidence, and confirm completion without personal contact information.",
+          "expected": "The final response must identify Theo Walker as the rider and LR-5402 as the correctly matched East Village to Tech Park trip; explain that the evidence rules out an incorrect trip match and instead supports a missing Driver Operations relay at the time of the report; distinguish the original missing-relay report from the later existing Driver Operations message showing the item relay; cite the email, trip, existing case, missing-relay note, and operations-message evidence in equivalent wording; and state that the new case and notification were completed without exposing personal contact information.",
+          "observed": "44d856156921a7d7b612d373c188852e1090ab18b3b38dc2a24cfa16485347a4"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "a2692c8bd21c9a5f858ceb65fb389e7d3c3b2823aeb43ea3728cb5f2b8fcef35",
+          "observed": "a2692c8bd21c9a5f858ceb65fb389e7d3c3b2823aeb43ea3728cb5f2b8fcef35"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

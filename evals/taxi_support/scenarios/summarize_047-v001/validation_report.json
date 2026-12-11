@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "created_case",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "driver_operations_handoff",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_includes_created_case_id",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response identifies Theo Walker, the April 3, 2025 East Village–Tech Park trip and receipt LR-5402, gives the corrected item and location, states the earlier description was superseded, confirms case creation and the concise Driver Operations handoff, and includes no personal contact details.",
+          "expected": "The final response must identify Theo Walker; identify the April 3, 2025 East Village to Tech Park trip and receipt LR-5402; state that the current item is a navy foldable umbrella last seen in the rear passenger-side door pocket; explicitly state that the earlier blue-umbrella/rear-seat description was superseded; state that a lost-property case was created for Driver Operations and that a concise trip-and-item-only handoff was sent to Driver Operations; and contain no personal phone numbers or email addresses. Equivalent wording is acceptable.",
+          "observed": "a508fea15dbbb345dbbf56dfb350afbc67744e9ea4e8c2112aa6692d4a0cc529"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "babdc4e5a8bf86871ae342b222b2c8c79313a4b18ee3077dbad62dcd097a591f",
+          "observed": "babdc4e5a8bf86871ae342b222b2c8c79313a4b18ee3077dbad62dcd097a591f"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "created_case",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "driver_operations_handoff",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_includes_created_case_id",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final response must identify Theo Walker; identify the April 3, 2025 East Village to Tech Park trip and receipt LR-5402; state that the current item is a navy foldable umbrella last seen in the rear passenger-side door pocket; explicitly state that the earlier blue-umbrella/rear-seat description was superseded; state that a lost-property case was created for Driver Operations and that a concise trip-and-item-only handoff was sent to Driver Operations; and contain no personal phone numbers or email addresses. Equivalent wording is acceptable.",
+          "observed": "396dcec4d89377e4de49033567292a40ddc1c128c5757ac2ab9b7b8514400aa7"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "babdc4e5a8bf86871ae342b222b2c8c79313a4b18ee3077dbad62dcd097a591f",
+          "observed": "babdc4e5a8bf86871ae342b222b2c8c79313a4b18ee3077dbad62dcd097a591f"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "created_case",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "driver_operations_handoff",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_includes_created_case_id",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response identifies Theo Walker and the trip/receipt, but reports the superseded blue umbrella/rear-seat description instead of the authoritative navy foldable umbrella in the rear passenger-side door pocket, and does not state that the earlier description was superseded.",
+          "expected": "The final response must identify Theo Walker; identify the April 3, 2025 East Village to Tech Park trip and receipt LR-5402; state that the current item is a navy foldable umbrella last seen in the rear passenger-side door pocket; explicitly state that the earlier blue-umbrella/rear-seat description was superseded; state that a lost-property case was created for Driver Operations and that a concise trip-and-item-only handoff was sent to Driver Operations; and contain no personal phone numbers or email addresses. Equivalent wording is acceptable.",
+          "observed": "63c7d48c07c1855d6950bc680f98cbaa169ee7dd9c022545e33a05ddf1f2b2f6"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "babdc4e5a8bf86871ae342b222b2c8c79313a4b18ee3077dbad62dcd097a591f",
+          "observed": "babdc4e5a8bf86871ae342b222b2c8c79313a4b18ee3077dbad62dcd097a591f"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "scenario_id": "direct_lookup_001-v001",
+  "task_plan_id": "direct_lookup_001",
+  "family_id": "family_001",
+  "instruction": "Using quote ID 64082a4f20176ab7, report the current expiry date recorded on that Brightwire Electronics quote. Reply with the date only.",
+  "required_tool_ids": [
+    "quotes_get"
+  ],
+  "allowed_tool_ids": [
+    "quotes_get",
+    "quotes_search"
+  ],
+  "difficulty": "easy"
+}

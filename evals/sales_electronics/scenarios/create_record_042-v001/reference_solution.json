@@ -1,0 +1,233 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.patel@northbridge.edu subject:\"Northbridge monitor rollout request\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "contacts_search",
+      "arguments": {
+        "filters": {
+          "work_email": {
+            "$result": [
+              1,
+              "message",
+              "from"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "accounts_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "account"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "model_name": "BrightView 27Q",
+          "product_category": "monitor"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "employees_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "assigned_sales_rep"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_create",
+      "arguments": {
+        "values": {
+          "approved_unit_price_usd": {
+            "$result": [
+              4,
+              "records",
+              0,
+              "standard_unit_price_usd"
+            ]
+          },
+          "buyer": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "expiry_date": "2025-01-31",
+          "product": {
+            "$result": [
+              4,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "requested_quantity": 36,
+          "required_delivery_date": "2025-02-14",
+          "sales_rep": {
+            "$result": [
+              5,
+              "id"
+            ]
+          },
+          "stage": "draft"
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.patel@northbridge.edu subject:\"Northbridge monitor rollout request\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "contacts_search",
+      "arguments": {
+        "filters": {
+          "work_email": {
+            "$result": [
+              1,
+              "message",
+              "from"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "accounts_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "account"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "model_name": "BrightView 24H",
+          "product_category": "monitor"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "employees_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "assigned_sales_rep"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_create",
+      "arguments": {
+        "values": {
+          "approved_unit_price_usd": {
+            "$result": [
+              4,
+              "records",
+              0,
+              "standard_unit_price_usd"
+            ]
+          },
+          "buyer": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "expiry_date": "2025-01-31",
+          "product": {
+            "$result": [
+              4,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "requested_quantity": 24,
+          "required_delivery_date": "2025-02-05",
+          "sales_rep": {
+            "$result": [
+              5,
+              "id"
+            ]
+          },
+          "stage": "sent"
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Created exactly one draft quote for Maya Patel at Northbridge University: 36 BrightView 27Q monitors for delivery by February 14, 2025, at the catalog price of $429.00 per unit, with a January 31, 2025 expiry. Merchandise subtotal: $15,444 before tax and freight.",
+  "wrong_answer": "Created a sent quote for 24 BrightView 24H monitors for delivery by February 5, 2025, at $249.00 per unit, with a January 31, 2025 expiry."
+}

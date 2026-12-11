@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "case_followup_reconciled",
+        "sql": "SELECT CASE WHEN COUNT(*)=1 AND json_extract(data,'$.category')='fare_dispute' AND json_extract(data,'$.queue')='billing' AND json_extract(data,'$.rider_id')='C0d4ec065c1dc5c26' AND json_extract(data,'$.trip_id')='888d24e49a0eb094' AND instr(lower(json_extract(data,'$.issue_summary')),'lr-4821')>0 AND instr(lower(json_extract(data,'$.issue_summary')),'27.75')>0 AND instr(lower(json_extract(data,'$.issue_summary')),'31.75')>0 AND instr(lower(json_extract(data,'$.issue_summary')),'4.00')>0 AND instr(lower(json_extract(data,'$.promised_next_action')),'billing')>0 AND instr(lower(json_extract(data,'$.promised_next_action')),'4.00')>0 AND json_extract(data,'$.response_deadline')='2025-04-10T10:00:00+00:00' THEN 1 ELSE 0 END AS ok FROM after_rows WHERE entity='support_cases' AND id='fce4aec370a9a480'"
+      },
+      {
+        "id": "case_unchanged_fields",
+        "sql": "SELECT CASE WHEN json_extract(a.data,'$.rider_id')=json_extract(b.data,'$.rider_id') AND json_extract(a.data,'$.trip_id')=json_extract(b.data,'$.trip_id') AND json_extract(a.data,'$.category')=json_extract(b.data,'$.category') AND json_extract(a.data,'$.queue')=json_extract(b.data,'$.queue') AND json_extract(a.data,'$.status')=json_extract(b.data,'$.status') THEN 1 ELSE 0 END AS ok FROM before_rows b JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity='support_cases' AND b.id='fce4aec370a9a480'"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer must identify Maya Chen as the rider; match the email, case, and trip for receipt LR-4821 and the February 10 Old Town-to-Central Station ride; explain the agreements in sender/rider, receipt, date, route, fare-dispute category, and Billing ownership; identify that the email omits the itemized amounts; report 8.50 base + 14.25 metered + 2.00 tolls + 3.00 tip = 27.75 USD versus 31.75 USD captured, a 4.00 USD discrepancy; cite the relevant fields; and state that the case follow-up was updated for Billing to review the verified discrepancy while preserving the 2025-04-10 10:00 UTC deadline.",
+      "evidence_sql": "SELECT json_extract(r.data,'$.name') AS rider_name, json_extract(r.data,'$.registered_email') AS rider_email, json_extract(t.data,'$.receipt_reference') AS receipt_reference, json_extract(t.data,'$.pickup_time') AS pickup_time, json_extract(t.data,'$.pickup_area') AS pickup_area, json_extract(t.data,'$.dropoff_area') AS dropoff_area, json_extract(t.data,'$.base_fare_usd') AS base_fare_usd, json_extract(t.data,'$.metered_fare_usd') AS metered_fare_usd, json_extract(t.data,'$.tolls_usd') AS tolls_usd, json_extract(t.data,'$.tip_usd') AS tip_usd, json_extract(t.data,'$.total_captured_usd') AS total_captured_usd, json_extract(c.data,'$.category') AS case_category, json_extract(c.data,'$.queue') AS case_queue, json_extract(c.data,'$.response_deadline') AS response_deadline, json_extract(c.data,'$.issue_summary') AS case_issue_summary, json_extract(c.data,'$.promised_next_action') AS case_promised_next_action, json_extract(m.value,'$.from_') AS email_from, json_extract(m.value,'$.subject') AS email_subject, json_extract(m.value,'$.body_plain') AS email_body FROM before_rows r JOIN before_rows t ON t.entity='trips' AND t.id='888d24e49a0eb094' JOIN before_rows c ON c.entity='support_cases' AND c.id='fce4aec370a9a480' JOIN before_apps g ON g.app='gmail' JOIN json_each(json_extract(g.data,'$.messages')) m ON json_extract(m.value,'$.id')='7e227c7103d9d8cf' WHERE r.entity='riders' AND r.id='C0d4ec065c1dc5c26'"
+    },
+    "updates": [
+      {
+        "entity": "support_cases",
+        "record_id": "fce4aec370a9a480",
+        "fields": [
+          "issue_summary",
+          "response_deadline",
+          "promised_next_action"
+        ]
+      }
+    ],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

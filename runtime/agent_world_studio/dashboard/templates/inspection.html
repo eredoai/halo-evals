@@ -1,0 +1,196 @@
+{% from "macros.html" import badge, empty, raw, report_notes, hidden_fields %}
+<div id="inspection"
+     class="review-grid"
+     hx-target="#inspection"
+     hx-swap="outerHTML show:none">
+  <aside class="panel list-panel">
+    <div class="panel-head">
+      <h2>Scenarios</h2>
+      <span class="count">{{ scenario_ids|length }}</span>
+    </div>
+    <div class="scenario-list">
+      {% for name in scenario_ids %}
+        <a class="list-item"
+           href="{{ link(output=output,scenario=name,category=none,seed=none,p=none,collection=none,records=none,replay=none) }}"
+           {% if name==scenario.id %}aria-current="true"{% endif %}>{{ name|replace('_', ' ') }}</a>
+      {% endfor %}
+    </div>
+  </aside>
+  <section class="panel inspector">
+    <header class="inspect-head">
+      <p class="eyebrow">{{ task.difficulty }} difficulty</p>
+      <h2>{{ scenario.family_id|replace('_', ' ')|capitalize }}</h2>
+      <code>{{ scenario.id }}</code>
+      {% if source_world %}
+        <p class="inspect-source">
+          <a href="{{ link('worlds',world=source_world.path.relative_to(root)) }}"
+             hx-target="#workspace"
+             hx-swap="outerHTML show:window:top">{{ display_name(source_world) }} · {{ scenario.world_revision[:8] }} ↗</a>
+        </p>
+      {% endif %}
+    </header>
+    <nav class="tabs inset" aria-label="Scenario details">
+      {% for key,label in [('instruction','Instruction'),('state','Initial state'),('verifier','Verifier replays')] %}
+        <a href="{{ link(output=output,scenario=scenario.id,tab=key,category=none,seed=none,collection=none,p=none,records=none,replay=none) }}"
+           {% if key==tab %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="inspect-body">
+      {% if tab=="instruction" %}
+        <h3>Agent instruction</h3>
+        <p class="instruction">{{ task.instruction }}</p>
+        <dl class="facts">
+          <dt>Task plan</dt>
+          <dd>
+            {% if plan_output %}
+              <a href="{{ link('plans',output=plan_output,family=scenario.family_id,plan=scenario.task_plan_id) }}"
+                 hx-target="#workspace" hx-swap="outerHTML show:window:top">{{ scenario.task_plan_id }}</a>
+            {% else %}
+              {{ scenario.task_plan_id }}
+            {% endif %}
+          </dd>
+          <dt>Required tools</dt>
+          <dd>
+            {{ task.required_tool_ids|join(", ") }}
+          </dd>
+          <dt>Allowed tools</dt>
+          <dd>
+            {{ task.allowed_tool_ids|join(", ") }}
+          </dd>
+        </dl>
+        {{ raw('Scenario contract and revisions',scenario) }}
+      {% elif tab=="state" %}
+        <h3>Initial state</h3>
+        {% if scenario.clock %}
+          <p>
+            Simulated clock · <code>{{ scenario.clock.isoformat() }}</code>
+          </p>
+        {% endif %}
+        {% if scenario.chronology %}
+          {{ raw('Chronology rules',scenario.model_dump(mode='json').chronology) }}{% endif %}
+        {% if validation and validation.chronology %}
+          <div class="table-wrap">
+            <table>
+              <caption>Chronology observations</caption>
+              <thead>
+                <tr>
+                  {% for label in ['Rule','Entity','Record','Date field','Observed date','Simulated UTC date'] %}
+                    <th>{{ label }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for v in validation.chronology %}
+                  <tr>
+                    <td>{{ v.rule_id }}</td>
+                    <td>{{ v.entity }}</td>
+                    <td>{{ v.record_id }}</td>
+                    <td>{{ v.date_field }}</td>
+                    <td>{{ v.observed_date }}</td>
+                    <td>{{ v.clock_date }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+        {% if scenario.branch %}
+          {% set b = scenario.branch %}
+          <div class="table-wrap">
+            <table>
+              <caption>Realized conditional branch</caption>
+              <thead>
+                <tr>
+                  {% for label in ['Source field','Equals','Observed','Branch','Selected source'] %}
+                    <th>{{ label }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{{ b.source.role }}.{{ b.source.field }}</td>
+                  <td>{{ b.equals|pretty }}</td>
+                  <td>{{ b.observed|pretty }}</td>
+                  <td>{{ 'Matched' if b.matches else 'Otherwise' }}</td>
+                  <td>{{ b.selected_source.role }}.{{ b.selected_source.field }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+        {% if scenario.parameters or scenario.sampling %}
+          {{ raw('Parameters and sampling',{'parameters':scenario.parameters,'sampling':scenario.sampling}) }}{% endif %}
+        <nav class="chips" aria-label="Seed data">
+          {% for label in ['Business rows','Application payloads','Identity mappings'] %}
+            <a href="{{ link(category=label,seed=none,collection=none,records=none,p=none) }}"
+               {% if category==label %}aria-current="true"{% endif %}>{{ label }}</a>
+          {% endfor %}
+        </nav>
+        {% if seed_files %}
+          <nav class="file-links" aria-label="Seed files">
+            {% for f in seed_files %}
+              <a href="{{ link(seed=f.name,p=none,records=none,collection=none) }}"
+                 {% if file==f %}aria-current="true"{% endif %}>{{ f.name }}</a>
+            {% endfor %}
+          </nav>
+          {% include "preview.html" %}
+        {% else %}
+          {{ empty("No saved files in this category") }}{% endif %}
+      {% elif tab=="verifier" %}
+        <p class="eyebrow">Evaluator only</p>
+        <h3>Replay evidence</h3>
+        <details>
+          <summary>Agent instruction</summary>
+          <p class="instruction">{{ task.instruction }}</p>
+        </details>
+        {% if validation %}
+          <p>Scenario validation · {{ badge(validation.status) }}</p>
+          {{ report_notes(validation) }}
+          {% if validation.replays %}
+            {% set selected_case = query.get('replay',validation.replays[0].case) %}
+            <nav class="chips" aria-label="Replay cases">
+              {% for r in validation.replays %}
+                <a href="{{ link(output=output,scenario=scenario.id,tab='verifier',replay=r.case) }}"
+                   {% if r.case==selected_case %}aria-current="true"{% endif %}>{{ r.case|replace('_', ' ')|capitalize }} · {{ r.score }}/1</a>
+              {% endfor %}
+            </nav>
+            {% for r in validation.replays if r.case==selected_case %}
+              <h3 class="case-heading">{{ r.case }} · Score {{ r.score }}</h3>
+              {% for a in r.assertions|sort(attribute='passed') %}
+                <details class="assertion" {% if loop.first or not a.passed %}open{% endif %}>
+                  <summary><span>{{ a.id }}</span> {{ badge('passed' if a.passed else 'failed') }}</summary>
+                  <p>{{ a.evidence }}</p>
+                  <div class="value-pair">
+                    <div>
+                      <small>Expected</small><pre>{{ a.expected|pretty }}</pre>
+                    </div>
+                    <div>
+                      <small>Observed</small><pre>{{ a.observed|pretty }}</pre>
+                    </div>
+                  </div>
+                </details>
+              {% endfor %}
+            {% else %}
+              {{ empty('Replay case unavailable', 'Choose a saved replay case above.') }}{% endfor %}
+          {% else %}
+            <p class="note">No saved replay cases.</p>
+          {% endif %}
+        {% else %}
+          {{ empty("Replay evidence is missing") }}{% endif %}
+        {% if verifier %}
+          <h3>Required assertions</h3>
+          {% for a in verifier.assertions %}
+            {{ raw(a.id ~ ' · ' ~ a.type,a) }}{% endfor %}
+          {% if verifier.policy_assertions %}
+            {{ raw('Scored policies',verifier.policy_assertions) }}{% endif %}
+          <small>Scoring · {{ verifier.scoring }}</small>
+        {% else %}
+          <p class="note">The scenario verifier is missing.</p>
+        {% endif %}
+        {% if reference %}
+          {{ raw('Private reference and negative actions',reference) }}{% endif %}
+      {% else %}
+        {{ empty('Unknown scenario view', 'Choose a tab above.') }}{% endif %}
+    </div>
+  </section>
+</div>

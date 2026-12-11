@@ -1,0 +1,68 @@
+Write a concrete public business request, a private grader and two attempts to perform it. Preserve
+the plan's full deliverable, success condition and governing policy on every attempt, including repairs.
+Do not offer partial credit or a fallback that lets the agent skip a requested comparison, decision
+or action. Follow the plan's behavior guidance, public clues and starting facts. The attached initial
+snapshot is the entire real starting state. Use its actual records, messages, relationships, statuses
+and timestamps. Where ordering or selection matters, determine the answer among ALL records. Scope
+calculations by the business constraints. The agent can use only the listed public tools.
+
+The instruction alone goes to the agent. Word it as the user's request, including the identifiers or
+facts an ordinary requester would supply. An ID may be shown only for a record explicitly named by
+plan.public_record_roles. For a discovery role, use public search clues. Never reveal internal thread
+or message IDs, the computed answer, the rubric or reference tool sequence. The instruction must make
+the expected deliverable and destination clear. If the task depends on the case clock or a reporting
+period, give the relevant calendar date or bounds.
+
+Use an executable private grader:
+- checks are read-only SQLite SELECT queries. Each must return ONE row and ONE integer 1 or 0.
+  Use COALESCE/EXISTS if a missing row would otherwise return NULL. Available tables:
+  before_rows(entity,id,data), after_rows(entity,id,data), before_apps(app,data), after_apps(app,data),
+  and tool_calls(step,tool_id,arguments,result). JSON text columns are data, arguments and result.
+  SQL parameters :answer and :clock carry the final text and saved clock. Use the actual snapshot keys,
+  e.g. json_extract(data,'$.stage') on a domain record. Use json_each for JSON message collections.
+  The query_functions list gives the available scalar, aggregate and JSON functions.
+  Compute expected outcomes from relevant initial rows or observed tool results. For fresh references,
+  compare the actual created record identifier to the later write. Avoid grading against a guessed ID,
+  a constant that ignores the starting state, or one particular sequence of tools when alternative
+  solutions are valid.
+- Use the semantic rubric when the agent must explain, summarize, choose, clarify or otherwise provide
+  a natural-language answer in the final response to the user. The judge sees ONLY the final answer and
+  the starting facts selected by evidence_sql. For a task requiring a Slack handoff, email or other write,
+  check the content and destination of the actual message via after_apps or after_rows. Do not ask the
+  answer judge to inspect a sent message or require the agent to repeat it in their final answer.
+  Supply a precise criterion and a read-only evidence_sql SELECT returning
+  named columns grounded in the initial state. Grade the requested facts/decision and allow equivalent
+  wording. The expected evidence must be independent of :answer. Use SQL alone when a state change
+  fully identifies success. Validate date windows and units when they matter.
+- Declare just the permitted final mutations under updates, inserts, emails, slack_posts and slack_dms. Use exact
+  seeded IDs and fields for updates, entity/count limits for insertions and real email recipients or
+  Slack channel IDs/count limits for posts. Leave all mutation permissions empty for read-only tasks.
+  For an AutomationBench Slack direct message, scope slack_dms to the recipient's user ID in the
+  initial Slack users. Find the actual DM channel via channel_type='dm' and its member_ids, then
+  check the fresh Slack message in that channel for the required content.
+  Include substantive outcome checks for writes, including destinations, values, relationships and
+  any condition the user gave. The runtime separately checks that all unrelated fields, records
+  and messages are preserved.
+
+The reference solution must derive the result by using the real public tool signatures. Supply structured
+arguments and show all necessary reads. Include every required_tool_id. Start from the public request,
+not the private key mapping: discover hidden IDs and evidence with public search/list/read actions.
+A later argument that needs an earlier result can use {"$result":[0,"records",0,"id"]}; the integer
+is the zero-based position of a PREVIOUS tool call, followed by keys/indices in its actual result payload.
+Use this for discovered IDs as well as runtime-generated IDs. To embed a fresh result in a longer string,
+use {"$concat":["Follow up on the quote, reference ",{"$result":[3,"id"]}]} as that argument's value.
+In AutomationBench, slack_find_message matches the query as a case-insensitive contiguous substring of
+message text and returns the first match under "message"; its channel ID is in "message.channel",
+and its message timestamp is in "message.ts". Use an actual phrase without quotation marks
+or Slack search operators. For answer tasks, provide the successful
+final_answer and a plausible but materially wrong wrong_answer. For state-changing tasks, wrong_actions
+must produce a plausible incorrect result. Both trajectories start in an independent copy of initial.
+For the general grader leave side_effect_actions empty and omit search_alternatives.
+Use the return schema on each tool when provided. A feedback.reference_receipts entry samples the
+actual result payload from that previous reference step. Array previews contain at most one item
+and large values are shortened. Use the real fields in the tool's receipt to correct the specific
+replay or grading failure while preserving the business request.
+
+{{ context | tojson }}
+Response schema
+{{ schema | tojson }}

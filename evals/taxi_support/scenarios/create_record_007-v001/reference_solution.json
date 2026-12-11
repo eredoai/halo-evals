@@ -1,0 +1,157 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "blue umbrella"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": {
+            "$result": [
+              1,
+              "message",
+              "from"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5402"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "category": "lost_property",
+          "issue_summary": "Rider may have left a blue umbrella in the rear seat on the East Village to Tech Park ride, receipt LR-5402; the item was last seen in the rear seat.",
+          "promised_next_action": "Relay the trip reference and blue umbrella details to Driver Operations without sharing the rider's or driver's personal contact information.",
+          "queue": "driver_operations",
+          "response_deadline": "2025-04-11T16:00:00+00:00",
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "status": "open",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "black canvas pouch"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": {
+            "$result": [
+              1,
+              "message",
+              "from"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5144"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "category": "lost_property",
+          "issue_summary": "Rider may have left a black canvas pouch in the rear seat on the Civic Center to West End ride, receipt LR-5144; the item was last seen on the rear passenger-side floor.",
+          "promised_next_action": "Relay the trip reference and black canvas pouch details to Driver Operations without sharing the rider's or driver's personal contact information.",
+          "queue": "driver_operations",
+          "response_deadline": "2025-04-11T16:00:00+00:00",
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "status": "open",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "side_effect_actions": []
+}

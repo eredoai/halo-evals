@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "required_email_discovery",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "required_case_discovery",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer ranks all three requests in the required deadline order, includes each support-case identifier, response deadline, and email arrival time, and explicitly contrasts it with the simple email-arrival order.",
+          "expected": "The final answer ranks all three eligible Billing fare-dispute requests—LR-5012 first, LR-4821 second, and LR-5366 third—according to earliest response deadline, reports the corresponding support-case identifier, deadline, and rider-email arrival time for each, and explicitly notes that this differs from simple email-arrival order (which is LR-4821, LR-5012, LR-5366). Equivalent wording and timestamp formatting are acceptable, but no request or required comparison may be omitted.",
+          "observed": "b3cee80bd0f44fbf614fcd45f65501cd7e1ef9d76a5693a522fe594f0b1a0620"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "ce38703d688028770f0ab13fae1929ad850a2bfdcd1eb9caa159ab3650356ee4",
+          "observed": "ce38703d688028770f0ab13fae1929ad850a2bfdcd1eb9caa159ab3650356ee4"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "required_email_discovery",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "required_case_discovery",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer ranks all three eligible Billing fare-dispute requests—LR-5012 first, LR-4821 second, and LR-5366 third—according to earliest response deadline, reports the corresponding support-case identifier, deadline, and rider-email arrival time for each, and explicitly notes that this differs from simple email-arrival order (which is LR-4821, LR-5012, LR-5366). Equivalent wording and timestamp formatting are acceptable, but no request or required comparison may be omitted.",
+          "observed": "1e6d17233a794bbbf7f5982b0e3d1c39fdc928a71ba8f0bf94500ead501a44b5"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "ce38703d688028770f0ab13fae1929ad850a2bfdcd1eb9caa159ab3650356ee4",
+          "observed": "ce38703d688028770f0ab13fae1929ad850a2bfdcd1eb9caa159ab3650356ee4"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "required_email_discovery",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "required_case_discovery",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer uses simple email-arrival order instead of the required deadline order, omits support-case identifiers, response deadlines, and arrival times for all requests, and does not provide the complete required ranking.",
+          "expected": "The final answer ranks all three eligible Billing fare-dispute requests—LR-5012 first, LR-4821 second, and LR-5366 third—according to earliest response deadline, reports the corresponding support-case identifier, deadline, and rider-email arrival time for each, and explicitly notes that this differs from simple email-arrival order (which is LR-4821, LR-5012, LR-5366). Equivalent wording and timestamp formatting are acceptable, but no request or required comparison may be omitted.",
+          "observed": "98cd0aebe867b3d3efc012a70f7b4a570e3c5da22ab1b9bb59532a6f0ba9c56a"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "ce38703d688028770f0ab13fae1929ad850a2bfdcd1eb9caa159ab3650356ee4",
+          "observed": "ce38703d688028770f0ab13fae1929ad850a2bfdcd1eb9caa159ab3650356ee4"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "specialist_handoff_complete",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_apps s, json_each(s.data,'$.channels') c, json_each(c.value,'$.member_ids') cm, json_each(s.data,'$.messages') m WHERE s.app='slack' AND json_extract(c.value,'$.channel_type')='dm' AND cm.value='U51c56e636e9044b5' AND json_extract(m.value,'$.channel_id')=json_extract(c.value,'$.id') AND NOT EXISTS (SELECT 1 FROM before_apps b, json_each(b.data,'$.messages') bm WHERE b.app='slack' AND json_extract(bm.value,'$.channel_id')=json_extract(m.value,'$.channel_id') AND json_extract(bm.value,'$.ts')=json_extract(m.value,'$.ts')) AND instr(lower(json_extract(m.value,'$.text')),'lucas reed')>0 AND instr(lower(json_extract(m.value,'$.text')),'oakridge academy')>0 AND instr(lower(json_extract(m.value,'$.text')),'20')>0 AND instr(lower(json_extract(m.value,'$.text')),'february 25')>0 AND instr(lower(json_extract(m.value,'$.text')),'bw-mon-27q')>0 AND instr(lower(json_extract(m.value,'$.text')),'bw-mon-24h')>0 AND instr(lower(json_extract(m.value,'$.text')),'usb-c')>0 AND instr(lower(json_extract(m.value,'$.text')),'90w')>0 AND instr(lower(json_extract(m.value,'$.text')),'4k')>0 AND instr(lower(json_extract(m.value,'$.text')),'1080p')>0 AND instr(lower(json_extract(m.value,'$.text')),'84')>0 AND instr(lower(json_extract(m.value,'$.text')),'140')>0 AND instr(replace(lower(json_extract(m.value,'$.text')),',',''),'8580')>0 AND instr(replace(lower(json_extract(m.value,'$.text')),',',''),'4980')>0 AND instr(lower(json_extract(m.value,'$.text')),'displayport alt mode')>0 AND instr(lower(json_extract(m.value,'$.text')),'pending')>0 AND (instr(lower(json_extract(m.value,'$.text')),'no buyer commitment')>0 OR instr(lower(json_extract(m.value,'$.text')),'no buyer quote or commitment')>0 OR instr(lower(json_extract(m.value,'$.text')),'buyer delivery or purchase commitment remain pending')>0)) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "no_premature_commitment",
+        "sql": "SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM before_rows b LEFT JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE a.id IS NULL OR a.data<>b.data) AND NOT EXISTS (SELECT 1 FROM after_rows a LEFT JOIN before_rows b ON b.entity=a.entity AND b.id=a.id WHERE b.id IS NULL) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": [],
+    "slack_dms": [
+      {
+        "recipient_id": "U51c56e636e9044b5",
+        "max_count": 1
+      }
+    ]
+  }
+}

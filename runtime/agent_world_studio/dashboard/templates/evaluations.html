@@ -1,0 +1,48 @@
+<header class="heading">
+  <h1>Evaluations</h1>
+  <a href="{{ link('evaluations', artifacts=1) }}">Browse evaluation artifacts</a>
+</header>
+{% if current %}
+  <section class="panel padded">
+    <h2>{% if current.config %}{{ current.config.model }} · {{ current.config.backend }}{% else %}Unreadable evaluation{% endif %}</h2>
+    <p><code>{{ current.path }}</code></p>
+    {% if current.problem %}<p class="alert error">{{ current.problem }}</p>{% endif %}
+    {% if current.scores %}
+      <p>Bundle <code>{{ current.scores.bundle_revision }}</code></p>
+      {% for episode in current.scores.episodes %}
+        <details class="disclosure">
+          <summary>{{ episode.scenario_id }} · Score {{ episode.score }}</summary>
+          {% if bundle_path %}<a href="{{ link('scenarios', output=bundle_path, scenario=episode.scenario_id) }}">Inspect scenario</a>{% endif %}
+          <dl class="facts">
+            {% for assertion, passed in episode.assertions.items() %}<dt>{{ assertion }}</dt><dd>{{ badge('passed' if passed else 'failed') }}</dd>{% endfor %}
+          </dl>
+        </details>
+      {% endfor %}
+    {% endif %}
+    <h3>Run artifacts</h3>
+    {% for path in artifacts %}{{ path_link(path, link('files', file=path)) }}{% endfor %}
+  </section>
+{% endif %}
+<section class="panel padded">
+  <div class="panel-head"><h2>Runs</h2>
+    {% if query.get('revision') %}<a href="{{ link('evaluations') }}">All revisions</a>{% endif %}
+  </div>
+  {% if runs %}
+    <div class="table-wrap"><table class="inventory evaluation-runs">
+      <thead><tr><th>Model</th><th>Backend / harness</th><th>Revision</th><th>Status</th><th>Scenarios passed</th></tr></thead>
+      <tbody>
+        {% for row in runs %}
+          <tr>
+            <td><a href="{{ link('evaluations', run=row.path, revision=query.get('revision')) }}">{{ row.config.model if row.config else 'Inspect run' }}</a><small class="row-path">{{ row.path }}</small></td>
+            <td data-label="Backend / harness">{% if row.config %}{{ row.config.backend }}<small class="row-path">{{ row.config.harness }}</small>{% else %}—{% endif %}</td>
+            <td data-label="Revision">{% if row.revision %}<a href="{{ link('evaluations', revision=row.revision) }}"><code>{{ row.revision[:8] }}</code></a>{% else %}—{% endif %}</td>
+            <td data-label="Status">{{ badge(row.status) }}</td>
+            <td data-label="Scenarios passed">{{ (row.passed|string ~ ' / ' ~ row.scores.episodes|length) if row.scores else '—' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  {% else %}
+    {{ empty('No evaluation runs', 'Run agws evaluate with its output directory inside this workspace.') }}
+  {% endif %}
+</section>

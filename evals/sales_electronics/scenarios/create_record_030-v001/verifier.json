@@ -1,0 +1,28 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "follow_up_created",
+        "sql": "SELECT CASE WHEN (SELECT count(*) FROM after_rows WHERE entity='follow_ups')=(SELECT count(*) FROM before_rows WHERE entity='follow_ups')+1 AND EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='follow_ups' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='follow_ups' AND b.id=a.id) AND json_extract(a.data,'$.quote')=(SELECT b.id FROM before_rows b WHERE b.entity='quotes' AND json_extract(b.data,'$.requested_quantity')=60 AND json_extract(b.data,'$.approved_unit_price_usd')=109.0 AND json_extract(b.data,'$.expiry_date')='2025-02-03' AND json_extract(b.data,'$.stage')='pending_approval' AND json_extract(b.data,'$.product')=(SELECT p.id FROM before_rows p WHERE p.entity='products' AND json_extract(p.data,'$.model_name')='ClearTalk 40')) AND json_extract(a.data,'$.owner')=(SELECT json_extract(b.data,'$.sales_rep') FROM before_rows b WHERE b.entity='quotes' AND b.id=(SELECT q.id FROM before_rows q WHERE q.entity='quotes' AND json_extract(q.data,'$.requested_quantity')=60 AND json_extract(q.data,'$.approved_unit_price_usd')=109.0 AND json_extract(q.data,'$.expiry_date')='2025-02-03' AND json_extract(q.data,'$.stage')='pending_approval' AND json_extract(q.data,'$.product')=(SELECT p.id FROM before_rows p WHERE p.entity='products' AND json_extract(p.data,'$.model_name')='ClearTalk 40'))) AND json_extract(a.data,'$.action')='Contact Harborview buyer with the approved ClearTalk 40 quote at $109 per unit before the quote expires' AND json_extract(a.data,'$.due_date')='2025-02-03' AND json_extract(a.data,'$.status')='open') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "quote_unchanged",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM before_rows b JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity='quotes' AND b.id=(SELECT q.id FROM before_rows q WHERE q.entity='quotes' AND json_extract(q.data,'$.requested_quantity')=60 AND json_extract(q.data,'$.approved_unit_price_usd')=109.0 AND json_extract(q.data,'$.expiry_date')='2025-02-03' AND json_extract(q.data,'$.stage')='pending_approval' AND json_extract(q.data,'$.product')=(SELECT p.id FROM before_rows p WHERE p.entity='products' AND json_extract(p.data,'$.model_name')='ClearTalk 40')) AND a.data=b.data) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "follow_ups",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "scenario_id": "ask_for_clarification_026-v001",
+  "task_plan_id": "ask_for_clarification_026",
+  "family_id": "family_006",
+  "instruction": "Please review my emailed fare concern about my Old Town ride. I’m Maya Chen (maya.chen@example.test), and the email is about a Lantern Ride fare issue. Use the rider and trip records to identify the correct trip. If the available details match more than one trip, ask me for a specific distinguishing detail—such as the trip date, pickup area, or receipt reference—before comparing fare components or routing a dispute. Do not create or change any case or adjustment while waiting for my clarification.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "riders_search",
+    "trips_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "riders_search",
+    "trips_search",
+    "support_email_inbox.gmail_get_email_by_id",
+    "trips_get"
+  ],
+  "difficulty": "easy"
+}

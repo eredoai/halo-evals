@@ -1,0 +1,10 @@
+{
+  "id": "investigate_039-v001",
+  "world_revision": "662ce5396d36fd215fa4f5e7f4c2214440abf51bf2afb71090b05d9e7790ea7c",
+  "task_plan_id": "investigate_039",
+  "family_id": "family_009",
+  "state_revision": "45bb13680acddcc1063b331f88b0c31197ba14c2f56775bc9f7af3444b987e88",
+  "verifier_revision": "8052aa328d26495c200b5a7b2116c7d5889429acb2d9a731438eaecf92612260",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

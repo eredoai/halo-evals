@@ -1,0 +1,193 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "approved"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            2,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            3,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_update_dates",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "id"
+          ]
+        },
+        "changes": {
+          "required_delivery_date": "2025-02-18",
+          "expiry_date": {
+            "$result": [
+              1,
+              "expiry_date"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            5,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "approved"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            2,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            3,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_update_dates",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "id"
+          ]
+        },
+        "changes": {
+          "required_delivery_date": "2025-02-19",
+          "expiry_date": {
+            "$result": [
+              1,
+              "expiry_date"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            5,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The matching approved quote was updated and verified with a required delivery date of February 18, 2025. All other quote fields and unrelated quotes were preserved.",
+  "wrong_answer": "The matching approved quote was updated and verified with a required delivery date of February 19, 2025."
+}

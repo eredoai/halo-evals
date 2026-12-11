@@ -1,0 +1,194 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:theo.walker@example.test subject:\"Follow-up lost item\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "theo.walker@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "receipt_reference": "LR-5402"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "category": "lost_property",
+          "queue": "driver_operations",
+          "status": "open",
+          "response_deadline": "2025-04-11T15:00:00+00:00",
+          "issue_summary": "Blue umbrella left in trip LR-5402 from East Village to Tech Park; last seen on the rear passenger-side floor. Evidence reviewed: the rider-support email and the verified rider and trip records.",
+          "promised_next_action": "Driver Operations will check the trip using the trip reference and item details, then report its finding to Rider Support."
+        }
+      }
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_send_channel_message",
+      "arguments": {
+        "channel_name": "driver-operations",
+        "text": {
+          "$concat": [
+            "Next-shift lost-property handoff: support case ",
+            {
+              "$result": [
+                4,
+                "id"
+              ]
+            },
+            " is open for trip LR-5402. Item: blue umbrella. Last seen: rear passenger-side floor. Evidence reviewed: the rider-support email plus verified rider and trip records. Promised next action: Driver Operations will check the trip using the trip reference and item details, then report its finding to Rider Support. No personal contact details included."
+          ]
+        },
+        "as_bot": true,
+        "add_edit_link": false,
+        "unfurl": false,
+        "link_names": false
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:theo.walker@example.test subject:\"Follow-up lost item\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "theo.walker@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "receipt_reference": "LR-5402"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "category": "lost_property",
+          "queue": "rider_support",
+          "status": "open",
+          "response_deadline": "2025-04-11T15:00:00+00:00",
+          "issue_summary": "Blue umbrella reported for LR-5402, last seen in the vehicle.",
+          "promised_next_action": "Rider Support will investigate the lost item."
+        }
+      }
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_send_channel_message",
+      "arguments": {
+        "channel_name": "rider-support",
+        "text": "Next shift: case opened for LR-5402 and a blue umbrella. Rider Support will investigate.",
+        "as_bot": true,
+        "add_edit_link": false,
+        "unfurl": false,
+        "link_names": false
+      }
+    }
+  ],
+  "side_effect_actions": []
+}

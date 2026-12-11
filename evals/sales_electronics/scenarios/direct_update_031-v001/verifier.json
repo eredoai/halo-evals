@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "target_updated_only_expiry",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM before_rows b JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity='quotes' AND b.id='64082a4f20176ab7' AND json_extract(a.data,'$.expiry_date')='2025-02-20' AND json_remove(a.data,'$.expiry_date')=json_remove(b.data,'$.expiry_date')) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "control_unchanged",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM before_rows b JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity='quotes' AND b.id='4ada819da660e5ce' AND a.data=b.data) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [
+      {
+        "entity": "quotes",
+        "record_id": "64082a4f20176ab7",
+        "fields": [
+          "expiry_date"
+        ]
+      }
+    ],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

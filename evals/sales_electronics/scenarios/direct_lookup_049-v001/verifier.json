@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The answer identifies the matching Maya Patel/Northbridge University quote for 36 BrightView 27Q monitors due 2025-02-14 and states its approved unit price as $399 USD per monitor. It must distinguish that approved quote price from the product’s standard catalog price of $429 USD per monitor; equivalent wording is acceptable.",
+      "evidence_sql": "SELECT q.id AS quote_id, json_extract(c.data,'$.name') AS buyer_name, json_extract(a.data,'$.organization_name') AS organization_name, json_extract(q.data,'$.requested_quantity') AS quantity, json_extract(p.data,'$.model_name') AS model_name, json_extract(q.data,'$.required_delivery_date') AS delivery_date, json_extract(q.data,'$.approved_unit_price_usd') AS approved_unit_price_usd, json_extract(p.data,'$.standard_unit_price_usd') AS standard_unit_price_usd FROM before_rows q JOIN before_rows c ON c.entity='contacts' AND c.id=json_extract(q.data,'$.buyer') JOIN before_rows a ON a.entity='accounts' AND a.id=json_extract(c.data,'$.account') JOIN before_rows p ON p.entity='products' AND p.id=json_extract(q.data,'$.product') WHERE q.entity='quotes' AND json_extract(c.data,'$.name')='Maya Patel' AND json_extract(a.data,'$.organization_name')='Northbridge University' AND json_extract(q.data,'$.requested_quantity')=36 AND json_extract(q.data,'$.required_delivery_date')='2025-02-14' AND json_extract(p.data,'$.model_name')='BrightView 27Q'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "scenario_id": "apply_policy_033-v001",
+  "task_plan_id": "apply_policy_033",
+  "family_id": "family_003",
+  "instruction": "As of April 10, 2025 at 09:30 UTC, apply Brightwire’s governing quote-expiry policy to Northbridge University’s single-product February rollout quote: Maya Patel requested 36 BrightView 27Q monitors with USB-C input, 90W laptop charging, 4K at 60Hz, Windows/macOS compatibility, and delivery by February 14. Locate the quote-validity policy in the sales mailbox and the matching quote using these public clues. In your final response, state whether the quote may be used as-is or requires refreshed Deal Desk pricing, identify the policy fact controlling the decision, and clearly distinguish an active offer from an expired quote. Do not change records or send messages.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "quotes_get"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "quotes_get"
+  ],
+  "difficulty": "easy"
+}

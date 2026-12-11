@@ -1,0 +1,21 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": "64082a4f20176ab7"
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": "64082a4f20176ab7"
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Quote 64082a4f20176ab7 is valid through January 31, 2025; its recorded expiry date is 2025-01-31.",
+  "wrong_answer": "The quote's delivery date is February 14, 2025."
+}

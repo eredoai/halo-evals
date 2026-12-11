@@ -1,0 +1,21 @@
+Propose a small set of named tools for reading and updating the business records.
+Cover the main entities and relationships in the domain model. Give each tool a
+unique ID that identifies its entity and operation.
+
+- Use get to read one record by id. Select the minimum useful read_fields.
+- Use search for equality filters on selected filter_fields and return read_fields.
+- Cover every field in writable_fields with at least one update tool for its
+  entity. Each update tool can cover a subset of that entity's approved fields.
+  Select the read_fields to return after the update. If writable_fields is empty,
+  omit update tools.
+- For every entity in creatable_fields, provide a create tool using the authorized write_fields and all required fields. The runtime assigns the new record ID.
+
+Every entity has an implicit string id. Include it in read_fields where callers
+need to identify records. Use filter_fields only for search and write_fields only
+for update or create. Return declarative definitions that conform to the schema.
+
+Domain model and writable fields
+{{ context | tojson(indent=2) }}
+
+Response JSON schema
+{{ schema | tojson(indent=2) }}

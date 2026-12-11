@@ -1,0 +1,37 @@
+Design one business task for this family: {{ context.family }}
+Return only a JSON object matching the schema below. The runtime compiles your choices into precise tool IDs, seeded roles, public locator bindings and verifier intents.
+
+When the business workflow requires more than one write, use then for the additional steps in order. Each step uses starting values. Choose distinct final destinations and at most one conditional decision across the workflow.
+Slack post and reply actions select their destination channel or thread by the evidence role named in the action. Omit recipient_from and body_match for Slack.
+Record creation actions name the new record's primary text field. Supply its value_from as usual. Use fields_from to map every other required creation field, and any intended optional fields, to readable sources of the corresponding type. For a reference, use the ID of a record of the required entity.
+For a calculated answer, choose a numeric value_from and a calculation with operation add, subtract, or multiply and a numeric operand source from the menu. For subtraction value_from is the minuend. A conditional alternate source for a calculation must also be numeric.
+
+Choose action from the exact keys of actions. Choose value_from from the exact source keys. Copy a string or enum directly, or use a calculation for numeric fields. An update cannot copy its destination field to itself. For send or reply, set recipient_from to an email field or a seeded Gmail sender. A reply must use the sender in the same service as its action. Omit recipient_from for updates. Include only genuinely helpful alternate lookup tools in additional_tool_ids, chosen from optional_tools; required tools are supplied automatically. A reply-only plan excludes the new-message tool.
+If providing a condition, source must be a record field, equals must be a member of its enum or an appropriately typed scalar, and otherwise must be a different text source. Ensure all of these required services participate in a source read or the chosen write: {{ context.required_services | tojson }}.
+For an email that communicates a fact, use body_match "standalone". A greeting and sign-off may surround the exact answer on separate lines. Use "exact" when the workflow explicitly requires a verbatim message body. Omit body_match for business-field updates.
+Write a short natural business goal. Do not specify concrete answers, policy judgments, extra operations, role IDs, or template placeholders. The compiler supplies exact decision instructions and locators. Use a materially different goal or action from previous plans.
+For each evidence role you use, set evidence_subjects to map it to the record role that correspondence concerns. A Gmail message uses the email address on its subject when present.
+Use policy_ids only for listed policies whose enforcement matches the selected action. A reply_in_original_thread policy requires a reply to the seeded original message; the exact authored policy text is supplied at rollout.
+
+Before finalizing the goal, ask which starting facts would make the request false or impossible. Record those assumptions in initial_state_checks. For each check, give the business reason and use scalar fields on record roles from this menu. The checks apply to the seeded records before the agent acts. Use an empty list when the goal needs no extra assumptions. If an essential premise cannot be checked with the available fields and comparisons, choose a feasible goal. Keep checks private and preserve both branches of a conditional task.
+
+Adapt these examples to the roles, fields, units and enum values in your menu.
+- A task to chase an overdue invoice requires the overdue status and a due date before the simulated UTC day.
+  [{"reason":"This follow-up concerns an overdue invoice","left":{"role":"record_1","field":"status"},"op":"eq","right":"overdue"},{"reason":"The due date has already passed","left":{"role":"record_1","field":"due_date"},"op":"lt","right":{"type":"scenario_date","format":"date"}}]
+  For a workflow that handles several statuses, make the date check conditional with "when":{"source":{"role":"record_1","field":"status"},"equals":"overdue"} and leave the status free to vary. Use format "datetime" for timezone-aware timestamps.
+- Booking a parcel onto a particular vehicle requires enough available capacity for that parcel.
+  [{"reason":"The vehicle must have capacity for the parcel","left":{"role":"record_1","field":"weight_kg"},"op":"le","right":{"role":"record_2","field":"available_capacity_kg"}}]
+- For a task that simply reports a shipment's current status, initial_state_checks can be []. A shipment may legitimately have shipped today.
+
+{% if context.other_workflows %}This is the first case of a new family. Produce a distinct observable workflow from the ones below. Changing fields read by the same tools, adding unrelated initial records or rewording the goal does not create a distinct workflow. Choose a different write, retrieve facts from a different store, or introduce a data-dependent branch. Previous workflows: {{ context.other_workflows | tojson }}{% endif %}
+{% if context.conditional %}This plan must include a condition choosing between two different readable sources.{% endif %}
+{% if context.previous_failure %}The previous proposal failed these checks. Try a different valid combination: {{ context.previous_failure }}{% endif %}
+
+Example shape only, using an illustrative menu:
+{"goal":"Confirm the shipment status to the customer who asked.","action":"reply_email_1","recipient_from":"gmail_1_primary.sender","value_from":"record_1.status","initial_state_checks":[],"additional_tool_ids":[]}
+
+Menu for this task (use only keys actually present):
+{{ context.choices | tojson }}
+Previous plans: {{ context.previous_plans | tojson }}
+Sampling seed: {{ context.seed }}
+JSON response schema: {{ schema | tojson }}

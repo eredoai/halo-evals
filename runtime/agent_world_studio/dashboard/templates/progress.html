@@ -1,0 +1,20 @@
+<section id="generation-progress" class="panel padded">
+  {% if world.run.state == 'running' %}
+    <span hidden hx-get="{{ link() }}" hx-trigger="every 10s" hx-target="#generation-progress"
+          hx-select="#generation-progress" hx-swap="outerHTML show:none" hx-push-url="false"></span>
+  {% endif %}
+  <div class="panel-head">
+    <h2>Generation progress</h2>
+    {{ badge(world.run.state) }}
+  </div>
+  <p>{{ world.run.stage|replace('_', ' ') }} · {{ duration(elapsed(world.run,now)) }}</p>
+  <progress aria-label="Generation stage progress"
+            value="{{ run_progress(world.run) }}"
+            max="1"></progress>
+  <div class="step-list">
+    {% for step in stage_steps(world.run,world.files) %}
+      <span>{{ step.label }} {{ badge(step.state) }}</span>
+    {% endfor %}
+  </div>
+  {{ report_notes(world.run) }}
+</section>

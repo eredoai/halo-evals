@@ -1,0 +1,20 @@
+{
+  "scenario_id": "compare_options_028-v001",
+  "task_plan_id": "compare_options_028",
+  "family_id": "family_008",
+  "instruction": "Compare the buyer's revised purchase request for Oakridge Academy with the matching open quote. Identify what agrees, what changed from the earlier request, any missing information or discrepancies, and compare retaining the current quote with pursuing a revision. Recommend the appropriate next step based on the evidence. Do not change any records.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "quotes_get"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "quotes_get",
+    "sales_email.gmail_get_thread"
+  ],
+  "difficulty": "easy"
+}

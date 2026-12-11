@@ -1,0 +1,14 @@
+{
+  "scenario_id": "ask_for_clarification_041-v001",
+  "task_plan_id": "ask_for_clarification_041",
+  "family_id": "family_001",
+  "instruction": "Prepare the single-product quote for Maya Patel at Northbridge University: 36 BrightView 27Q monitors with USB-C input, at least 90W laptop charging, 4K at 60Hz, Windows/macOS compatibility, delivery by February 14, 2025, and a budget of about $15,000 before freight. Include the approved unit price when available, otherwise use the catalog price; calculate the merchandise subtotal as quantity multiplied by unit price in USD before tax and freight; and include the quote expiry date. If the available Brightwire Electronics records do not identify exactly one eligible quote, ask me for the specific missing detail—such as a quote identifier, expiry date, or approved unit price—that distinguishes one quote from the others. Do not change any quote, follow-up, email, or Slack record while awaiting clarification.",
+  "required_tool_ids": [
+    "quotes_search"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "quotes_get"
+  ],
+  "difficulty": "easy"
+}

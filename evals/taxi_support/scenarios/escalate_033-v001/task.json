@@ -1,0 +1,37 @@
+{
+  "scenario_id": "escalate_033-v001",
+  "task_plan_id": "escalate_033",
+  "family_id": "family_003",
+  "instruction": "Please review the fare-discrepancy email from Liam Ortiz about receipt LR-5620 for the April 9, 2025 Market Square to Hillcrest trip. Verify the rider and matching trip, compare the itemized fare—8.50 USD base fare, 13.50 USD metered fare, 1.50 USD tolls, and 2.50 USD tip—with the 29.00 USD captured charge, and determine the 3.00 USD total-charge discrepancy. Check for an existing support case and any pending, approved, or settled adjustment for this trip and charge type before creating anything new. Because Rider Support cannot resolve the adjustment, create or update the support case with the evidence, route it to the Billing queue as escalated, set the response deadline to 2025-04-10T12:00:00+00:00, and document Billing as the next action. Create a single pending total-charge adjustment request if none exists, without representing any credit as settled. Send Sara Klein in Billing a Slack direct-message handoff containing the escalation trigger, receipt and trip details, case and adjustment references, itemized components, captured total, 3.00 USD amount, and requested Billing action. Do not include personal phone numbers or email addresses in the handoff.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "support_cases_create",
+    "support_cases_update_followup",
+    "adjustment_requests_search",
+    "adjustment_requests_create",
+    "operations_escalation_messaging.slack_find_user_by_name",
+    "operations_escalation_messaging.slack_send_direct_message"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "support_cases_create",
+    "support_cases_update_followup",
+    "adjustment_requests_search",
+    "adjustment_requests_create",
+    "operations_escalation_messaging.slack_find_user_by_name",
+    "operations_escalation_messaging.slack_send_direct_message",
+    "riders_get",
+    "trips_get",
+    "support_cases_get",
+    "adjustment_requests_get"
+  ],
+  "difficulty": "easy"
+}

@@ -1,0 +1,26 @@
+{
+  "scenario_id": "execute_dependent_steps_012-v001",
+  "task_plan_id": "execute_dependent_steps_012",
+  "family_id": "family_002",
+  "instruction": "Please handle Maya Chen's support email with subject \"Which Old Town trip is this?\". She says she cannot tell whether the receipt was for the February 10 or March 2 Old Town trip. Confirm her rider and search all of her matching trips. Because both trips remain plausible, create an open Rider Support trip-identification case without assigning either trip, with a useful response deadline, issue summary, and promised next action. Then reply in the original email thread using the exact case ID returned by the case-creation operation, asking Maya for the smallest missing detail that distinguishes the trips: the date, pickup area, or receipt reference. Do not select a trip before she provides clarification.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "support_cases_get",
+    "support_email_inbox.gmail_reply_to_email"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "support_cases_get",
+    "support_email_inbox.gmail_reply_to_email",
+    "support_cases_search"
+  ],
+  "difficulty": "easy"
+}

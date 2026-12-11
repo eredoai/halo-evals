@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "one_new_followup",
+        "sql": "SELECT CASE WHEN (SELECT count(*) FROM after_rows WHERE entity='follow_ups')=(SELECT count(*) FROM before_rows WHERE entity='follow_ups')+1 THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "correct_followup",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows f JOIN before_rows q ON q.entity='quotes' AND q.id='645ee2d6bb462211' WHERE f.entity='follow_ups' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='follow_ups' AND b.id=f.id) AND json_extract(f.data,'$.quote')=q.id AND json_extract(f.data,'$.owner')=json_extract(q.data,'$.sales_rep') AND json_extract(f.data,'$.status')='open' AND date(json_extract(f.data,'$.due_date'))<=date(json_extract(q.data,'$.expiry_date')) AND lower(json_extract(f.data,'$.action')) LIKE '%confirm%' AND lower(json_extract(f.data,'$.action')) LIKE '%revis%' AND (lower(json_extract(f.data,'$.action')) LIKE '%20%' OR lower(json_extract(f.data,'$.action')) LIKE '%quantity%') AND lower(json_extract(f.data,'$.action')) LIKE '%before%') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "quote_unchanged",
+        "sql": "SELECT CASE WHEN COALESCE((SELECT data FROM before_rows WHERE entity='quotes' AND id='645ee2d6bb462211'),'')=(SELECT data FROM after_rows WHERE entity='quotes' AND id='645ee2d6bb462211') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "follow_ups",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

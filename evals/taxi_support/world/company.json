@@ -1,0 +1,124 @@
+{
+  "name": "Lantern Ride Support",
+  "departments": [
+    {
+      "id": "rider_support",
+      "name": "Rider Support",
+      "roles": [
+        "Support Agent",
+        "Support Team Lead",
+        "Shift Coordinator"
+      ],
+      "responsibilities": [
+        "Identify riders, trips, receipts, and existing cases from emailed requests",
+        "Answer receipt, trip-identification, fare, cancellation, and case-status questions",
+        "Create and maintain support cases within authorized fields",
+        "Triage unresolved cases by response deadline",
+        "Brief the next shift on evidence and promised next actions"
+      ]
+    },
+    {
+      "id": "billing",
+      "name": "Billing",
+      "roles": [
+        "Billing Specialist",
+        "Billing Supervisor"
+      ],
+      "responsibilities": [
+        "Review fare disputes and adjustment requests",
+        "Approve or reject eligible fare and cancellation adjustments",
+        "Issue rider credits and record billing settlement status",
+        "Resolve disputed rider-canceled cancellation fees"
+      ]
+    },
+    {
+      "id": "driver_operations",
+      "name": "Driver Operations",
+      "roles": [
+        "Driver Operations Coordinator",
+        "Regional Operations Specialist"
+      ],
+      "responsibilities": [
+        "Handle lost-property and pickup complaints",
+        "Relay trip references and item descriptions to drivers without sharing private contact details",
+        "Coordinate driver inquiries by operations region",
+        "Provide operational findings to Rider Support"
+      ]
+    }
+  ],
+  "business_processes": [
+    {
+      "id": "identify_trip_from_email",
+      "departments": [
+        "rider_support"
+      ],
+      "description": "Review the rider directory, emailed request, receipt references, pickup details, dates, and trip records to identify the relevant trip. If two trips fit, ask for the date, pickup area, or receipt reference needed to distinguish them."
+    },
+    {
+      "id": "explain_and_route_fare_dispute",
+      "departments": [
+        "rider_support",
+        "billing"
+      ],
+      "description": "Explain a fare using the receipt base fare, metered fare, tolls, and tip; compare the itemized sum with the captured charge; create or update a case and route disputed fares and adjustment requests to Billing."
+    },
+    {
+      "id": "review_cancellation_fee",
+      "departments": [
+        "rider_support",
+        "billing"
+      ],
+      "description": "Check the trip status, cancellation actor, cancellation fee, and captured total. For a captured fee on a driver-canceled trip, request an adjustment equal to the fee; route disputed rider-canceled fees to Billing and describe credits as pending until settlement is recorded."
+    },
+    {
+      "id": "prevent_duplicate_adjustments",
+      "departments": [
+        "rider_support",
+        "billing"
+      ],
+      "description": "Before creating an adjustment request, search for existing pending, approved, or settled requests for the same trip and charge type. Link repeat correspondence to the existing case and provide its latest status."
+    },
+    {
+      "id": "manage_lost_property",
+      "departments": [
+        "rider_support",
+        "driver_operations"
+      ],
+      "description": "Create a lost-property case, collect the item description and last-seen location, and relay only the trip reference and item details to Driver Operations while keeping rider and driver personal contact information private."
+    },
+    {
+      "id": "triage_and_shift_handoff",
+      "departments": [
+        "rider_support",
+        "billing",
+        "driver_operations"
+      ],
+      "description": "Review open cases by response deadline, route unresolved issues to the responsible queue, document evidence and the promised next action, and brief the next shift on outstanding work."
+    }
+  ],
+  "company_id": "lantern_ride_support",
+  "policies": [
+    {
+      "id": "cancellation_credit",
+      "text": "A captured cancellation fee on a driver-canceled trip qualifies for a billing adjustment equal to that fee. Route disputed rider-canceled fees to billing for review. Describe a pending request as pending until billing records the credit."
+    },
+    {
+      "id": "duplicate_adjustments",
+      "text": "For the same trip and charge type, check existing pending, approved, or settled requests before creating another. Link the new correspondence to the existing case when it concerns the same issue."
+    },
+    {
+      "id": "case_routing",
+      "text": "Billing owns fare disputes and adjustments. Driver operations owns lost property and pickup complaints. Rider support owns receipt copies and trip-identification questions. Within a queue, handle the earliest response deadline first."
+    },
+    {
+      "id": "lost_property_contact",
+      "text": "Use driver operations to relay lost-property messages. Share the trip reference and item description. Keep the rider's and driver's personal phone numbers and email addresses private."
+    }
+  ],
+  "scale": {
+    "employees": 14,
+    "customers": 30,
+    "historical_days": 60,
+    "events": 50
+  }
+}

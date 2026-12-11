@@ -1,0 +1,10 @@
+{
+  "id": "escalate_046-v001",
+  "world_revision": "b392feaf090c867cb619121a6a1b04182814608a687f9e31c12934b7cc1f1c9c",
+  "task_plan_id": "escalate_046",
+  "family_id": "family_006",
+  "state_revision": "210f0c14182e1155130b748a58815ec6c8be7f35b8bfa81c643008c2deee9fee",
+  "verifier_revision": "2794db7b0dc487ebf399a3482532cf40c5a4b1a5af2d157231b36004a71ec3ae",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

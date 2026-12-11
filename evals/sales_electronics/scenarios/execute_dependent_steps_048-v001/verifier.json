@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "quote_unchanged",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM before_rows b JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity='quotes' AND b.id='82dbc25b4db471e3' AND a.data=b.data) THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "one_matching_followup",
+        "sql": "SELECT CASE WHEN (SELECT count(*) FROM after_rows a WHERE a.entity='follow_ups' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity=a.entity AND b.id=a.id))=1 AND EXISTS (SELECT 1 FROM after_rows a JOIN before_rows q ON q.entity='quotes' AND q.id='82dbc25b4db471e3' WHERE a.entity='follow_ups' AND json_extract(a.data,'$.quote')=q.id AND json_extract(a.data,'$.owner')='U4f7e7ff670078343' AND json_extract(a.data,'$.status')='open' AND json_extract(a.data,'$.due_date') <= json_extract(q.data,'$.expiry_date') AND lower(json_extract(a.data,'$.action')) LIKE '%72%' AND lower(json_extract(a.data,'$.action')) LIKE '%cleartalk 40%' AND lower(json_extract(a.data,'$.action')) LIKE '%109%') THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "email_reconciles_and_uses_returned_id",
+        "sql": "SELECT CASE WHEN (SELECT count(*) FROM after_apps s, json_each(s.data,'$.messages') m WHERE s.app='gmail' AND NOT EXISTS (SELECT 1 FROM before_apps b, json_each(b.data,'$.messages') bm WHERE b.app='gmail' AND json_extract(bm.value,'$.id')=json_extract(m.value,'$.id')) AND EXISTS (SELECT 1 FROM json_each(m.value,'$.to') t WHERE t.value='jordan.lee@brightwire.test') AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')) LIKE '%82dbc25b4db471e3%' AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')) LIKE '%cleartalk 40%' AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')) LIKE '%60%' AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')) LIKE '%72%' AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')) LIKE '%february 20%' AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')) LIKE '%109%' AND EXISTS (SELECT 1 FROM after_rows f WHERE f.entity='follow_ups' AND NOT EXISTS (SELECT 1 FROM before_rows bf WHERE bf.entity=f.entity AND bf.id=f.id) AND lower(coalesce(json_extract(m.value,'$.body_plain'),'')) LIKE '%'||f.id||'%'))=1 THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "follow_ups",
+        "max_count": 1
+      }
+    ],
+    "emails": [
+      {
+        "recipient": "jordan.lee@brightwire.test",
+        "max_count": 1
+      }
+    ],
+    "slack_posts": []
+  }
+}

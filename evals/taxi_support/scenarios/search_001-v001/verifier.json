@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The final answer must identify exactly trip 888d24e49a0eb094 with receipt reference LR-4821, associate it with Maya Chen, and support the choice with the Old Town pickup and the February 10, 2025 pickup time. It must distinguish the competing Maya trip with receipt LR-4938, which also has an Old Town pickup but occurred on March 2, 2025. Equivalent wording is acceptable, but selecting LR-4938 or omitting the comparison fails.",
+      "evidence_sql": "SELECT t.id AS matching_trip_id, json_extract(t.data,'$.receipt_reference') AS matching_receipt_reference, json_extract(r.data,'$.name') AS rider_name, json_extract(r.data,'$.registered_email') AS rider_email, json_extract(t.data,'$.pickup_area') AS matching_pickup_area, json_extract(t.data,'$.pickup_time') AS matching_pickup_time, c.id AS competing_trip_id, json_extract(c.data,'$.receipt_reference') AS competing_receipt_reference, json_extract(c.data,'$.pickup_area') AS competing_pickup_area, json_extract(c.data,'$.pickup_time') AS competing_pickup_time FROM before_rows t JOIN before_rows r ON r.entity='riders' AND r.id=json_extract(t.data,'$.rider_id') JOIN before_rows c ON c.entity='trips' AND json_extract(c.data,'$.rider_id')=json_extract(t.data,'$.rider_id') WHERE t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-4821' AND c.id<>t.id AND json_extract(c.data,'$.receipt_reference')='LR-4938'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

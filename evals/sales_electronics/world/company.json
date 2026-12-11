@@ -1,0 +1,144 @@
+{
+  "name": "Brightwire Electronics",
+  "departments": [
+    {
+      "id": "sales",
+      "name": "Sales",
+      "roles": [
+        "Sales Representative",
+        "Sales Desk Coordinator",
+        "Sales Manager"
+      ],
+      "responsibilities": [
+        "Receive buyer inquiries and confirm device, connector, budget, quantity, and delivery requirements",
+        "Recommend compatible catalog products and request missing specifications when needed",
+        "Prepare quotes, calculate merchandise subtotals, communicate expiry dates, and reconcile approved revisions",
+        "Create and manage buyer follow-ups before quote expiry"
+      ]
+    },
+    {
+      "id": "product_operations",
+      "name": "Product Operations",
+      "roles": [
+        "Catalog Specialist",
+        "Solutions Specialist"
+      ],
+      "responsibilities": [
+        "Maintain product compatibility knowledge across monitors, docking stations, headsets, and conference cameras",
+        "Support product comparisons and office rollout recommendations",
+        "Validate connector requirements and identify compatible alternatives"
+      ]
+    },
+    {
+      "id": "warehouse_logistics",
+      "name": "Warehouse and Logistics",
+      "roles": [
+        "Warehouse Coordinator",
+        "Inventory Specialist",
+        "Delivery Planner"
+      ],
+      "responsibilities": [
+        "Confirm SKU availability, order quantities, and delivery dates",
+        "Report stock shortfalls, restock estimates, compatible alternatives, and split-shipment options",
+        "Coordinate fulfillment information with the sales desk through team messaging"
+      ]
+    },
+    {
+      "id": "deal_desk",
+      "name": "Deal Desk",
+      "roles": [
+        "Pricing Analyst",
+        "Deal Desk Manager"
+      ],
+      "responsibilities": [
+        "Review discount exception requests",
+        "Approve or reject special unit pricing",
+        "Return pricing decisions to sales and support quote validity before expiry"
+      ]
+    },
+    {
+      "id": "customer_accounts",
+      "name": "Customer Accounts",
+      "roles": [
+        "Account Administrator",
+        "Customer Data Specialist"
+      ],
+      "responsibilities": [
+        "Maintain account and contact records for customer companies and school districts",
+        "Link buyers to accounts and record purchasing roles confirmed by buyers",
+        "Support sales with delivery-region and assigned-representative information"
+      ]
+    }
+  ],
+  "business_processes": [
+    {
+      "id": "buyer_requirement_matching",
+      "departments": [
+        "sales",
+        "product_operations"
+      ],
+      "description": "Receive a buyer request, identify the required device type, connectors, compatibility constraints, budget, quantity, and delivery needs, then recommend catalog products. Ask the buyer for any missing specification that could change the recommendation."
+    },
+    {
+      "id": "single_product_quote_preparation",
+      "departments": [
+        "sales",
+        "product_operations"
+      ],
+      "description": "Select one catalog SKU, confirm the requested quantity, use the approved quote price or catalog price, calculate the merchandise subtotal as quantity multiplied by unit price in USD before tax and freight, and communicate the quote expiry date."
+    },
+    {
+      "id": "office_rollout_product_comparison",
+      "departments": [
+        "sales",
+        "product_operations"
+      ],
+      "description": "Compare two compatible products for an office rollout, explain their relevant capability and compatibility differences, and calculate the price difference for the complete requested order."
+    },
+    {
+      "id": "purchase_request_reconciliation",
+      "departments": [
+        "sales",
+        "customer_accounts"
+      ],
+      "description": "Compare a revised purchase request with the open quote, identify changes to product or quantity, confirm which revision the buyer accepted, and update the quote only after confirmation."
+    },
+    {
+      "id": "warehouse_delivery_commitment",
+      "departments": [
+        "sales",
+        "warehouse_logistics"
+      ],
+      "description": "Request warehouse confirmation for the quoted SKU, order quantity, and delivery date before making a delivery commitment. If stock is insufficient, present a compatible alternative or split-shipment option and distinguish tentative restock timing from confirmed delivery."
+    },
+    {
+      "id": "discount_exception_management",
+      "departments": [
+        "sales",
+        "deal_desk"
+      ],
+      "description": "Submit special-pricing requests to the deal desk, track the approval or rejection decision, apply the approved unit price when authorized, and create or complete buyer follow-ups before the quote expires."
+    }
+  ],
+  "company_id": "brightwire_electronics",
+  "policies": [
+    {
+      "id": "quote_price",
+      "text": "Use the quote's approved unit price. If no special price is approved, use the catalog price. The merchandise subtotal is quantity times unit price in USD, before tax and freight."
+    },
+    {
+      "id": "delivery_commitment",
+      "text": "Promise a delivery date only when the warehouse has confirmed the SKU, quantity, and date for that order. A restock estimate alone supports a tentative date."
+    },
+    {
+      "id": "quote_expiry",
+      "text": "An offer is valid through its expiry date. Obtain a refreshed price from the deal desk before offering an expired quote again."
+    }
+  ],
+  "scale": {
+    "employees": 12,
+    "customers": 24,
+    "historical_days": 90,
+    "events": 40
+  }
+}

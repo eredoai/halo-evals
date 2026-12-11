@@ -1,0 +1,47 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "created_quote_matches_request",
+        "sql": "SELECT CASE WHEN (SELECT count(*) FROM after_rows a WHERE a.entity='quotes' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='quotes' AND b.id=a.id))=1 AND EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='quotes' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='quotes' AND b.id=a.id) AND json_extract(a.data,'$.buyer')='C80c59f3cb5742857' AND json_extract(a.data,'$.product')='0e77822412b02a33' AND json_extract(a.data,'$.sales_rep')='U4f7e7ff670078343' AND json_extract(a.data,'$.requested_quantity')=36 AND json_extract(a.data,'$.required_delivery_date')='2025-02-14' AND json_extract(a.data,'$.approved_unit_price_usd')=429.0 AND json_extract(a.data,'$.expiry_date')='2025-04-17' AND json_extract(a.data,'$.stage')='draft') THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "created_quote_subtotal_basis",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='quotes' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='quotes' AND b.id=a.id) AND json_extract(a.data,'$.requested_quantity')*json_extract(a.data,'$.approved_unit_price_usd')=15444) THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "followup_uses_created_quote",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows f WHERE f.entity='follow_ups' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='follow_ups' AND b.id=f.id) AND json_extract(f.data,'$.owner')='U4f7e7ff670078343' AND json_extract(f.data,'$.action')='Contact Maya Patel at Northbridge University before the quote expires' AND json_extract(f.data,'$.due_date')='2025-04-15' AND json_extract(f.data,'$.status')='open' AND EXISTS (SELECT 1 FROM after_rows q WHERE q.entity='quotes' AND NOT EXISTS (SELECT 1 FROM before_rows qb WHERE qb.entity='quotes' AND qb.id=q.id) AND json_extract(f.data,'$.quote')=q.id)) THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "one_followup_created",
+        "sql": "SELECT CASE WHEN (SELECT count(*) FROM after_rows f WHERE f.entity='follow_ups' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='follow_ups' AND b.id=f.id))=1 THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "reported_created_quote_id",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows q WHERE q.entity='quotes' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='quotes' AND b.id=q.id) AND instr(:answer, q.id)>0) THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": {
+      "criterion": "The response must identify Maya Patel as the buyer at Northbridge University, Jordan Lee as the assigned sales representative, BrightView 27Q (SKU BW-MON-27Q), 36 units, a $429 catalog unit price, a $15,444 merchandise subtotal before tax and freight, required delivery on February 14, 2025, quote expiry on April 17, 2025, and that one open follow-up is assigned to Jordan Lee, due April 15, 2025, to contact the buyer before quote expiry. Equivalent wording and date formats are acceptable. The response must not substitute the separate March pilot request or omit any requested buyer, account, representative, product, quantity, pricing, subtotal, delivery date, expiry date, or follow-up details.",
+      "evidence_sql": "SELECT (SELECT json_extract(data,'$.name') FROM before_rows WHERE entity='contacts' AND id='C80c59f3cb5742857') AS buyer_name, (SELECT json_extract(data,'$.work_email') FROM before_rows WHERE entity='contacts' AND id='C80c59f3cb5742857') AS buyer_email, (SELECT json_extract(data,'$.organization_name') FROM before_rows WHERE entity='accounts' AND id='3382ff272244afbe') AS account_name, (SELECT json_extract(data,'$.name') FROM before_rows WHERE entity='employees' AND id='U4f7e7ff670078343') AS sales_rep, (SELECT json_extract(data,'$.model_name') FROM before_rows WHERE entity='products' AND id='0e77822412b02a33') AS model_name, (SELECT json_extract(data,'$.sku') FROM before_rows WHERE entity='products' AND id='0e77822412b02a33') AS sku, (SELECT json_extract(data,'$.standard_unit_price_usd') FROM before_rows WHERE entity='products' AND id='0e77822412b02a33') AS unit_price_usd, 36 AS quantity, 36*(SELECT json_extract(data,'$.standard_unit_price_usd') FROM before_rows WHERE entity='products' AND id='0e77822412b02a33') AS subtotal_usd, '2025-02-14' AS required_delivery_date, '2025-04-17' AS quote_expiry_date"
+    },
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "quotes",
+        "max_count": 1
+      },
+      {
+        "entity": "follow_ups",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "case_reconciled",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows WHERE entity='support_cases' AND id='222d10b2fb67311e' AND json_extract(data,'$.response_deadline')='2025-04-10T10:00:00+00:00' AND lower(json_extract(data,'$.issue_summary')) LIKE '%lr-5012%' AND lower(json_extract(data,'$.issue_summary')) LIKE '%31.25%' AND lower(json_extract(data,'$.issue_summary')) LIKE '%35.25%' AND lower(json_extract(data,'$.issue_summary')) LIKE '%4.00%' AND lower(json_extract(data,'$.promised_next_action')) LIKE '%billing%' AND lower(json_extract(data,'$.promised_next_action')) LIKE '%confirm%' AND lower(json_extract(data,'$.promised_next_action')) LIKE '%status%' AND lower(json_extract(data,'$.promised_next_action')) LIKE '%2025-04-10%') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "billing_handoff_sent",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE a.app='slack' AND json_extract(m.value,'$.channel_id')='Ce943b8eb0bf66240' AND lower(json_extract(m.value,'$.text')) LIKE '%lr-5012%' AND lower(json_extract(m.value,'$.text')) LIKE '%31.25%' AND lower(json_extract(m.value,'$.text')) LIKE '%35.25%' AND lower(json_extract(m.value,'$.text')) LIKE '%4.00%' AND lower(json_extract(m.value,'$.text')) LIKE '%billing%' AND lower(json_extract(m.value,'$.text')) LIKE '%2025-04-10t10:00:00%' AND lower(json_extract(m.value,'$.text')) LIKE '%not settled%' AND lower(json_extract(m.value,'$.text')) NOT LIKE '%liam.ortiz@example.test%' AND lower(json_extract(m.value,'$.text')) NOT LIKE '%phone%') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "source_case_matches_trip",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM before_rows c JOIN before_rows t ON t.entity='trips' AND t.id=json_extract(c.data,'$.trip_id') WHERE c.entity='support_cases' AND c.id='222d10b2fb67311e' AND json_extract(c.data,'$.trip_id')='8ff0e2d2ac04e6f4' AND json_extract(c.data,'$.rider_id')='C946699807b835e78' AND json_extract(t.data,'$.receipt_reference')='LR-5012' AND json_extract(t.data,'$.total_captured_usd')=35.25) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer must correctly identify the LR-5012 fare-dispute case and matching Harbor East–Museum District trip, explain that the case and latest email agree on the receipt and itemized-versus-captured issue, state the 31.25 USD itemized total, 35.25 USD captured total, and 4.00 USD discrepancy, identify the open Billing case and 2025-04-10T10:00:00 UTC deadline, note that the rider lacks adjustment/credit confirmation, and state that Billing must confirm the adjustment status and advise Rider Support without calling any credit settled. Equivalent wording is acceptable.",
+      "evidence_sql": "SELECT json_extract(c.data,'$.id') AS case_id, json_extract(c.data,'$.status') AS case_status, json_extract(c.data,'$.queue') AS queue, json_extract(c.data,'$.response_deadline') AS response_deadline, json_extract(c.data,'$.issue_summary') AS case_issue, json_extract(c.data,'$.promised_next_action') AS prior_next_action, json_extract(t.data,'$.receipt_reference') AS receipt_reference, json_extract(t.data,'$.pickup_area') AS pickup_area, json_extract(t.data,'$.dropoff_area') AS dropoff_area, json_extract(t.data,'$.total_captured_usd') AS captured_total, json_extract(m.value,'$.body_plain') AS latest_email FROM before_rows c JOIN before_rows t ON t.entity='trips' AND t.id=json_extract(c.data,'$.trip_id') JOIN before_apps a ON a.app='gmail' JOIN json_each(json_extract(a.data,'$.messages')) m ON json_extract(m.value,'$.subject') LIKE 'Status update%' WHERE c.entity='support_cases' AND c.id='222d10b2fb67311e' AND json_extract(m.value,'$.from_')='liam.ortiz@example.test'"
+    },
+    "updates": [
+      {
+        "entity": "support_cases",
+        "record_id": "222d10b2fb67311e",
+        "fields": [
+          "issue_summary",
+          "promised_next_action",
+          "response_deadline"
+        ]
+      }
+    ],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": [
+      {
+        "channel_id": "Ce943b8eb0bf66240",
+        "max_count": 1
+      }
+    ]
+  }
+}

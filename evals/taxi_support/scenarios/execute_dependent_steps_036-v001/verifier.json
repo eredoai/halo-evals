@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "fresh_linked_adjustment",
+        "sql": "SELECT CASE WHEN EXISTS(SELECT 1 FROM after_rows a JOIN after_rows c ON c.entity='support_cases' AND c.id=json_extract(a.data,'$.case_id') WHERE a.entity='adjustment_requests' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='adjustment_requests' AND b.id=a.id) AND NOT EXISTS (SELECT 1 FROM before_rows bc WHERE bc.entity='support_cases' AND bc.id=c.id) AND json_extract(a.data,'$.trip_id')=(SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5366') AND json_extract(a.data,'$.charge_type')='total_charge' AND json_extract(a.data,'$.requested_amount_usd')=2.0 AND json_extract(a.data,'$.billing_status')='pending' AND json_extract(c.data,'$.category')='fare_dispute' AND json_extract(c.data,'$.queue')='billing' AND json_extract(c.data,'$.status')='open' AND json_extract(c.data,'$.trip_id')=json_extract(a.data,'$.trip_id') AND json_extract(c.data,'$.rider_id')=(SELECT json_extract(data,'$.rider_id') FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5366') AND instr(json_extract(c.data,'$.issue_summary'),'8.50')>0 AND instr(json_extract(c.data,'$.issue_summary'),'16.00')>0 AND instr(json_extract(c.data,'$.issue_summary'),'2.50')>0 AND instr(json_extract(c.data,'$.issue_summary'),'3.00')>0 AND instr(json_extract(c.data,'$.issue_summary'),'30.00')>0 AND instr(json_extract(c.data,'$.issue_summary'),'32.00')>0 AND instr(json_extract(a.data,'$.reason'),'2.00')>0 AND instr(lower(json_extract(c.data,'$.promised_next_action')),'billing')>0) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "no_prior_duplicate",
+        "sql": "SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM before_rows a WHERE a.entity='adjustment_requests' AND json_extract(a.data,'$.trip_id')=(SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5366') AND json_extract(a.data,'$.charge_type')='total_charge' AND json_extract(a.data,'$.billing_status') IN ('pending','approved','settled')) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "case_deadline_and_action",
+        "sql": "SELECT CASE WHEN EXISTS(SELECT 1 FROM after_rows c WHERE c.entity='support_cases' AND NOT EXISTS(SELECT 1 FROM before_rows b WHERE b.entity='support_cases' AND b.id=c.id) AND json_extract(c.data,'$.response_deadline')='2025-04-10T17:00:00+00:00' AND length(json_extract(c.data,'$.issue_summary'))>40 AND length(json_extract(c.data,'$.promised_next_action'))>20) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      },
+      {
+        "entity": "adjustment_requests",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The final answer must identify Lily Stone’s Old Town request, compare every plausible trip for that rider, apply exact receipt reference before pickup area before pickup date, use earliest pickup time as the tie-breaker, select the January 12, 2025 08:30 UTC trip with receipt LR-4748 because all three candidates match the Old Town pickup area and it is earliest, identify its Old Town-to-River Market evidence, explain why the January 20 LR-4762 and March 2 LR-4938 alternatives rank behind it, and state that search or arrival order was not used.",
+      "evidence_sql": "SELECT (SELECT json_extract(data,'$.name') || ' <' || json_extract(data,'$.registered_email') || '>' FROM before_rows WHERE entity='riders' AND id='C69f966dcc4636f72') AS rider, (SELECT json_extract(m.value,'$.body_plain') FROM before_apps b, json_each(b.data,'$.messages') m WHERE b.app='gmail' AND json_extract(m.value,'$.from_')='lily.stone@example.test' LIMIT 1) AS request, (SELECT group_concat(ref || ' | pickup=' || pickup_area || ' | time=' || pickup_time || ' | route=' || pickup_area || ' to ' || dropoff_area, '; ') FROM (SELECT json_extract(data,'$.receipt_reference') AS ref, json_extract(data,'$.pickup_area') AS pickup_area, json_extract(data,'$.pickup_time') AS pickup_time, json_extract(data,'$.dropoff_area') AS dropoff_area FROM before_rows WHERE entity='trips' AND json_extract(data,'$.rider_id')='C69f966dcc4636f72' AND json_extract(data,'$.pickup_area')='Old Town' ORDER BY json_extract(data,'$.pickup_time'))) AS all_plausible_trips"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

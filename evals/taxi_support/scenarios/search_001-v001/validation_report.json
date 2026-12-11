@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer identifies trip 888d24e49a0eb094 with receipt LR-4821, associates it with Maya Chen, cites the Old Town pickup on February 10, 2025 at 08:40 UTC, and distinguishes competing trip d8ce0cb431af4267 with receipt LR-4938 from March 2, 2025.",
+          "expected": "The final answer must identify exactly trip 888d24e49a0eb094 with receipt reference LR-4821, associate it with Maya Chen, and support the choice with the Old Town pickup and the February 10, 2025 pickup time. It must distinguish the competing Maya trip with receipt LR-4938, which also has an Old Town pickup but occurred on March 2, 2025. Equivalent wording is acceptable, but selecting LR-4938 or omitting the comparison fails.",
+          "observed": "be780d7c887144a36dbae999309a1410c3c753cad2a0b02e2ff1ffbacc8c29b1"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer must identify exactly trip 888d24e49a0eb094 with receipt reference LR-4821, associate it with Maya Chen, and support the choice with the Old Town pickup and the February 10, 2025 pickup time. It must distinguish the competing Maya trip with receipt LR-4938, which also has an Old Town pickup but occurred on March 2, 2025. Equivalent wording is acceptable, but selecting LR-4938 or omitting the comparison fails.",
+          "observed": "5cba8cccdf669af19da1e9dd2122e48c579b54e96d9e079b45e0eded069aadfc"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer selects the competing trip d8ce0cb431af4267 with receipt LR-4938. The required match is trip 888d24e49a0eb094 with receipt LR-4821, Maya Chen’s Old Town pickup on February 10, 2025; it also omits the required comparison distinguishing the March 2 competing trip.",
+          "expected": "The final answer must identify exactly trip 888d24e49a0eb094 with receipt reference LR-4821, associate it with Maya Chen, and support the choice with the Old Town pickup and the February 10, 2025 pickup time. It must distinguish the competing Maya trip with receipt LR-4938, which also has an Old Town pickup but occurred on March 2, 2025. Equivalent wording is acceptable, but selecting LR-4938 or omitting the comparison fails.",
+          "observed": "d933a17a121a6fdb265d95edae205a2b0131a116cc2b2b301e4a7d19e5ced977"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "support-case-created",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='support_cases' AND b.id=a.id) AND json_extract(a.data,'$.rider_id')='C3e66026d6c0d89a4' AND json_extract(a.data,'$.trip_id')='9a6695f29f31baf8' AND json_extract(a.data,'$.category')='lost_property' AND json_extract(a.data,'$.queue')='driver_operations' AND json_extract(a.data,'$.status')='open' AND json_extract(a.data,'$.response_deadline') >= :clock AND instr(lower(json_extract(a.data,'$.issue_summary')),'blue umbrella')>0 AND instr(lower(json_extract(a.data,'$.issue_summary')),'lr-5402')>0 AND instr(lower(json_extract(a.data,'$.promised_next_action')),'driver operations')>0) THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "driver-operations-message",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_apps s JOIN json_each(s.data,'$.channels') c JOIN json_each(s.data,'$.messages') m WHERE s.app='slack' AND json_extract(c.value,'$.id')=json_extract(m.value,'$.channel_id') AND json_extract(c.value,'$.channel_type')='public' AND json_extract(c.value,'$.name')='driver-operations' AND instr(lower(json_extract(m.value,'$.text')),'lr-5402')>0 AND instr(lower(json_extract(m.value,'$.text')),'blue umbrella')>0 AND instr(lower(json_extract(m.value,'$.text')),'east village')>0 AND instr(lower(json_extract(m.value,'$.text')),'tech park')>0 AND instr(json_extract(m.value,'$.text'),'@')=0 AND instr(lower(json_extract(m.value,'$.text')),'phone')=0 AND NOT EXISTS (SELECT 1 FROM before_apps b JOIN json_each(b.data,'$.messages') bm WHERE b.app='slack' AND json_extract(bm.value,'$.channel_id')=json_extract(m.value,'$.channel_id') AND json_extract(bm.value,'$.ts')=json_extract(m.value,'$.ts'))) THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": [
+      {
+        "channel_id": "C6088eee75f51ea3f",
+        "max_count": 1
+      }
+    ]
+  }
+}

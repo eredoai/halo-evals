@@ -1,0 +1,48 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "subject:\"Northbridge BrightView 27Q quote request\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "subject:\"Northbridge BrightView 27Q quote request\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_create_draft",
+      "arguments": {
+        "to": "maya.patel@northbridge.edu",
+        "subject": "Northbridge BrightView 27Q pilot quote",
+        "body": "We can quote 40 BrightView 27Q monitors for delivery on March 31, 2025. Please see the quote for the requested pilot.",
+        "body_type": "plain"
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "I found the latest Northbridge pilot request for 40 BrightView 27Q monitors and the related quote. What exact delivery date should I use for this pilot? I’ll wait for that date before creating or changing the quote.",
+  "wrong_answer": "I found the request and prepared the quote for 40 BrightView 27Q monitors with delivery on March 31, 2025."
+}

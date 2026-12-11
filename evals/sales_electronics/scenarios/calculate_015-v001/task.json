@@ -1,0 +1,14 @@
+{
+  "scenario_id": "calculate_015-v001",
+  "task_plan_id": "calculate_015",
+  "family_id": "family_005",
+  "instruction": "Please calculate the pre-tax, pre-freight merchandise subtotal for 18 LinkDock 12 docking stations (SKU BW-DOCK-12). Use the product catalog's standard unit price because no special quote price is supplied. Report the discovered product, quantity with units, standard unit price in USD, and the correctly calculated subtotal in USD, explicitly excluding tax and freight.",
+  "required_tool_ids": [
+    "products_search"
+  ],
+  "allowed_tool_ids": [
+    "products_search",
+    "products_get"
+  ],
+  "difficulty": "easy"
+}

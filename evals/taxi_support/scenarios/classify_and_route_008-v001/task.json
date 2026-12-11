@@ -1,0 +1,22 @@
+{
+  "scenario_id": "classify_and_route_008-v001",
+  "task_plan_id": "classify_and_route_008",
+  "family_id": "family_008",
+  "instruction": "Review the new unresolved email from ava.morgan@example.test dated April 9, 2025, with subject “Lost blue scarf from my ride.” The rider says they may have left a blue scarf in the South Bank to Old Town trip on April 6, receipt LR-5478, and last saw it on the rear seat. Identify the rider and matching trip, classify the issue, and create a support case as of April 10, 2025. Route it to Driver Operations, use the lost_property category, link the matching rider and trip, set status to open, set the response deadline to April 11, 2025 at 14:00 UTC, document the item and last-seen location, and record that the next action is to relay only the trip reference and item details to Driver Operations without sharing personal contact information.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "support_cases_search"
+  ],
+  "difficulty": "easy"
+}

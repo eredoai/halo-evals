@@ -1,0 +1,29 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "specialist_dm_contains_handoff",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_apps s, json_each(s.data,'$.channels') c, json_each(s.data,'$.messages') m WHERE s.app='slack' AND json_extract(c.value,'$.channel_type')='dm' AND json_extract(m.value,'$.channel_id')=json_extract(c.value,'$.id') AND EXISTS (SELECT 1 FROM json_each(c.value,'$.member_ids') member WHERE member.value='U51c56e636e9044b5') AND NOT EXISTS (SELECT 1 FROM before_apps b, json_each(b.data,'$.messages') oldm WHERE b.app='slack' AND json_extract(oldm.value,'$.id')=json_extract(m.value,'$.id')) AND instr(lower(json_extract(m.value,'$.text')),'northbridge university')>0 AND instr(lower(json_extract(m.value,'$.text')),'maya patel')>0 AND instr(lower(json_extract(m.value,'$.text')),'36 brightview 27q')>0 AND instr(lower(json_extract(m.value,'$.text')),'bw-mon-27q')>0 AND instr(lower(json_extract(m.value,'$.text')),'usb-c')>0 AND instr(lower(json_extract(m.value,'$.text')),'90w')>0 AND instr(lower(json_extract(m.value,'$.text')),'4k at 60hz')>0 AND instr(lower(json_extract(m.value,'$.text')),'windows and macos')>0 AND instr(lower(json_extract(m.value,'$.text')),'february 14')>0 AND instr(lower(json_extract(m.value,'$.text')),'displayport alt mode')>0 AND instr(lower(json_extract(m.value,'$.text')),'compatibility')>0 AND instr(lower(json_extract(m.value,'$.text')),'cannot issue a quote')>0 AND instr(lower(json_extract(m.value,'$.text')),'delivery commitment')>0) THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "no_unrelated_quote_change",
+        "sql": "SELECT CASE WHEN (SELECT count(*) FROM after_rows WHERE entity='quotes')=(SELECT count(*) FROM before_rows WHERE entity='quotes') AND NOT EXISTS (SELECT 1 FROM before_rows b JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity='quotes' AND a.data<>b.data) THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": [],
+    "slack_dms": [
+      {
+        "recipient_id": "U51c56e636e9044b5",
+        "max_count": 1
+      }
+    ]
+  }
+}

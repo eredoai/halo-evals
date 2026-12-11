@@ -1,0 +1,33 @@
+{
+  "scenario_id": "execute_dependent_steps_012-v001",
+  "task_plan_id": "execute_dependent_steps_012",
+  "family_id": "family_002",
+  "instruction": "Review the latest email from Maya Patel at Northbridge University containing the final revised monitor-rollout request for 36 monitors with USB-C, 90W laptop charging, 4K at 60Hz, Windows/macOS compatibility, and delivery needed February 14, 2025. Identify the compatible catalog monitor and buyer account, determine the assigned sales representative, then create a Brightwire draft quote for 36 units and the February 14, 2025 delivery date using the catalog price because no special price is approved. Set the quote expiry date to April 17, 2025. After the quote is created, create one open follow-up for the assigned sales representative due April 15, 2025 to contact the buyer before quote expiry, using the exact quote ID returned by the quote-creation operation. Verify both created records. In your final response, report the buyer, account, sales representative, monitor model and SKU, quantity, catalog unit price, merchandise subtotal before tax and freight, required delivery date, quote expiry date, and created quote ID. Follow Brightwire policy: use an approved unit price when one exists, otherwise use catalog price; calculate merchandise subtotal as quantity times unit price before tax and freight; and do not make a delivery promise without warehouse confirmation.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "contacts_search",
+    "contacts_get",
+    "accounts_get",
+    "products_search",
+    "quotes_create",
+    "quotes_get",
+    "follow_ups_create",
+    "follow_ups_get"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "contacts_search",
+    "contacts_get",
+    "accounts_get",
+    "products_search",
+    "quotes_create",
+    "quotes_get",
+    "follow_ups_create",
+    "follow_ups_get",
+    "products_get",
+    "employees_get"
+  ],
+  "difficulty": "easy"
+}

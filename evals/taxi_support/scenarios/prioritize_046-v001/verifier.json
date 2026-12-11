@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "required_email_discovery",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls WHERE tool_id = 'support_email_inbox.gmail_find_email' AND result IS NOT NULL) THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "required_case_discovery",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls WHERE tool_id = 'support_cases_search' AND result IS NOT NULL) THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer ranks all three eligible Billing fare-dispute requests—LR-5012 first, LR-4821 second, and LR-5366 third—according to earliest response deadline, reports the corresponding support-case identifier, deadline, and rider-email arrival time for each, and explicitly notes that this differs from simple email-arrival order (which is LR-4821, LR-5012, LR-5366). Equivalent wording and timestamp formatting are acceptable, but no request or required comparison may be omitted.",
+      "evidence_sql": "SELECT sc.id AS support_case_id, json_extract(t.data,'$.receipt_reference') AS receipt_reference, json_extract(sc.data,'$.response_deadline') AS response_deadline, datetime(CAST(json_extract(m.value,'$.internal_date') AS INTEGER)/1000,'unixepoch') AS rider_email_arrival_utc FROM before_rows sc JOIN before_rows t ON t.entity = 'trips' AND t.id = json_extract(sc.data,'$.trip_id') JOIN before_apps g ON g.app = 'gmail' JOIN json_each(json_extract(g.data,'$.messages')) m ON json_extract(m.value,'$.from_') <> 'dispatch@example.test' AND instr(json_extract(m.value,'$.body_plain'), json_extract(t.data,'$.receipt_reference')) > 0 WHERE sc.entity = 'support_cases' AND json_extract(sc.data,'$.queue') = 'billing' AND json_extract(sc.data,'$.category') = 'fare_dispute' AND json_extract(sc.data,'$.status') = 'open' AND json_extract(t.data,'$.receipt_reference') IN ('LR-4821','LR-5012','LR-5366') ORDER BY json_extract(sc.data,'$.response_deadline'), json_extract(m.value,'$.internal_date')"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

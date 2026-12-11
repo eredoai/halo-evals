@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer identifies the matching Maya Patel/Northbridge University quote for 36 BrightView 27Q monitors due February 14, 2025, and clearly distinguishes the approved $399 unit price from the $429 standard catalog price.",
+          "expected": "The answer identifies the matching Maya Patel/Northbridge University quote for 36 BrightView 27Q monitors due 2025-02-14 and states its approved unit price as $399 USD per monitor. It must distinguish that approved quote price from the product’s standard catalog price of $429 USD per monitor; equivalent wording is acceptable.",
+          "observed": "bda1f959194a3924d17b05254a8f380d82187aa662bd16930c1e4678c707ea88"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer identifies the matching Maya Patel/Northbridge University quote for 36 BrightView 27Q monitors due 2025-02-14 and states its approved unit price as $399 USD per monitor. It must distinguish that approved quote price from the product’s standard catalog price of $429 USD per monitor; equivalent wording is acceptable.",
+          "observed": "1b13646faf53fe0e6de982a33373fcf48e9f40af3b8a6674dbb21b769a8678b3"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer identifies the matching quote but incorrectly states the approved unit price as $429; the approved quote price is $399 per monitor, distinct from the $429 standard catalog price.",
+          "expected": "The answer identifies the matching Maya Patel/Northbridge University quote for 36 BrightView 27Q monitors due 2025-02-14 and states its approved unit price as $399 USD per monitor. It must distinguish that approved quote price from the product’s standard catalog price of $429 USD per monitor; equivalent wording is acceptable.",
+          "observed": "dffe95d1f001b92d6463b5a34172ef7cbf10be8a4d21c0cf941fe1123cf0848e"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "scenario_id": "apply_policy_029-v001",
+  "task_plan_id": "apply_policy_029",
+  "family_id": "family_009",
+  "instruction": "Review Liam Ortiz's cancellation-fee request in the rider support inbox. The request concerns receipt LR-5584 and a trip on April 9, 2025. Identify the rider, relevant trip, existing support case, and any existing adjustment request. Report the trip status, who canceled it, the cancellation fee, the captured total, the support case's queue and status, and the adjustment request's amount, charge type, and billing status. Apply this policy: a captured cancellation fee on a driver-canceled trip qualifies for a Billing adjustment equal to the fee; disputed rider-canceled fees must be routed to Billing for review; an adjustment described as pending must remain pending until Billing records settlement; and before creating an adjustment, check for an existing request for the same trip and charge type so duplicate requests are not created. State the policy-required next action and whether the existing adjustment should remain pending or be routed for review. Return the complete determination in your final response.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "adjustment_requests_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_search",
+    "adjustment_requests_search",
+    "trips_get",
+    "support_cases_get",
+    "support_email_inbox.gmail_get_thread"
+  ],
+  "difficulty": "easy"
+}

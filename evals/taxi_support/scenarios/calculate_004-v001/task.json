@@ -1,0 +1,19 @@
+{
+  "scenario_id": "calculate_004-v001",
+  "task_plan_id": "calculate_004",
+  "family_id": "family_004",
+  "instruction": "Please review the fare question for receipt LR-5012 from the Harbor East ride on March 5, 2025. Find the matching support email and trip record, then calculate the itemized fare total in USD by adding the base fare, metered fare, tolls, and tip. Report the calculated itemized total, the captured USD charge, and clearly state whether they agree. Do not substitute or copy any single fare component as the result.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "trips_search",
+    "trips_get"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "trips_search",
+    "trips_get",
+    "riders_search",
+    "support_email_inbox.gmail_get_email_by_id"
+  ],
+  "difficulty": "easy"
+}

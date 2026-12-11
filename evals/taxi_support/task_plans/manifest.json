@@ -1,0 +1,53 @@
+{
+  "kind": "task_plans",
+  "format_version": 1,
+  "world_id": "lantern_ride_support",
+  "world_revision": "662ce5396d36fd215fa4f5e7f4c2214440abf51bf2afb71090b05d9e7790ea7c",
+  "task_plans_revision": "05e9ef04bf083306360d574af6280b700b49f6abdf72d55e16844df5d0482a77",
+  "artifact_hashes": {
+    "tasks.json": "8c6031cbb31be52f35e74053552bdca646fa5740fa438d65a111ce32e9dde575",
+    "validation_report.json": "f99bed34f2e5fa24e50e6d8567df47415def3f8cba565098e3cc37cb4521e0fa"
+  },
+  "model_versions": {
+    "tasks": "gpt-5.6-luna"
+  },
+  "prompt_versions": {
+    "behaviors": "d8881139db3012a8b2ff81ea14ba921a8db9b413bdb273a37942dc9d0f01afe1"
+  },
+  "generation": {
+    "tasks": {
+      "families": 10,
+      "plans_per_family": 5,
+      "max_concurrency": 2,
+      "target_workflows": [],
+      "target_capabilities": [],
+      "behaviors": {
+        "search": {
+          "kind": "general"
+        },
+        "ask_for_clarification": {},
+        "investigate": {},
+        "calculate": {
+          "kind": "general"
+        },
+        "apply_policy": {},
+        "reconcile": {},
+        "create_record": {},
+        "classify_and_route": {},
+        "escalate": {},
+        "prioritize": {},
+        "summarize": {},
+        "execute_dependent_steps": {}
+      }
+    },
+    "model": {
+      "model": "gpt-5.6-luna",
+      "base_url": "http://127.0.0.1:18001/v1",
+      "api_key_env": "GENERATION_API_KEY",
+      "temperature": 0.2,
+      "timeout_seconds": 620.0
+    },
+    "seed": 43
+  },
+  "status": "passed"
+}

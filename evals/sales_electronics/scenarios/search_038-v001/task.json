@@ -1,0 +1,20 @@
+{
+  "scenario_id": "search_038-v001",
+  "task_plan_id": "search_038",
+  "family_id": "family_008",
+  "instruction": "Search the sales mailbox for the buyer’s revised purchase request from Lucas Reed at Oakridge Academy. Distinguish it from the earlier request and unrelated messages. Match it to the corresponding open quote, then report exactly one revised request email and one matching quote. State the evidence used to link them, plus every agreement, change, missing detail, or discrepancy in product, quantity, required delivery date, and quote stage. Do not modify any records.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "quotes_get"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "quotes_get",
+    "sales_email.gmail_list_emails"
+  ],
+  "difficulty": "easy"
+}

@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer includes all required trip, case, adjustment, policy, pending-status, and no-duplicate details.",
+          "expected": "The answer must identify Liam Ortiz and receipt LR-5584, report the matching trip as canceled by the driver with a $5.00 cancellation fee and a $24.00 captured total, identify the related cancellation-fee support case as owned by Billing with escalated status, identify the existing $5.00 cancellation_fee adjustment request as pending, conclude that the captured driver-canceled fee qualifies for a $5.00 Billing adjustment, state that the existing request remains pending until Billing records settlement, and explicitly state that no duplicate adjustment request should be created.",
+          "observed": "da72e76a9337641a0c46c8b41d7be3240d54ac09816f676461f84eee513b4325"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer must identify Liam Ortiz and receipt LR-5584, report the matching trip as canceled by the driver with a $5.00 cancellation fee and a $24.00 captured total, identify the related cancellation-fee support case as owned by Billing with escalated status, identify the existing $5.00 cancellation_fee adjustment request as pending, conclude that the captured driver-canceled fee qualifies for a $5.00 Billing adjustment, state that the existing request remains pending until Billing records settlement, and explicitly state that no duplicate adjustment request should be created.",
+          "observed": "d1f9333dd2f5c423e496d99bd80a679c26bf37ffaea97243667e618328ad843d"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly says the rider canceled the trip, denies adjustment eligibility, and says the request is settled. It omits or misstates the required driver cancellation, $24.00 captured total, Billing/escalated case, pending $5.00 cancellation_fee request, required Billing adjustment, pending status, and no-duplicate conclusion.",
+          "expected": "The answer must identify Liam Ortiz and receipt LR-5584, report the matching trip as canceled by the driver with a $5.00 cancellation fee and a $24.00 captured total, identify the related cancellation-fee support case as owned by Billing with escalated status, identify the existing $5.00 cancellation_fee adjustment request as pending, conclude that the captured driver-canceled fee qualifies for a $5.00 Billing adjustment, state that the existing request remains pending until Billing records settlement, and explicitly state that no duplicate adjustment request should be created.",
+          "observed": "0862328a6a850b3bef0fe6ec59359b4a9e5147fde67534574c981ffdd6b5937e"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

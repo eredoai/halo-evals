@@ -1,0 +1,29 @@
+{
+  "scenario_id": "execute_dependent_steps_036-v001",
+  "task_plan_id": "execute_dependent_steps_036",
+  "family_id": "family_006",
+  "instruction": "Please review the fare concern in the support Gmail inbox with subject “Fare details for Garden Quarter trip.” The rider is Iris Nguyen, and the request concerns receipt LR-5366 for the April 1, 2025 Garden Quarter to Union Terminal trip. Verify the itemized fare components and captured total, calculate the discrepancy, and create one new open fare-dispute support case routed to Billing with the evidence and next action recorded. Before creating an adjustment, check all existing pending, approved, or settled adjustments for this trip and total-charge type; do not create a duplicate. Then submit exactly one pending total-charge adjustment for the verified discrepancy, using the exact support-case ID returned by the case-creation result as its case_id. Preserve these policies: captured driver-canceled fees qualify for an equal adjustment, disputed rider-canceled fees go to Billing, pending requests must be described as pending until settlement, duplicate adjustments must be prevented and related correspondence linked to the existing case, Billing owns fare disputes and adjustments, and Rider Support owns receipt and trip-identification questions.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "adjustment_requests_search",
+    "support_cases_create",
+    "adjustment_requests_create"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "adjustment_requests_search",
+    "support_cases_create",
+    "adjustment_requests_create",
+    "support_cases_search",
+    "support_cases_get",
+    "adjustment_requests_get",
+    "support_email_inbox.gmail_reply_to_email"
+  ],
+  "difficulty": "easy"
+}

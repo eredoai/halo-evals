@@ -1,0 +1,38 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {}
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            3,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "product"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "The approved unit price is $399 per monitor. For 36 monitors, the merchandise subtotal is $14,364 before tax and freight. The quote expired on January 31, 2025, so it may not proceed or be offered again now; refreshed Deal Desk pricing is required first.",
+  "wrong_answer": "The unit price is $429 per monitor, making the subtotal $15,444 before tax and freight. Because the quote is approved, it may proceed at the catalog price."
+}

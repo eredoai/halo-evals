@@ -1,0 +1,18 @@
+{
+  "scenario_id": "search_001-v001",
+  "task_plan_id": "search_001",
+  "family_id": "family_001",
+  "instruction": "Search the support inbox for Maya Chen’s receipt request about the February 10 Old Town-to-Central Station ride, including the clue that the receipt reference starts with LR-48. Verify Maya’s registered rider record, compare every plausible trip for that rider, and retrieve the details needed to distinguish the candidates. Return exactly one matching trip identifier and its receipt reference, supported by the rider identity, Old Town pickup area, and pickup date or time. Explicitly distinguish the selected trip from any competing record that matches only some clues. Do not select an alternative or claim uniqueness if multiple trips remain equally consistent.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "riders_search",
+    "trips_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "riders_search",
+    "trips_search",
+    "trips_get"
+  ],
+  "difficulty": "easy"
+}

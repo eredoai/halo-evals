@@ -1,0 +1,10 @@
+{
+  "id": "direct_lookup_025-v001",
+  "world_revision": "b392feaf090c867cb619121a6a1b04182814608a687f9e31c12934b7cc1f1c9c",
+  "task_plan_id": "direct_lookup_025",
+  "family_id": "family_005",
+  "state_revision": "3feebc8b75c2a478db7afc2498787ef2dbe30b65548e12ed368d5edf749b9451",
+  "verifier_revision": "0b762f99cfa2eb1e7db74265f3732c0b7a866ff1ff5de03077288bd28cdbf1fa",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

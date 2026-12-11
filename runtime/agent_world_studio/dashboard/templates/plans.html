@@ -1,0 +1,56 @@
+{% include "stage_heading.html" %}
+{% include "report.html" %}
+{% if output and not manifest %}
+  <p class="note">This attempt has no published task-plan manifest.</p>
+{% endif %}
+{% if family %}
+  <div class="review-grid">
+    <aside class="panel list-panel">
+      <h2>Task families</h2>
+      {% for name in families %}
+        <a class="list-item"
+           href="{{ link(family=name,plan=none) }}"
+           {% if family.id==name %}aria-current="true"{% endif %}>{{ name|replace('_', ' ') }}</a>
+      {% endfor %}
+    </aside>
+    <section class="panel padded">
+      <small class="eyebrow">{{ family.business_process_id }}</small>
+      <h2>{{ family.id|replace('_', ' ') }}</h2>
+      <p>{{ family.description }}</p>
+      {{ raw('Family requirements',family.model_dump(mode='json',exclude={'plans':true})) }}
+      <nav class="chips" aria-label="Task plans">
+        {% for p in family.plans %}
+          <a href="{{ link(family=family.id,plan=p.id) }}"
+             {% if p.id==plan.id %}aria-current="true"{% endif %}>{{ p.id }}</a>
+        {% endfor %}
+      </nav>
+      <h3>Instruction template</h3>
+      <p class="instruction">{{ plan.instruction_template }}</p>
+      <dl class="facts">
+        <dt>Difficulty</dt>
+        <dd>
+          {{ plan.difficulty_target }}
+        </dd>
+        <dt>Required tools</dt>
+        <dd>
+          {{ plan.required_tool_ids|join(", ") }}
+        </dd>
+        <dt>Policies</dt>
+        <dd>
+          {{ plan.policy_ids|join(", ") or 'None' }}
+        </dd>
+      </dl>
+      {% if source_world and source_world.company %}
+        {% for policy in source_world.company.policies if policy.id in plan.policy_ids %}
+          <p><code>{{ policy.id }}</code> {{ policy.text }}</p>
+        {% endfor %}
+      {% endif %}
+      {% if source_world and source_world.tools %}
+        {% for tool in source_world.tools.tools if tool.id in plan.required_tool_ids %}
+          {{ raw(tool.id,tool) }}{% endfor %}
+      {% endif %}
+      {{ raw('Bindings, permitted tools and outcome requirements',plan) }}{% if report %}
+      {{ raw('Plan coverage and diversity',report.coverage) }}{% endif %}
+  </section>
+</div>
+{% endif %}

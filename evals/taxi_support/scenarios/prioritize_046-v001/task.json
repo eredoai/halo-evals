@@ -1,0 +1,17 @@
+{
+  "scenario_id": "prioritize_046-v001",
+  "task_plan_id": "prioritize_046",
+  "family_id": "family_006",
+  "instruction": "As of 2025-04-10 09:30 UTC, rank all three eligible open fare-dispute requests assigned to Billing for Lantern Ride Support. The requests concern receipts LR-4821, LR-5012, and LR-5366. Use the rider emails and matching support cases to identify each request, then rank the complete set by the governing response-time rule: earliest response deadline first; if deadlines tie, use earliest rider-email arrival time. Report the full priority order with each receipt reference, support-case identifier, response deadline, and email arrival time, and explicitly explain how the result differs from simple email-arrival order. Reply with the completed ranking; do not omit any request or substitute a partial recommendation.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_cases_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_cases_search",
+    "support_email_inbox.gmail_get_email_by_id",
+    "support_cases_get"
+  ],
+  "difficulty": "easy"
+}

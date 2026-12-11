@@ -1,0 +1,15 @@
+output_dir = "outputs"
+
+[evaluation]
+backend = "halo"
+halo_executable = "halo/.venv/bin/agws-halo"
+model = "scripted"
+base_url = "http://127.0.0.1:18731/v1"
+max_turns = 24
+
+[evaluation.judge]
+model = "gpt-5.6-luna"
+base_url = "http://127.0.0.1:18001/v1"
+api_key_env = "GENERATION_API_KEY"
+temperature = 0.2
+timeout_seconds = 620.0

@@ -1,0 +1,15 @@
+{
+  "scenario_id": "prioritize_023-v001",
+  "task_plan_id": "prioritize_023",
+  "family_id": "family_003",
+  "instruction": "Review the six eligible February delivery requests below and return the complete priority ranking for the sales team, identifying which single-product quote to prepare first. Rank by earliest required delivery date, then earliest quote expiry date as the tie-breaker; do not use request arrival order as the primary criterion. Consider only these requests: Redwood Schools District’s 48 BrightView 24H monitors due February 5; CivicWorks Department’s 18 LinkDock 12 units due February 10; MetroHealth Network’s 30 MeetCam HD cameras due February 12; Northbridge University’s 36 BrightView 27Q monitors due February 14; Pinecrest College’s 24 BrightView 27Q monitors due February 18; and Atlas Legal Group’s 12 MeetCam 4K cameras due February 28. State the rule used, the complete ordered ranking, and the first quote to prepare.",
+  "required_tool_ids": [
+    "quotes_search"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "quotes_get",
+    "sales_email.gmail_find_email"
+  ],
+  "difficulty": "easy"
+}

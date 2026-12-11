@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "quote_unchanged",
+        "sql": "SELECT CASE WHEN COALESCE((SELECT data FROM before_rows WHERE entity='quotes' AND id='645ee2d6bb462211'),'')=COALESCE((SELECT data FROM after_rows WHERE entity='quotes' AND id='645ee2d6bb462211'),'') THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": {
+      "criterion": "The response compares the latest Oakridge revised-request email with the matching quote and accurately identifies: (1) the product BrightView 27Q, quantity 20, and required delivery date February 25 as agreeing between the email and quote; (2) the earlier quantity of 16 as superseded by the requested quantity of 20; (3) that the quote records an approved unit price of $409 while the email does not state or accept a price; (4) any relevant missing information, including explicit buyer acceptance of the revised quote terms and any connector/compatibility detail not present in the revised email; (5) the tradeoff between retaining the current quote and pursuing a revision; and (6) a recommendation to keep the current quote unchanged pending explicit buyer confirmation, with no record modification.",
+      "evidence_sql": "SELECT json_extract(m.value,'$.body_plain') AS revised_request_email, q.data AS matching_open_quote FROM before_apps g, json_each(g.data,'$.messages') m, before_rows q WHERE g.app='gmail' AND json_extract(m.value,'$.id')='8ca66dd5a7cc2487' AND q.entity='quotes' AND q.id='645ee2d6bb462211'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

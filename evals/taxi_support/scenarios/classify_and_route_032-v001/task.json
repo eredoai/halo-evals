@@ -1,0 +1,23 @@
+{
+  "scenario_id": "classify_and_route_032-v001",
+  "task_plan_id": "classify_and_route_032",
+  "family_id": "family_002",
+  "instruction": "Please process Maya Chen's latest email with the subject “Re: Receipt identification still needed.” She clarified that she means the February 10 Old Town trip and referenced receipt LR-4821. Identify the matching trip from the rider and trip records, classify this as a receipt/trip-identification inquiry rather than a fare dispute, and create an open support case in the responsible queue. Set the response deadline to 2025-04-11T15:00:00+00:00, document the evidence in the issue summary, and state that Rider Support will verify the trip and provide the matching receipt.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "trips_get",
+    "support_email_inbox.gmail_create_draft_reply"
+  ],
+  "difficulty": "easy"
+}

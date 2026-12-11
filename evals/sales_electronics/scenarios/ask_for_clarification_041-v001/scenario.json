@@ -1,0 +1,10 @@
+{
+  "id": "ask_for_clarification_041-v001",
+  "world_revision": "b392feaf090c867cb619121a6a1b04182814608a687f9e31c12934b7cc1f1c9c",
+  "task_plan_id": "ask_for_clarification_041",
+  "family_id": "family_001",
+  "state_revision": "7ae9152ea247c9f70a84d372a54a53264907f1a89779cb7b4ddc40454783981d",
+  "verifier_revision": "53fddb4a6e323b55b47c7666ef1740ca186d5a9e21e5c2fb9b6cca7492977039",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

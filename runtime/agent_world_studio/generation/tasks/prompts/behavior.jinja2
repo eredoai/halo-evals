@@ -1,0 +1,30 @@
+Plan a {{ context.behavior_kind }} task for {{ context.company.name }}.
+Selected behavior: {{ context.behavior_id }}
+Feasible behaviors and their purposes: {{ context.selection | tojson }}
+
+{{ context.guidance }}
+
+Business processes: {{ context.company.business_processes | tojson }}
+Company departments: {{ context.company.departments | tojson }}
+Company policies: {{ context.company.policies | tojson }}
+Approved choices for this task: {{ context.menu | tojson }}
+{% if context.target_workflows %}Requested workflow themes: {{ context.target_workflows | tojson }}. Use themes feasible with the approved choices.{% endif %}
+{% if context.target_capabilities %}Requested capabilities: {{ context.target_capabilities | tojson }}. Use those supported by the selected behavior and tools.{% endif %}
+{% if context.process_id %}Use business_process_id {{ context.process_id }} for this family.{% else %}Select one listed business process relevant to this task.{% endif %}
+Seed {{ context.seed }}, slot {{ context.slot }}. Other goals in the family: {{ context.previous | tojson }}
+
+Invent a concrete business purpose that uses the available fields and service. Write the user's goal in natural language. Describe the public clues, required starting facts and observable success condition in their corresponding private planning fields. Keep invented people, values, dates, internal IDs, and the correct answer out of the goal. Those can be bound only after inspecting the saved company state. Use exact keys from the approved choices.
+{% if context.behavior_kind == 'general' %}
+Design a task in the selected behavior. Choose its business process and the smallest realistic scope of tools from the supplied catalog. Include the tool IDs needed to solve it in required_tool_ids. Include optional useful alternatives in additional_tool_ids. Never invent an app, field, operation or source of evidence. A task may ask for a final answer using read-only tools, a clarification, an update or creation via a business tool, or communication in supported apps. Pick an observable success condition and one plausible error that a grader could distinguish. For a written answer, specify what facts, distinctions or calculations it must express in its answer; exact wording can vary. For writes, specify the resulting record changes or delivered messages. All prerequisites must be possible using the allowed tool scope.
+Use records to name any business records the case needs, mapping distinct role names to entity names. A role can be omitted for a collection query or an app-only task. In public_record_roles include only the roles that the user's request identifies directly by ID. For records the agent must find, describe discoverable public clues instead and include an actual discovery tool. Keep the identity and answer for discovery tasks private. Any actionable public policy text or case-specific target value needed by the worker can be included by the next stage when it binds the request to the saved state.
+{% elif context.behavior_kind == 'search' %}
+Use the listed Gmail service and choose a subject_entity whose email identifies the requester. Plan a reply to the newest request from that sender on a specific subject among older matching and newer off-topic threads. State in public_clues how the sender and subject distinguish those alternatives. Choose a short business acknowledgement for reply_text. Omit value_field, recipient_field, operation and operand_field. The final request will supply the concrete sender, subject clue and wording for the reply.
+{% else %}
+Choose a readable value_field and recipient_field. The worker will receive the identifiers of the source business record and recipient record. Use their stored fields for every clue, input, and decision. Ask the worker to read the identified records and send the result in a new email to the address in recipient_field. The only communication tool in scope sends that email. Do not refer to an incoming request, correspondence, message, prior conversation, attachment, policy lookup, or additional approval in the goal or prerequisites. Prefer linked records when the fact and address come from different entities. Omit subject_entity and reply_text.
+{% if context.behavior_kind == 'calculate' %}
+Choose a distinct numeric operand_field and operation. Describe the business relationship and units in the goal so a worker can calculate the number from the records. For subtraction, subtract operand_field from value_field. Specify starting facts where returning either operand would be incorrect.
+{% else %}
+The recipient needs the exact fact stored in value_field. Omit operation and operand_field.
+{% endif %}
+{% endif %}
+JSON response schema: {{ schema | tojson }}

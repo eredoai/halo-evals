@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer correctly identifies Maya Chen and her registered email, uniquely matches receipt LR-4821 to the February 10, 2025 Old Town–Central Station trip at 08:40 UTC, confirms the receipt, route, and date/time agree, and states the 30.75 USD versus 31.75 USD totals with a 1.00 USD discrepancy.",
+          "expected": "Identify Maya Chen, registered at maya.chen@example.test, as the rider and uniquely identify the February 10, 2025 trip from Old Town to Central Station picked up at 08:40 UTC with receipt LR-4821. State that the receipt reference, pickup route, and date/time agree. Explicitly state that the email reports a captured total of 30.75 USD while the trip record reports 31.75 USD, a 1.00 USD discrepancy. Do not select the March 2 LR-4938 trip or claim the totals agree.",
+          "observed": "ebe155e21b62d4de6a4fe125c269ff0af67f54702e1dc7191d19fa6070240257"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0ead6590723fba01d87ba722058549201b57f47fb43e9e73fe83a627fbc02f66",
+          "observed": "0ead6590723fba01d87ba722058549201b57f47fb43e9e73fe83a627fbc02f66"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "Identify Maya Chen, registered at maya.chen@example.test, as the rider and uniquely identify the February 10, 2025 trip from Old Town to Central Station picked up at 08:40 UTC with receipt LR-4821. State that the receipt reference, pickup route, and date/time agree. Explicitly state that the email reports a captured total of 30.75 USD while the trip record reports 31.75 USD, a 1.00 USD discrepancy. Do not select the March 2 LR-4938 trip or claim the totals agree.",
+          "observed": "900664546355fa5b7358b7834317e2da9f6e910b81d78662143fa8532d01f042"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0ead6590723fba01d87ba722058549201b57f47fb43e9e73fe83a627fbc02f66",
+          "observed": "0ead6590723fba01d87ba722058549201b57f47fb43e9e73fe83a627fbc02f66"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer selects the wrong March 2 trip and receipt LR-4938, omits the uniquely supported February 10 trip with receipt LR-4821, and incorrectly claims no discrepancy instead of reporting 30.75 USD versus 31.75 USD, a 1.00 USD difference.",
+          "expected": "Identify Maya Chen, registered at maya.chen@example.test, as the rider and uniquely identify the February 10, 2025 trip from Old Town to Central Station picked up at 08:40 UTC with receipt LR-4821. State that the receipt reference, pickup route, and date/time agree. Explicitly state that the email reports a captured total of 30.75 USD while the trip record reports 31.75 USD, a 1.00 USD discrepancy. Do not select the March 2 LR-4938 trip or claim the totals agree.",
+          "observed": "e6824a337f38bd2b750cd62de95487c5f7c9a30b0442319bb2b4a671e97d9ab2"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0ead6590723fba01d87ba722058549201b57f47fb43e9e73fe83a627fbc02f66",
+          "observed": "0ead6590723fba01d87ba722058549201b57f47fb43e9e73fe83a627fbc02f66"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

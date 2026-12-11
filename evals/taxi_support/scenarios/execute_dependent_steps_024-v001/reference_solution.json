@@ -1,0 +1,307 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:maya.chen@example.test LR-5601"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": {
+            "$result": [
+              1,
+              "message",
+              "from"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5601",
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_search",
+      "arguments": {
+        "filters": {
+          "charge_type": "total_charge",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "category": "fare_dispute",
+          "issue_summary": "Maya Chen disputes receipt LR-5601: itemized fare is 30.25 USD (8.50 base, 16.25 metered, 2.50 tolls, 3.00 tip) versus 34.25 USD captured, a 4.00 USD total-charge difference.",
+          "promised_next_action": "Billing to review the receipt components and captured total and settle or reject the pending 4.00 USD total-charge adjustment.",
+          "queue": "billing",
+          "response_deadline": "2025-04-11T12:00:00+00:00",
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "status": "open",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_create",
+      "arguments": {
+        "values": {
+          "billing_status": "pending",
+          "case_id": {
+            "$result": [
+              6,
+              "id"
+            ]
+          },
+          "charge_type": "total_charge",
+          "reason": "Receipt LR-5601 components total 30.25 USD while captured charge is 34.25 USD; requested adjustment equals the 4.00 USD difference.",
+          "requested_amount_usd": 4.0,
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            7,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:maya.chen@example.test LR-5601"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": {
+            "$result": [
+              1,
+              "message",
+              "from"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5601",
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_search",
+      "arguments": {
+        "filters": {
+          "charge_type": "total_charge",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "category": "fare_dispute",
+          "issue_summary": "Maya Chen disputes receipt LR-5601: itemized fare is 30.25 USD versus 34.25 USD captured.",
+          "promised_next_action": "Billing to review the receipt and adjustment request.",
+          "queue": "billing",
+          "response_deadline": "2025-04-11T12:00:00+00:00",
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "status": "open",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_create",
+      "arguments": {
+        "values": {
+          "billing_status": "pending",
+          "case_id": {
+            "$result": [
+              6,
+              "id"
+            ]
+          },
+          "charge_type": "total_charge",
+          "reason": "Incorrectly requests a 2.00 USD adjustment for the LR-5601 total-charge discrepancy.",
+          "requested_amount_usd": 2.0,
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            7,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Receipt LR-5601 is Maya Chen’s April 8, 2025 Old Town-to-Central Station trip. The itemized fare is $8.50 base fare + $16.25 metered fare + $2.50 tolls + $3.00 tip = $30.25, versus $34.25 captured, so the disputed total-charge difference is $4.00. A new Billing support case was created, followed by a new pending total-charge adjustment request for $4.00 linked to that exact case. Case ID: new-9. Adjustment-request ID: new-4. The adjustment request was retrieved and has pending billing status.",
+  "wrong_answer": "Receipt LR-5601 matches Maya Chen’s trip, but the itemized fare totals $30.25 versus $34.25 captured, so a $2.00 total-charge adjustment is warranted. A pending request was created for $2.00."
+}

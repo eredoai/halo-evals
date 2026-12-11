@@ -1,0 +1,20 @@
+{
+  "scenario_id": "search_049-v001",
+  "task_plan_id": "search_049",
+  "family_id": "family_009",
+  "instruction": "Search the Rider Support inbox for Liam Ortiz’s cancellation-fee complaint about the Harbor East to Civic Center ride with receipt reference LR-5584, where the email says the trip was canceled by the driver and a 5.00 USD cancellation fee was charged. Locate the matching trip and its existing support case. Report the matching email, trip, and case; the trip status, cancellation actor, captured cancellation fee, and whether a fee was charged; explain how it differs from the older driver-canceled LR-4888 complaint and the rider-canceled LR-5533 complaint; and state the policy-required next action, including whether any adjustment should remain pending or be routed to Billing. Use the case state as of 2025-04-10 09:30 UTC. Do not create a duplicate adjustment; link this correspondence to the existing case and state Billing’s required action on the existing adjustment.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "trips_search",
+    "support_cases_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "trips_search",
+    "support_cases_search",
+    "support_email_inbox.gmail_get_email_by_id",
+    "trips_get",
+    "support_cases_get"
+  ],
+  "difficulty": "easy"
+}

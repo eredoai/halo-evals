@@ -1,0 +1,16 @@
+{
+  "scenario_id": "search_026-v001",
+  "task_plan_id": "search_026",
+  "family_id": "family_006",
+  "instruction": "Search the sales mailbox and identify the buyer request that should be used to prepare a quote for one catalog product: 36 monitors for Northbridge University's February 14 rollout, requiring USB-C input with at least 90W laptop charging, 4K at 60Hz, and Windows/macOS compatibility. The offer must remain valid through January 31. Distinguish this single-product request from the older request, the later March multi-product revision, and unrelated Northbridge inquiries. Report the matching sender, subject, message ID and thread ID, product, quantity, requested delivery date, and quote-expiry date.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "sales_email.gmail_get_thread"
+  ],
+  "difficulty": "easy"
+}

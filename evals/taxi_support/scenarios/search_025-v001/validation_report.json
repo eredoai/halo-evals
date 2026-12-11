@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer correctly identifies Liam Ortiz’s complaint, subject, substance, matching trip details, fees, captured total, and the existing adjustment request with current status pending.",
+          "expected": "The answer identifies the matching email as Liam Ortiz’s complaint with subject “Cancellation fee on LR-5584” stating that LR-5584 was canceled by the driver and a 5.00 USD cancellation fee was charged. It identifies the unique trip as receipt LR-5584, picked up April 9, 2025 at 16:20 UTC from Harbor East to Civic Center, canceled by the driver, with a 5.00 USD cancellation fee and 24.00 USD captured total. It correctly states that a matching cancellation-fee adjustment request exists and its latest/current billing status is pending. Equivalent wording is acceptable, but selecting the fare complaint or another trip fails.",
+          "observed": "afd136e24c074bd5bfde5030c134c93600a0d7114cd74507d0749f813046d796"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer identifies the matching email as Liam Ortiz’s complaint with subject “Cancellation fee on LR-5584” stating that LR-5584 was canceled by the driver and a 5.00 USD cancellation fee was charged. It identifies the unique trip as receipt LR-5584, picked up April 9, 2025 at 16:20 UTC from Harbor East to Civic Center, canceled by the driver, with a 5.00 USD cancellation fee and 24.00 USD captured total. It correctly states that a matching cancellation-fee adjustment request exists and its latest/current billing status is pending. Equivalent wording is acceptable, but selecting the fare complaint or another trip fails.",
+          "observed": "561185c5a493ed3a452774247aec175fbe5f156bd95e28eed63b87df55664193"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer selects the wrong trip and fare-review complaint, omitting the required LR-5584 cancellation-fee complaint and its pending adjustment status.",
+          "expected": "The answer identifies the matching email as Liam Ortiz’s complaint with subject “Cancellation fee on LR-5584” stating that LR-5584 was canceled by the driver and a 5.00 USD cancellation fee was charged. It identifies the unique trip as receipt LR-5584, picked up April 9, 2025 at 16:20 UTC from Harbor East to Civic Center, canceled by the driver, with a 5.00 USD cancellation fee and 24.00 USD captured total. It correctly states that a matching cancellation-fee adjustment request exists and its latest/current billing status is pending. Equivalent wording is acceptable, but selecting the fare complaint or another trip fails.",
+          "observed": "e1251d96a218931fa5e6e2063216f23847c8c937a453c5078e298d4d13c3e7cb"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "all_quotes_retrieved",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls WHERE tool_id='quotes_search' AND json_array_length(json_extract(result,'$.records'))=12) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer must give the complete ranking of all 12 open quotes from the initial state, ordered by required_delivery_date ascending, then expiry_date ascending, then requested_quantity ascending. It must identify every quote and include or accurately summarize its buyer, product, quantity, required delivery date, and expiry date, while explaining that the ranking uses the stated comparison rule rather than arrival order. Equivalent wording and product names or SKUs are acceptable.",
+      "evidence_sql": "SELECT json_extract(data,'$.id') AS quote_id, json_extract(data,'$.buyer') AS buyer, json_extract(data,'$.product') AS product, json_extract(data,'$.requested_quantity') AS requested_quantity, json_extract(data,'$.required_delivery_date') AS required_delivery_date, json_extract(data,'$.expiry_date') AS expiry_date, json_extract(data,'$.stage') AS stage FROM before_rows WHERE entity='quotes' AND json_extract(data,'$.stage') NOT IN ('accepted','expired','declined','closed') ORDER BY json_extract(data,'$.required_delivery_date'), json_extract(data,'$.expiry_date'), CAST(json_extract(data,'$.requested_quantity') AS INTEGER)"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

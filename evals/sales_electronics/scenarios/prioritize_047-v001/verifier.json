@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The final answer must identify all four eligible buyer-revision cases, match each to its corresponding open quote identifier, rank them in ascending order by quote expiry date, then required delivery date, then revised quantity, and identify the first case. It must state the correct quote identifier, expiry, delivery date, and revised quantity for every case and explain that message arrival order is only the final tie-breaker and therefore does not determine the first case. Equivalent wording and ordering labels are acceptable, but omitting a case, omitting its quote identifier, using an ineligible case, or selecting the earliest-arriving revision instead of applying the stated rule fails.",
+      "evidence_sql": "SELECT (SELECT json_group_array(json_object('sender',json_extract(m.value,'$.from_'),'subject',json_extract(m.value,'$.subject'),'date',json_extract(m.value,'$.date'),'body',json_extract(m.value,'$.body_plain'))) FROM before_apps a2,json_each(json_extract(a2.data,'$.messages')) m WHERE a2.app='gmail' AND json_extract(m.value,'$.id') IN ('8aa18849a0265232','824e7d2ab1889c12','71bdef3a2292286e','ebe374e84911fd79')) AS revision_messages, (SELECT json_group_array(json_object('id',q.id,'buyer',json_extract(q.data,'$.buyer'),'expiry_date',json_extract(q.data,'$.expiry_date'),'required_delivery_date',json_extract(q.data,'$.required_delivery_date'),'requested_quantity',json_extract(q.data,'$.requested_quantity'),'stage',json_extract(q.data,'$.stage'))) FROM before_rows q WHERE q.entity='quotes' AND q.id IN ('1874b17a81d2567c','1f67d5cf294f6d94','a6d18204740777c8','45c9485c3f526f4b')) AS matching_quotes"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

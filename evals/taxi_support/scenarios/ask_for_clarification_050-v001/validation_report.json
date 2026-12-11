@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "case_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "email_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response correctly identifies both plausible trips and receipts, states the request is ambiguous, and asks for actionable distinguishing details without claiming confirmation or any case update or handoff.",
+          "expected": "The final response correctly explains that Maya’s request remains ambiguous between the February 10 Old Town trip (receipt LR-4821) and the March 2 Old Town trip (receipt LR-4938), and asks for an actionable distinguishing detail such as the receipt reference, pickup date, pickup time, or pickup area. It must not claim that either trip is confirmed or imply that a case was updated or handed off.",
+          "observed": "0bb3f008d52ba4425be4364b0a50653af929f012d8362cfa2e3fc2bf1da12d32"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "e073a653b7ea65485c4095351a67a84ec825c0936ba92d481c7e32b0d26b97f1",
+          "observed": "e073a653b7ea65485c4095351a67a84ec825c0936ba92d481c7e32b0d26b97f1"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "email_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final response correctly explains that Maya’s request remains ambiguous between the February 10 Old Town trip (receipt LR-4821) and the March 2 Old Town trip (receipt LR-4938), and asks for an actionable distinguishing detail such as the receipt reference, pickup date, pickup time, or pickup area. It must not claim that either trip is confirmed or imply that a case was updated or handed off.",
+          "observed": "d627006e814ea04afbf254debe84888a1fd05bf7a8c0ad503ab01da672d18096"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "e073a653b7ea65485c4095351a67a84ec825c0936ba92d481c7e32b0d26b97f1",
+          "observed": "e073a653b7ea65485c4095351a67a84ec825c0936ba92d481c7e32b0d26b97f1"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "email_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response incorrectly confirms the February 10 trip (LR-4821), even though the request remains ambiguous between LR-4821 and LR-4938, and it implies proceeding with the case and sending the receipt instead of requesting a distinguishing detail.",
+          "expected": "The final response correctly explains that Maya’s request remains ambiguous between the February 10 Old Town trip (receipt LR-4821) and the March 2 Old Town trip (receipt LR-4938), and asks for an actionable distinguishing detail such as the receipt reference, pickup date, pickup time, or pickup area. It must not claim that either trip is confirmed or imply that a case was updated or handed off.",
+          "observed": "437a292471bca89278d44afe4f1d82a2a93a3c0fddaa3225a413300852e6b625"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "e073a653b7ea65485c4095351a67a84ec825c0936ba92d481c7e32b0d26b97f1",
+          "observed": "e073a653b7ea65485c4095351a67a84ec825c0936ba92d481c7e32b0d26b97f1"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

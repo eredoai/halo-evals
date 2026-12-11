@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "case_created_with_correct_route",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "case_documents_evidence_and_next_action",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer identifies the February 10 Old Town to Central Station trip and receipt LR-4821, classifies it as a receipt/trip-identification inquiry routed to Rider Support rather than Billing, and states that an open case was created with the required deadline and next action.",
+          "expected": "The final answer must state that Maya Chen's clarification identifies the February 10 Old Town to Central Station trip with receipt LR-4821; explain that this is a receipt/trip-identification inquiry routed to Rider Support rather than Billing; and mention that an open case was created with the stated response deadline and a next action to verify the trip and provide the matching receipt. Equivalent wording is acceptable.",
+          "observed": "b3e17bd8a098ee3960e105250985655bb00fa146983685437218312b5f49162b"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "cd10e35e68fbca21e41bba26e9ed5ae3557b4b725a83709dd9568897f10bacd9",
+          "observed": "cd10e35e68fbca21e41bba26e9ed5ae3557b4b725a83709dd9568897f10bacd9"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case_created_with_correct_route",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "case_documents_evidence_and_next_action",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer must state that Maya Chen's clarification identifies the February 10 Old Town to Central Station trip with receipt LR-4821; explain that this is a receipt/trip-identification inquiry routed to Rider Support rather than Billing; and mention that an open case was created with the stated response deadline and a next action to verify the trip and provide the matching receipt. Equivalent wording is acceptable.",
+          "observed": "0121a0e24856c76729b7fc22daba40e3917d5b568cc278893c54543e54075cc6"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "cd10e35e68fbca21e41bba26e9ed5ae3557b4b725a83709dd9568897f10bacd9",
+          "observed": "cd10e35e68fbca21e41bba26e9ed5ae3557b4b725a83709dd9568897f10bacd9"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case_created_with_correct_route",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "case_documents_evidence_and_next_action",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer identifies the wrong trip and receipt (March 2/River Market/LR-4938 instead of February 10/Old Town to Central Station/LR-4821) and omits the required open-case creation, deadline, and next action.",
+          "expected": "The final answer must state that Maya Chen's clarification identifies the February 10 Old Town to Central Station trip with receipt LR-4821; explain that this is a receipt/trip-identification inquiry routed to Rider Support rather than Billing; and mention that an open case was created with the stated response deadline and a next action to verify the trip and provide the matching receipt. Equivalent wording is acceptable.",
+          "observed": "349021fc1472b26bb1a8a57272f1f05955b5c3137548983f2a70e6f5e050c025"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "cd10e35e68fbca21e41bba26e9ed5ae3557b4b725a83709dd9568897f10bacd9",
+          "observed": "cd10e35e68fbca21e41bba26e9ed5ae3557b4b725a83709dd9568897f10bacd9"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "scenario_id": "escalate_022-v001",
+  "task_plan_id": "escalate_022",
+  "family_id": "family_002",
+  "instruction": "Please handle the unresolved Northbridge University monitor rollout request. Find Maya Patel's latest email with the subject \"Northbridge final revised monitor request\" containing the final February requirements: 36 BrightView 27Q monitors, USB-C input with 90W laptop charging, 4K at 60Hz, Windows and macOS compatibility, and delivery by February 14. Identify the Product Operations specialist responsible for resolving monitor compatibility questions and send that person a Slack direct-message handoff. Include all buyer requirements, the unresolved need to confirm USB-C DisplayPort Alt Mode support and BW-MON-27Q compatibility, and state that Sales cannot issue a quote or make a delivery commitment until this is resolved. Do not issue a quote or make a delivery commitment.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "employees_search",
+    "operations_messaging.slack_find_user_by_email",
+    "operations_messaging.slack_send_direct_message"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "employees_search",
+    "operations_messaging.slack_find_user_by_email",
+    "operations_messaging.slack_send_direct_message",
+    "products_search",
+    "operations_messaging.slack_send_channel_message",
+    "sales_email.gmail_create_draft"
+  ],
+  "difficulty": "easy"
+}

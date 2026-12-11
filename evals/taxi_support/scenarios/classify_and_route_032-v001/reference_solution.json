@@ -1,0 +1,169 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.chen@example.test subject:\"Receipt identification still needed\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "maya.chen@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-4821"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              4,
+              "id"
+            ]
+          },
+          "category": "trip_identification",
+          "queue": "rider_support",
+          "status": "open",
+          "response_deadline": "2025-04-11T15:00:00+00:00",
+          "issue_summary": "Maya Chen clarified that her receipt request concerns the February 10 Old Town to Central Station trip, receipt LR-4821.",
+          "promised_next_action": "Rider Support to verify the February 10 LR-4821 trip and provide the matching receipt."
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.chen@example.test subject:\"Receipt identification still needed\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "maya.chen@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-4938"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              4,
+              "id"
+            ]
+          },
+          "category": "trip_identification",
+          "queue": "rider_support",
+          "status": "open",
+          "response_deadline": "2025-04-11T15:00:00+00:00",
+          "issue_summary": "Maya Chen's receipt request concerns the March 2 Old Town to River Market trip, receipt LR-4938.",
+          "promised_next_action": "Rider Support to verify the selected trip and provide the matching receipt."
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "I matched Maya Chen's clarification to the February 10 Old Town to Central Station trip, receipt LR-4821. This is a receipt/trip-identification inquiry, so I routed it to Rider Support rather than Billing and created an open case due 2025-04-11T15:00:00+00:00. The next action is to verify the trip and provide the matching receipt.",
+  "wrong_answer": "I matched Maya Chen's request to the March 2 Old Town to River Market trip, receipt LR-4938, and routed it to Rider Support for receipt verification."
+}

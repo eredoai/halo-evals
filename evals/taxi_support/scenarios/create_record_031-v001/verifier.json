@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "exact_new_case",
+        "sql": "SELECT CASE WHEN (SELECT count(*) FROM after_rows WHERE entity='support_cases')=(SELECT count(*) FROM before_rows WHERE entity='support_cases')+1 AND EXISTS (SELECT 1 FROM after_rows a WHERE a.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity=a.entity AND b.id=a.id) AND json_extract(a.data,'$.rider_id')=(SELECT r.id FROM before_rows r WHERE r.entity='riders' AND json_extract(r.data,'$.registered_email')='noah.kim@example.test') AND json_extract(a.data,'$.trip_id')=(SELECT t.id FROM before_rows t JOIN before_rows r ON r.entity='riders' AND json_extract(r.data,'$.registered_email')='noah.kim@example.test' WHERE t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-5510' AND json_extract(t.data,'$.rider_id')=r.id) AND json_extract(a.data,'$.category')='receipt_copy' AND json_extract(a.data,'$.queue')='rider_support' AND json_extract(a.data,'$.status')='open' AND json_extract(a.data,'$.response_deadline')='2025-04-11T12:00:00+00:00' AND lower(json_extract(a.data,'$.issue_summary')) LIKE '%noah.kim@example.test%' AND json_extract(a.data,'$.issue_summary') LIKE '%LR-5510%' AND lower(json_extract(a.data,'$.promised_next_action')) LIKE '%rider support%' AND lower(json_extract(a.data,'$.promised_next_action')) LIKE '%receipt%') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

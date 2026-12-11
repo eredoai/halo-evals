@@ -1,0 +1,25 @@
+Design the business entities and their fields from this brief.
+
+Business brief
+{{ context | tojson(indent=2) }}
+
+Include each listed entity under its exact name. Use its description to design
+fields and relationships. If the brief lists no entities, infer the entities
+needed to support the business activities.
+
+Mark tables representing individual customers or employees with the corresponding
+population_role ("customers" or "employees") so scenario backgrounds can populate them.
+Omit population_role for other tables.
+Provide representative population_defaults for required attributes with specific
+business meaning, such as a currency or an enrollment date. Use a valid scalar
+value of the declared field type. The materializer supplies person names, email
+addresses and foreign keys.
+
+Use lowercase snake_case identifiers. Each entity receives an implicit string
+primary key named id, so omit id from its fields. Use reference fields to link
+entities and name the target entity under target. Use a join entity with two
+reference fields for a many-to-many relationship. Define only the schema for
+business records owned by this world. Leave out example rows and simulator state.
+
+Response JSON schema
+{{ schema | tojson(indent=2) }}

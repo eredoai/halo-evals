@@ -1,0 +1,64 @@
+{% if report %}
+  <section id="generation-report" class="panel padded report">
+    {% if report.status == 'running' %}
+      <span hidden hx-get="{{ link() }}" hx-trigger="every 10s" hx-target="#generation-report"
+            hx-select="#generation-report" hx-swap="outerHTML show:none" hx-push-url="false"></span>
+    {% endif %}
+    <div class="panel-head">
+      <h2>{{ 'Scenario validation' if report.revalidation else 'Generation outcome' }}</h2>
+      {{ badge(report.status) }}
+    </div>
+    {% if report.revalidation %}<h3>Generation</h3>{% endif %}
+    <div class="outcomes">
+      <span><b>{{ report.attempted }}</b> attempted</span><span><b>{{ report.accepted }}</b> accepted</span><span><b>{{ report.rejected }}</b> rejected</span>
+      {% set pending = report.attempted-report.accepted-report.rejected %}
+      {% if pending>0 %}
+        <span><b>{{ pending }}</b> unrecorded</span>
+      {% endif %}
+    </div>
+    {% if report.revalidation %}
+      <h3>Offline revalidation</h3>
+      <div class="outcomes">
+        <span><b>{{ report.revalidation.attempted }}</b> attempted</span><span><b>{{ report.revalidation.passed }}</b> passed</span><span><b>{{ report.revalidation.failed }}</b> failed</span>
+      </div>
+      {% for scenario_id, reason in report.revalidation.rejections.items() %}
+        <p><code>{{ scenario_id }}</code> {{ reason }}</p>
+      {% endfor %}
+    {% endif %}
+    {{ report_notes(report) }}{% if report.source_bundle_revision %}
+    <p>
+      Source bundle revision <code>{{ report.source_bundle_revision }}</code>
+    </p>
+{% endif %}
+{% if report.rejections %}
+  <details class="rejections"
+           {% if report.status=='failed' or query.get('reject') %}open{% endif %}>
+    <summary>
+      Rejected candidates <small>{{ report.rejected }}</small>
+    </summary>
+    <div class="review-grid">
+      <nav aria-label="Rejected candidates">
+        {% for rejection in report.rejections %}
+          {% set name = rejection if report.rejections is mapping else rejection.plan_id or rejection.family_id %}
+          <a href="{{ link(output=output,reject=loop.index|string) }}"
+             hx-target="#generation-report" hx-select="#generation-report" hx-swap="outerHTML show:none"
+             class="list-item"
+             {% if query.get('reject','1')==loop.index|string %}aria-current="true"{% endif %}>{{ name }}</a>
+        {% endfor %}
+      </nav>
+      <div class="rejection-reason" id="rejections">
+        {% for rejection in report.rejections %}
+          {% if query.get("reject","1")==loop.index|string %}
+            {% set name = rejection if report.rejections is mapping else rejection.plan_id or rejection.family_id %}
+            <h3>{{ name }}</h3>
+            <small>Rejection reason</small>
+            <p>{{ report.rejections[name] if report.rejections is mapping else rejection.reason }}</p>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </details>
+{% endif %}
+{{ raw('Full generation report',report) }}
+</section>
+{% endif %}

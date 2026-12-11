@@ -1,0 +1,147 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:ava.morgan@example.test blue scarf",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "ava.morgan@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5478"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "category": "lost_property",
+          "queue": "driver_operations",
+          "status": "open",
+          "response_deadline": "2025-04-11T14:00:00+00:00",
+          "issue_summary": "Rider reports possibly leaving a blue scarf in the rear seat during the April 6 South Bank to Old Town trip, receipt LR-5478.",
+          "promised_next_action": "Relay only trip reference LR-5478 and the blue scarf/rear-seat item details to Driver Operations without sharing the rider's or driver's personal contact information."
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:ava.morgan@example.test blue scarf",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "ava.morgan@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5478"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "category": "receipt_copy",
+          "queue": "rider_support",
+          "status": "open",
+          "response_deadline": "2025-04-11T14:00:00+00:00",
+          "issue_summary": "Rider requests help with receipt LR-5478 for the South Bank to Old Town trip.",
+          "promised_next_action": "Rider Support to locate and send the receipt."
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Created an open lost-property case for the April 6 LR-5478 trip and routed it to Driver Operations with the blue scarf and rear-seat details and the privacy-preserving next action.",
+  "wrong_answer": "I classified the message as a receipt-copy request and routed it to Rider Support."
+}

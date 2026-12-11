@@ -1,0 +1,163 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:noah.kim@example.test subject:\"Airport receipt request\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "noah.kim@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "category": "receipt_copy"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "category": "receipt_copy",
+          "queue": "rider_support",
+          "status": "open",
+          "response_deadline": "2025-04-11T12:00:00+00:00",
+          "issue_summary": "Receipt request email from noah.kim@example.test for the April 8 Airport North trip, receipt LR-5510; create a case to send the requested receipt.",
+          "promised_next_action": "Rider Support will send the matching LR-5510 receipt copy."
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:noah.kim@example.test subject:\"Airport receipt request\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "noah.kim@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": null,
+          "category": "receipt_copy",
+          "queue": "rider_support",
+          "status": "open",
+          "response_deadline": "2025-04-11T12:00:00+00:00",
+          "issue_summary": "Receipt request email from noah.kim@example.test for the April 8 Airport North ride; create a case to send the receipt.",
+          "promised_next_action": "Rider Support will send the requested receipt."
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Created exactly one new open Rider Support receipt-copy case for Noah's April 8 Airport North trip, receipt LR-5510, with a response deadline of 2025-04-11T12:00:00+00:00.",
+  "wrong_answer": "I created a receipt-copy case for Noah but left it unlinked to the matched trip."
+}

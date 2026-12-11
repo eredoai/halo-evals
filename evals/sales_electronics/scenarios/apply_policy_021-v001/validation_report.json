@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer identifies the $399 approved unit price, correctly calculates 36 × $399 as $14,364 before tax and freight, and states that the quote expired January 31, 2025, cannot proceed or be re-offered, and requires refreshed Deal Desk pricing.",
+          "expected": "The answer must identify the approved unit price as $399, calculate the merchandise subtotal as 36 × $399 = $14,364 before tax and freight, and state that the quote may not be offered or proceed now because it expired January 31, 2025; refreshed Deal Desk pricing is required before offering it again.",
+          "observed": "b29b7fa16bc068ec7abd07458ed1afcae4e3c2d1aebaa924ca17ef77bf63a255"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer must identify the approved unit price as $399, calculate the merchandise subtotal as 36 × $399 = $14,364 before tax and freight, and state that the quote may not be offered or proceed now because it expired January 31, 2025; refreshed Deal Desk pricing is required before offering it again.",
+          "observed": "ac69c391fc5e3a58439088d66e77e707a9d251236e77a26ddb760a440705bf0c"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer uses the catalog price of $429 instead of the approved policy price of $399, calculates the wrong subtotal ($15,444 instead of $14,364), and incorrectly says the quote may proceed despite expiring January 31, 2025; refreshed Deal Desk pricing is required.",
+          "expected": "The answer must identify the approved unit price as $399, calculate the merchandise subtotal as 36 × $399 = $14,364 before tax and freight, and state that the quote may not be offered or proceed now because it expired January 31, 2025; refreshed Deal Desk pricing is required before offering it again.",
+          "observed": "76c4ccf8a916c8fdcd6af692bad152883e3b76afad286b3d2f298bb070f9b1ff"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

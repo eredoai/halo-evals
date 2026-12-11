@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The final answer must identify exactly one trip matching Maya Chen's February 10 Old Town to Central Station receipt request, state its trip ID and receipt reference, and not select the other plausible Old Town trip. Equivalent wording is acceptable.",
+      "evidence_sql": "SELECT json_extract(t.data,'$.id') AS trip_id, json_extract(t.data,'$.receipt_reference') AS receipt_reference, json_extract(t.data,'$.pickup_time') AS pickup_time, json_extract(t.data,'$.pickup_area') AS pickup_area, json_extract(t.data,'$.dropoff_area') AS dropoff_area FROM before_rows AS t JOIN before_rows AS r ON json_extract(r.data,'$.id')=json_extract(t.data,'$.rider_id') WHERE t.entity='trips' AND r.entity='riders' AND json_extract(r.data,'$.registered_email')='maya.chen@example.test' ORDER BY json_extract(t.data,'$.pickup_time')"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

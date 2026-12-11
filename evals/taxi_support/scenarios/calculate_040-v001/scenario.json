@@ -1,0 +1,10 @@
+{
+  "id": "calculate_040-v001",
+  "world_revision": "662ce5396d36fd215fa4f5e7f4c2214440abf51bf2afb71090b05d9e7790ea7c",
+  "task_plan_id": "calculate_040",
+  "family_id": "family_010",
+  "state_revision": "77ace529add55e865046481f0c6910c9a273af72883447c8333af3b22deb9896",
+  "verifier_revision": "a37162b5da931220958c417ab1e6889638dfdc768615011dbb407fb616a8bfdd",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

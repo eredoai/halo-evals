@@ -1,0 +1,13 @@
+Propose the application services this company needs for its business processes.
+
+For each service, give its category, app ID, and business purpose. In business.applications, provider names the simulator. Each other key is a category. Include every category with required set to true. Include optional categories when they support a business process. Use the exact app ID when a category specifies app. Otherwise choose an ID from available_apps using its description. If only the provider is specified, choose categories and apps that support the company's most important processes. Never invent an app or assign an unrelated app to satisfy a requirement.
+
+Give each resolved app one service ID, even when several teams use it. Give each service a unique snake_case ID and a concrete purpose. Add a relationship only when information moves between two proposed services. Reference their service IDs in source and target.
+
+Return a JSON object matching the schema.
+
+Business and available applications
+{{ context | tojson(indent=2) }}
+
+Output schema
+{{ schema | tojson(indent=2) }}

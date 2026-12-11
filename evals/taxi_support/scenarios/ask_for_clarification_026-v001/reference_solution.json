@@ -1,0 +1,41 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.chen@example.test Old Town",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "maya.chen@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              1,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "I found more than one Old Town trip associated with your account, so I can’t safely identify the fare concern yet. Which trip date, pickup area, or receipt reference should I use?",
+  "wrong_answer": "I identified the February 10 Old Town trip as LR-4821. Its itemized fare is $27.75 versus a captured $31.75, so I’ll route the $4.00 dispute to Billing."
+}

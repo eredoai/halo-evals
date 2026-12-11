@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "case-created",
+        "sql": "WITH trip AS (SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5602'), rider AS (SELECT id FROM before_rows WHERE entity='riders' AND json_extract(data,'$.registered_email')='liam.ortiz@example.test'), nc AS (SELECT json_extract(a.data,'$.issue_summary') AS summary,json_extract(a.data,'$.promised_next_action') AS next_action,json_extract(a.data,'$.queue') AS queue,json_extract(a.data,'$.category') AS category,json_extract(a.data,'$.status') AS status FROM after_rows a WHERE a.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='support_cases' AND b.id=a.id) AND json_extract(a.data,'$.trip_id')=(SELECT id FROM trip) AND json_extract(a.data,'$.rider_id')=(SELECT id FROM rider)) SELECT CASE WHEN COUNT(*)=1 AND MIN(category)='cancellation_fee' AND MIN(queue)='billing' AND MIN(status)='escalated' AND MIN(lower(summary)) LIKE '%lr-5602%' AND MIN(lower(summary)) LIKE '%driver%' AND MIN(lower(next_action)) LIKE '%billing%' THEN 1 ELSE 0 END FROM nc"
+      },
+      {
+        "id": "pending-adjustment-created",
+        "sql": "WITH trip AS (SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5602'), new_cases AS (SELECT a.id FROM after_rows a WHERE a.entity='support_cases' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='support_cases' AND b.id=a.id) AND json_extract(a.data,'$.trip_id')=(SELECT id FROM trip)), na AS (SELECT json_extract(a.data,'$.case_id') AS case_id,json_extract(a.data,'$.charge_type') AS charge_type,json_extract(a.data,'$.requested_amount_usd') AS amount,json_extract(a.data,'$.billing_status') AS billing_status,json_extract(a.data,'$.reason') AS reason FROM after_rows a WHERE a.entity='adjustment_requests' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='adjustment_requests' AND b.id=a.id) AND json_extract(a.data,'$.trip_id')=(SELECT id FROM trip)) SELECT CASE WHEN COUNT(*)=1 AND MIN(case_id) IN (SELECT id FROM new_cases) AND MIN(charge_type)='cancellation_fee' AND MIN(amount)=6.0 AND MIN(billing_status)='pending' AND MIN(lower(reason)) LIKE '%driver%' THEN 1 ELSE 0 END FROM na"
+      },
+      {
+        "id": "no-prior-duplicate",
+        "sql": "WITH trip AS (SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5602') SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM before_rows a WHERE a.entity='adjustment_requests' AND json_extract(a.data,'$.trip_id')=(SELECT id FROM trip) AND json_extract(a.data,'$.charge_type')='cancellation_fee' AND json_extract(a.data,'$.billing_status') IN ('pending','approved','settled')) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "source-trip-facts-preserved",
+        "sql": "WITH t AS (SELECT data FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5602') SELECT CASE WHEN json_extract((SELECT data FROM t),'$.trip_status')='canceled' AND json_extract((SELECT data FROM t),'$.canceled_by')='driver' AND json_extract((SELECT data FROM t),'$.cancellation_fee_usd')=6.0 AND json_extract((SELECT data FROM t),'$.total_captured_usd')=14.5 THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The response must identify Liam Ortiz's April 9 Harbor East to Civic Center trip as receipt LR-5602; state that the trip was canceled and the cancellation was caused by the driver, not the rider; report the captured cancellation fee as $6.00 and captured total as $14.50; explain that the driver-canceled status and nonzero fee rule out the rider-cancellation alternative; state that no existing adjustment request for this trip and cancellation-fee charge type was found; and state that a Billing case and a pending $6.00 adjustment request were recorded, without claiming the adjustment is settled.",
+      "evidence_sql": "WITH rider AS (SELECT id,json_extract(data,'$.name') AS name,json_extract(data,'$.registered_email') AS registered_email FROM before_rows WHERE entity='riders' AND json_extract(data,'$.registered_email')='liam.ortiz@example.test'), trip AS (SELECT json_extract(data,'$.receipt_reference') AS receipt_reference,json_extract(data,'$.pickup_area') AS pickup_area,json_extract(data,'$.dropoff_area') AS dropoff_area,json_extract(data,'$.pickup_time') AS pickup_time,json_extract(data,'$.trip_status') AS trip_status,json_extract(data,'$.canceled_by') AS canceled_by,json_extract(data,'$.cancellation_fee_usd') AS cancellation_fee_usd,json_extract(data,'$.total_captured_usd') AS total_captured_usd,json_extract(data,'$.rider_id') AS rider_id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5602'), prior AS (SELECT COUNT(*) AS existing_adjustments FROM before_rows a WHERE a.entity='adjustment_requests' AND json_extract(a.data,'$.trip_id')=(SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-5602') AND json_extract(a.data,'$.charge_type')='cancellation_fee') SELECT rider.name AS rider_name,trip.receipt_reference,trip.pickup_area,trip.dropoff_area,trip.pickup_time,trip.trip_status,trip.canceled_by,trip.cancellation_fee_usd,trip.total_captured_usd,prior.existing_adjustments FROM rider JOIN trip ON trip.rider_id=rider.id CROSS JOIN prior"
+    },
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      },
+      {
+        "entity": "adjustment_requests",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.patel@northbridge.edu subject:\"Northbridge final revised monitor request\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "employees_search",
+      "arguments": {
+        "filters": {
+          "department": "Product Operations",
+          "job_title": "Solutions Specialist"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "operations_messaging.slack_find_user_by_email",
+      "arguments": {
+        "email": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "work_email"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "operations_messaging.slack_send_direct_message",
+      "arguments": {
+        "user": {
+          "$result": [
+            3,
+            "user",
+            "id"
+          ]
+        },
+        "text": "Escalation: Northbridge University buyer Maya Patel has a final revised February rollout request for 36 BrightView 27Q monitors (BW-MON-27Q), with USB-C input, 90W laptop charging, 4K at 60Hz, Windows and macOS compatibility, required for delivery February 14. The unresolved compatibility issue is whether the buyer laptops support USB-C DisplayPort Alt Mode and whether BW-MON-27Q is compatible. Please resolve and report the compatibility decision so Sales can proceed. Sales cannot issue a quote or make a delivery commitment until this is resolved."
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.patel@northbridge.edu subject:\"Northbridge final revised monitor request\"",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "employees_search",
+      "arguments": {
+        "filters": {
+          "department": "Sales"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "operations_messaging.slack_find_user_by_email",
+      "arguments": {
+        "email": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "work_email"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "operations_messaging.slack_send_direct_message",
+      "arguments": {
+        "user": {
+          "$result": [
+            3,
+            "user",
+            "id"
+          ]
+        },
+        "text": "Northbridge University has a final revised request for 36 BrightView 27Q monitors for delivery February 14. Please issue the quote and confirm delivery."
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The unresolved Northbridge compatibility request was handed off by Slack DM to the Product Operations Solutions Specialist with all buyer requirements, the USB-C DisplayPort Alt Mode and BW-MON-27Q compatibility issue, and instructions to keep the quote and delivery commitment pending.",
+  "wrong_answer": "I sent the request to Sales and asked them to issue the quote and confirm delivery for February 14."
+}

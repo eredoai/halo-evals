@@ -1,0 +1,35 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "new_quote",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows q WHERE q.entity='quotes' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='quotes' AND b.id=q.id) AND json_extract(q.data,'$.buyer')=(SELECT c.id FROM before_rows c WHERE c.entity='contacts' AND json_extract(c.data,'$.work_email')='maya.patel@northbridge.edu') AND json_extract(q.data,'$.product')=(SELECT p.id FROM before_rows p WHERE p.entity='products' AND json_extract(p.data,'$.model_name')='BrightView 27Q') AND json_extract(q.data,'$.sales_rep')=(SELECT json_extract(a.data,'$.assigned_sales_rep') FROM before_rows a WHERE a.entity='accounts' AND a.id=(SELECT json_extract(c.data,'$.account') FROM before_rows c WHERE c.entity='contacts' AND json_extract(c.data,'$.work_email')='maya.patel@northbridge.edu')) AND json_extract(q.data,'$.requested_quantity')=36 AND json_extract(q.data,'$.required_delivery_date')='2025-02-14' AND json_extract(q.data,'$.approved_unit_price_usd')=399 AND json_extract(q.data,'$.expiry_date')='2025-01-31' AND json_extract(q.data,'$.stage')='approved') THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "linked_follow_up",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows f WHERE f.entity='follow_ups' AND NOT EXISTS (SELECT 1 FROM before_rows b WHERE b.entity='follow_ups' AND b.id=f.id) AND json_extract(f.data,'$.quote')=json_extract((SELECT t.result FROM tool_calls t WHERE t.tool_id='quotes_create' ORDER BY t.step DESC LIMIT 1),'$.id') AND json_extract(f.data,'$.owner')=(SELECT json_extract(a.data,'$.assigned_sales_rep') FROM before_rows a WHERE a.entity='accounts' AND a.id=(SELECT json_extract(c.data,'$.account') FROM before_rows c WHERE c.entity='contacts' AND json_extract(c.data,'$.work_email')='maya.patel@northbridge.edu')) AND json_extract(f.data,'$.status')='open' AND json_extract(f.data,'$.due_date')<='2025-01-31' AND EXISTS (SELECT 1 FROM tool_calls v WHERE v.tool_id='follow_ups_get' AND json_extract(v.arguments,'$.id')=f.id)) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final response states that the quote is for 36 BrightView 27Q monitors at $399 per unit, with a $14,364 merchandise subtotal before tax and freight, delivery on February 14, 2025, expiry on January 31, 2025, and that an open follow-up was created.",
+      "evidence_sql": "SELECT json_extract(q.data,'$.requested_quantity') AS quantity, json_extract(p.data,'$.model_name') AS product, json_extract(q.data,'$.approved_unit_price_usd') AS unit_price_usd, json_extract(q.data,'$.requested_quantity')*json_extract(q.data,'$.approved_unit_price_usd') AS merchandise_subtotal_usd, json_extract(q.data,'$.required_delivery_date') AS delivery_date, json_extract(q.data,'$.expiry_date') AS expiry_date FROM before_rows q JOIN before_rows p ON p.entity='products' AND p.id=json_extract(q.data,'$.product') JOIN before_rows c ON c.entity='contacts' AND c.id=json_extract(q.data,'$.buyer') WHERE q.entity='quotes' AND p.entity='products' AND json_extract(c.data,'$.work_email')='maya.patel@northbridge.edu' AND json_extract(p.data,'$.model_name')='BrightView 27Q' AND json_extract(q.data,'$.requested_quantity')=36 AND json_extract(q.data,'$.approved_unit_price_usd')=399"
+    },
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "quotes",
+        "max_count": 1
+      },
+      {
+        "entity": "follow_ups",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

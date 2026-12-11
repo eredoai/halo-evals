@@ -1,0 +1,31 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.patel@northbridge.edu \"Final revision\" \"February rollout\"",
+        "max_results": 10,
+        "format": "full",
+        "id": null,
+        "label": null,
+        "include_spam_trash": false
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.patel@northbridge.edu \"monitor request missing connector detail\"",
+        "max_results": 10,
+        "format": "full",
+        "id": null,
+        "label": null,
+        "include_spam_trash": false
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Subject: Northbridge final revised monitor request\nSender: maya.patel@northbridge.edu\nDate: 2025-01-13 09:00 UTC\nMessage ID: 855e66ff44ad0aff\nThread ID: 62badcd838b1cc51\n\nThis is the final revised request because it explicitly states \"Final revision for the February rollout\" and confirms 36 BrightView 27Q monitors, USB-C with 90W charging, 4K at 60Hz, and February 14 delivery. The earlier draft asks for a recommendation but leaves the laptop connector unspecified, while the separate quote discussion is for a March pilot and is not the February rollout.",
+  "wrong_answer": "Subject: Northbridge monitor request missing connector detail\nSender: maya.patel@northbridge.edu\nDate: 2025-01-15 09:00 UTC\nMessage ID: 70447c1a32565193\nThread ID: a2497fffb9869891\n\nThis is the final request because it asks for a 36-monitor February rollout, although it does not specify the laptop connector."
+}

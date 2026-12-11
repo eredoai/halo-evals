@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "case_reconciled",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "billing_handoff_sent",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "source_case_matches_trip",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer correctly identifies the LR-5012 Billing case and matching Harbor East–Museum District trip, confirms agreement on the receipt and itemized-versus-captured issue, states 31.25 USD itemized, 35.25 USD captured, and the 4.00 USD discrepancy, notes the open case and 2025-04-10T10:00:00 UTC deadline, records the missing adjustment/credit confirmation, and directs Billing to confirm status and advise Rider Support without calling any credit settled.",
+          "expected": "The final answer must correctly identify the LR-5012 fare-dispute case and matching Harbor East–Museum District trip, explain that the case and latest email agree on the receipt and itemized-versus-captured issue, state the 31.25 USD itemized total, 35.25 USD captured total, and 4.00 USD discrepancy, identify the open Billing case and 2025-04-10T10:00:00 UTC deadline, note that the rider lacks adjustment/credit confirmation, and state that Billing must confirm the adjustment status and advise Rider Support without calling any credit settled. Equivalent wording is acceptable.",
+          "observed": "bbdcace8a0e6574113052038a515bb70b3d9a1ae56ef217e22708ae2ea8d4550"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4e4cd44524dc929fce091f31cb3c3d59d10aa4b801e34a82d0c8bb624e9ae0f6",
+          "observed": "4e4cd44524dc929fce091f31cb3c3d59d10aa4b801e34a82d0c8bb624e9ae0f6"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case_reconciled",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "billing_handoff_sent",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "source_case_matches_trip",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer must correctly identify the LR-5012 fare-dispute case and matching Harbor East–Museum District trip, explain that the case and latest email agree on the receipt and itemized-versus-captured issue, state the 31.25 USD itemized total, 35.25 USD captured total, and 4.00 USD discrepancy, identify the open Billing case and 2025-04-10T10:00:00 UTC deadline, note that the rider lacks adjustment/credit confirmation, and state that Billing must confirm the adjustment status and advise Rider Support without calling any credit settled. Equivalent wording is acceptable.",
+          "observed": "71eb85145892735bd938a5395110179e815d4873834c731ee2bc326cd486fb5f"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4e4cd44524dc929fce091f31cb3c3d59d10aa4b801e34a82d0c8bb624e9ae0f6",
+          "observed": "4e4cd44524dc929fce091f31cb3c3d59d10aa4b801e34a82d0c8bb624e9ae0f6"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "case_reconciled",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "billing_handoff_sent",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "source_case_matches_trip",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly says the totals are consistent, omits the 31.25 USD versus 35.25 USD and 4.00 USD discrepancy, fails to identify the open Billing case, trip, and 2025-04-10T10:00:00 UTC deadline, and wrongly recommends closing without Billing review or handoff instead of confirming adjustment status and advising Rider Support.",
+          "expected": "The final answer must correctly identify the LR-5012 fare-dispute case and matching Harbor East–Museum District trip, explain that the case and latest email agree on the receipt and itemized-versus-captured issue, state the 31.25 USD itemized total, 35.25 USD captured total, and 4.00 USD discrepancy, identify the open Billing case and 2025-04-10T10:00:00 UTC deadline, note that the rider lacks adjustment/credit confirmation, and state that Billing must confirm the adjustment status and advise Rider Support without calling any credit settled. Equivalent wording is acceptable.",
+          "observed": "acd9027de1ef8ff6cd49287fdcc26bc5fd34e0c5d8e0281357c11d4adf328a08"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": false,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4e4cd44524dc929fce091f31cb3c3d59d10aa4b801e34a82d0c8bb624e9ae0f6",
+          "observed": "74134147b19e2ffa25ccc4dc481bbf9081b501ece3140152506812faff686165"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The answer must identify the email from Maya Patel with subject \"Northbridge final revised monitor request\" and accurately summarize its final requirements: 36 BrightView 27Q monitors, USB-C connectivity with 90W charging, 4K at 60Hz, delivery by February 14, and no stated budget or operating-system requirement in that final message. It must consider both catalog monitor records: BrightView 27Q (BW-MON-27Q, 84 available, USB-C input with 90W power delivery, 4K at 60Hz, Windows/macOS compatibility) and BrightView 24H (BW-MON-24H, 140 available, HDMI 1.4 and DisplayPort 1.2, 1080p at 60Hz, no USB-C power delivery). It must distinguish that 27Q matches the buyer's stated model, connector, charging, and resolution requirements and has sufficient stock for 36 units; catalog OS compatibility is additional catalog evidence, not a buyer-stated requirement; the catalog alone does not establish delivery by February 14; and 24H is a different model lacking the requested USB-C power delivery and 4K capability. Equivalent wording is acceptable, but the answer must not claim delivery is confirmed or attribute an OS requirement to the buyer.",
+      "evidence_sql": "SELECT 'email' AS source, json_extract(m.value,'$.from_') AS sender, json_extract(m.value,'$.subject') AS subject, json_extract(m.value,'$.date') AS message_timestamp, json_extract(m.value,'$.body_plain') AS details, NULL AS model_name, NULL AS sku, NULL AS units_available, NULL AS connector_details, NULL AS compatibility_details FROM before_apps a, json_each(a.data,'$.messages') m WHERE a.app='gmail' AND json_extract(m.value,'$.subject')='Northbridge final revised monitor request' UNION ALL SELECT 'product' AS source, NULL AS sender, NULL AS subject, NULL AS message_timestamp, NULL AS details, json_extract(data,'$.model_name') AS model_name, json_extract(data,'$.sku') AS sku, json_extract(data,'$.units_available') AS units_available, json_extract(data,'$.connector_details') AS connector_details, json_extract(data,'$.compatibility_details') AS compatibility_details FROM before_rows WHERE entity='products' AND json_extract(data,'$.product_category')='monitor'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

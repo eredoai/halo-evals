@@ -1,0 +1,17 @@
+{
+  "scenario_id": "apply_policy_021-v001",
+  "task_plan_id": "apply_policy_021",
+  "family_id": "family_001",
+  "instruction": "Please process the Brightwire Electronics quote for Maya Patel at Northbridge University for the February 14 rollout: 36 BrightView 27Q monitors. Apply the governing quote-pricing policy and the current case date of April 10, 2025. Report the policy-permitted unit price, the merchandise subtotal in USD before tax and freight, and clearly state whether the quote may proceed now, including any required action because of its expiry.",
+  "required_tool_ids": [
+    "quotes_get",
+    "products_get"
+  ],
+  "allowed_tool_ids": [
+    "quotes_get",
+    "products_get",
+    "quotes_search",
+    "products_search"
+  ],
+  "difficulty": "easy"
+}

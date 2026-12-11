@@ -1,0 +1,17 @@
+{
+  "scenario_id": "reconcile_032-v001",
+  "task_plan_id": "reconcile_032",
+  "family_id": "family_002",
+  "instruction": "Find Maya Patel's final revised Northbridge monitor-rollout email with the February 14 delivery request for 36 monitors, then reconcile it against every monitor in Brightwire's catalog. Report the matching email's sender, subject, date, and full relevant details; summarize only the buyer's stated requirements, noting anything not stated; identify every catalog monitor considered; and clearly distinguish each supported agreement, missing requirement or evidence, and inconsistency. Do not infer requirements the buyer did not state, and do not claim compatibility or delivery support unless the catalog evidence establishes it.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "products_search"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "products_search"
+  ],
+  "difficulty": "easy"
+}

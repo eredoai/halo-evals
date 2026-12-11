@@ -1,0 +1,18 @@
+{
+  "scenario_id": "reconcile_044-v001",
+  "task_plan_id": "reconcile_044",
+  "family_id": "family_004",
+  "instruction": "Please reconcile the office-rollout product shortlist in the sales mailbox: Lucas Reed at Oakridge Academy requested a comparison for 20 monitors and named two catalog SKUs in the email. Match both SKUs to Brightwire’s catalog, verify the buyer’s stated product details against the catalog, identify every material agreement, gap, or discrepancy, compare capability, connectors, compatibility, availability, and total merchandise price for 20 units, then recommend the better option with your reasoning.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "products_search"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "products_search",
+    "products_get"
+  ],
+  "difficulty": "easy"
+}

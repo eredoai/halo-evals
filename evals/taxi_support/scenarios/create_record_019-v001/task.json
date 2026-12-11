@@ -1,0 +1,25 @@
+{
+  "scenario_id": "create_record_019-v001",
+  "task_plan_id": "create_record_019",
+  "family_id": "family_009",
+  "instruction": "Find the rider’s cancellation-fee request in the support email inbox concerning receipt LR-5584. Use the email’s receipt reference, Harbor East pickup details, and April 9, 2025 trip date to identify the matching trip, then locate the existing support case for that trip. Confirm that the trip was canceled by the driver and that a cancellation fee was captured. Before creating anything, search for any pending, approved, or settled adjustment for the same trip and charge type. Create exactly one new adjustment request in adjustment_requests, linked to the existing support case and trip, with charge_type cancellation_fee, requested_amount_usd equal to the captured cancellation fee, billing_status pending, and a reason describing the driver-canceled captured fee. Do not create a duplicate; leave the request pending until Billing records settlement.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "trips_search",
+    "support_cases_search",
+    "adjustment_requests_search",
+    "adjustment_requests_create"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "trips_search",
+    "support_cases_search",
+    "adjustment_requests_search",
+    "adjustment_requests_create",
+    "trips_get",
+    "support_cases_get"
+  ],
+  "difficulty": "easy"
+}

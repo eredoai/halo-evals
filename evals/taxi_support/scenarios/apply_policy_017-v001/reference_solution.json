@@ -1,0 +1,190 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "subject:Lost item in ride",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "name": "Theo Walker"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5402"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "category": "lost_property",
+          "queue": "driver_operations",
+          "status": "open",
+          "response_deadline": "2025-04-10T14:00:00+00:00",
+          "issue_summary": "Blue umbrella reported after trip LR-5402 from East Village to Tech Park.",
+          "promised_next_action": "Driver Operations to check the trip reference and item details and provide an operational finding."
+        }
+      }
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_list_channels",
+      "arguments": {}
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_send_channel_message",
+      "arguments": {
+        "channel": {
+          "$result": [
+            5,
+            "channels",
+            0,
+            "id"
+          ]
+        },
+        "text": "LR-5402: blue umbrella reported from the East Village to Tech Park ride.",
+        "as_bot": true,
+        "add_edit_link": false,
+        "unfurl": false,
+        "link_names": false
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "subject:Lost item in ride",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "name": "Evan Brooks"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5144"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "category": "lost_property",
+          "queue": "driver_operations",
+          "status": "open",
+          "response_deadline": "2025-04-10T14:00:00+00:00",
+          "issue_summary": "Blue umbrella reported after trip LR-5144 from Civic Center to West End.",
+          "promised_next_action": "Driver Operations to check the trip reference and item details and provide an operational finding."
+        }
+      }
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_list_channels",
+      "arguments": {}
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_send_channel_message",
+      "arguments": {
+        "channel": {
+          "$result": [
+            5,
+            "channels",
+            0,
+            "id"
+          ]
+        },
+        "text": "LR-5144: black canvas pouch reported from the Civic Center to West End ride.",
+        "as_bot": true,
+        "add_edit_link": false,
+        "unfurl": false,
+        "link_names": false
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Created the lost-property case for the matching Theo Walker trip and notified Driver Operations with the trip reference and blue-umbrella details only."
+}

@@ -1,0 +1,25 @@
+{
+  "scenario_id": "reconcile_030-v001",
+  "task_plan_id": "reconcile_030",
+  "family_id": "family_010",
+  "instruction": "As of 2025-04-10 09:30 UTC, reconcile the open Rider Support fare-dispute case associated with Liam Ortiz’s latest email about receipt LR-5012. Find and read the relevant email, match it to the correct support case and trip, and compare the receipt reference, issue description, case status, response deadline, and promised next action. State every agreement, missing detail, and discrepancy, with the supporting evidence and the correct Billing next step. Update that case’s issue_summary and promised_next_action to reflect the reconciliation, preserving its existing response deadline. Then send a concise evidence-based handoff to the Billing operations channel for the next shift. Billing owns fare disputes; handle the earliest deadline first, keep rider and driver personal contact details out of the handoff, and do not describe any credit as settled unless settlement is recorded. Complete the comparison, update, and handoff in full.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "support_cases_search",
+    "support_cases_update_followup",
+    "operations_escalation_messaging.slack_list_channels",
+    "operations_escalation_messaging.slack_send_channel_message"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "support_cases_search",
+    "support_cases_update_followup",
+    "operations_escalation_messaging.slack_list_channels",
+    "operations_escalation_messaging.slack_send_channel_message",
+    "support_cases_get",
+    "trips_get"
+  ],
+  "difficulty": "easy"
+}

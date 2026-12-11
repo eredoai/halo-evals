@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "quote_unchanged",
+        "sql": "SELECT CASE WHEN COALESCE((SELECT data FROM before_rows WHERE entity='quotes' AND id='82dbc25b4db471e3'),'') = COALESCE((SELECT data FROM after_rows WHERE entity='quotes' AND id='82dbc25b4db471e3'),'') THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer correctly identifies quote 82dbc25b4db471e3 as the Harborview Nonprofit/ClearTalk 40 request and identifies the matching Deal Desk decision email from Rachel Kim with subject “Deal Desk decision for Harborview headset request.” It states quantity 60, required delivery date 2025-02-20, quote unit price $109, quote stage pending_approval, and quote expiry 2025-02-03. It states that Deal Desk approved $109 per unit for quantity 60 through 2025-02-03 and rejected the requested $99 price. It clearly distinguishes the findings: no pricing discrepancy and no validity-date discrepancy between the quote and decision, but an approval-status discrepancy because the quote remains pending_approval even though Deal Desk authorized proceeding. It also correctly applies policy by noting that the quote was expired as of 2025-04-10 and requires refreshed Deal Desk pricing before being offered again. It must not claim that any quote or pricing record was changed. Equivalent wording is allowed.",
+      "evidence_sql": "SELECT q.id AS quote_id, json_extract(q.data,'$.buyer') AS buyer_id, json_extract(q.data,'$.product') AS product_id, json_extract(q.data,'$.requested_quantity') AS quantity, json_extract(q.data,'$.required_delivery_date') AS delivery_date, json_extract(q.data,'$.approved_unit_price_usd') AS quote_unit_price_usd, json_extract(q.data,'$.stage') AS quote_stage, json_extract(q.data,'$.expiry_date') AS quote_expiry, (SELECT json_extract(m.value,'$.from_') FROM before_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE a.app='gmail' AND lower(json_extract(m.value,'$.from_'))='rachel.kim@brightwire.test' AND instr(lower(json_extract(m.value,'$.body_plain')),'cleartalk 40')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'harborview')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'109')>0 ORDER BY json_extract(m.value,'$.internal_date') DESC LIMIT 1) AS decision_sender, (SELECT json_extract(m.value,'$.subject') FROM before_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE a.app='gmail' AND lower(json_extract(m.value,'$.from_'))='rachel.kim@brightwire.test' AND instr(lower(json_extract(m.value,'$.body_plain')),'cleartalk 40')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'harborview')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'109')>0 ORDER BY json_extract(m.value,'$.internal_date') DESC LIMIT 1) AS decision_subject, (SELECT json_extract(m.value,'$.body_plain') FROM before_apps a, json_each(json_extract(a.data,'$.messages')) m WHERE a.app='gmail' AND lower(json_extract(m.value,'$.from_'))='rachel.kim@brightwire.test' AND instr(lower(json_extract(m.value,'$.body_plain')),'cleartalk 40')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'harborview')>0 AND instr(lower(json_extract(m.value,'$.body_plain')),'109')>0 ORDER BY json_extract(m.value,'$.internal_date') DESC LIMIT 1) AS decision_body FROM before_rows q WHERE q.entity='quotes' AND q.id='82dbc25b4db471e3'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

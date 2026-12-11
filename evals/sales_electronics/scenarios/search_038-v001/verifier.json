@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "no_domain_mutations",
+        "sql": "SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM after_rows a LEFT JOIN before_rows b ON b.entity=a.entity AND b.id=a.id WHERE b.id IS NULL OR b.data<>a.data) AND NOT EXISTS (SELECT 1 FROM before_rows b LEFT JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE a.id IS NULL) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "no_app_mutations",
+        "sql": "SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM after_apps a LEFT JOIN before_apps b ON b.app=a.app WHERE b.app IS NULL OR b.data<>a.data) AND NOT EXISTS (SELECT 1 FROM before_apps b LEFT JOIN after_apps a ON a.app=b.app WHERE a.app IS NULL) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "Identify exactly the revised Oakridge request email and its matching open quote. Report the email's sender, subject, and message ID; the quote ID and buyer/product context; explain that the request changes the earlier quantity from 16 to 20, keeps or specifies BrightView 27Q and delivery on February 25, and matches the open quote's product, quantity, and delivery date. State the quote's revised stage, approved unit price, and expiry, and clearly note that the buyer asks for confirmation before changing the quote, so the request does not itself authorize an update. Equivalent wording is acceptable, but selecting the original request, an unrelated message, or a different quote fails.",
+      "evidence_sql": "WITH revised AS (SELECT json_extract(j.value,'$.id') AS email_id,json_extract(j.value,'$.from_') AS sender,json_extract(j.value,'$.subject') AS subject,json_extract(j.value,'$.body_plain') AS body FROM before_apps a,json_each(json_extract(a.data,'$.messages')) j WHERE a.app='gmail' AND json_extract(j.value,'$.from_')='lucas.reed@oakridge.edu' AND json_extract(j.value,'$.subject')='Revised Oakridge monitor request'), q AS (SELECT id,data FROM before_rows WHERE entity='quotes' AND json_extract(data,'$.requested_quantity')=20 AND json_extract(data,'$.required_delivery_date')='2025-02-25' AND json_extract(data,'$.stage')='revised') SELECT r.email_id,r.sender,r.subject,r.body,q.id AS quote_id,json_extract(q.data,'$.buyer') AS buyer_id,(SELECT json_extract(c.data,'$.name') FROM before_rows c WHERE c.entity='contacts' AND c.id=json_extract(q.data,'$.buyer')) AS buyer_name,(SELECT json_extract(a.data,'$.organization_name') FROM before_rows c JOIN before_rows a ON a.entity='accounts' AND a.id=json_extract(c.data,'$.account') WHERE c.entity='contacts' AND c.id=json_extract(q.data,'$.buyer')) AS organization_name,json_extract(q.data,'$.product') AS product_id,(SELECT json_extract(p.data,'$.model_name') FROM before_rows p WHERE p.entity='products' AND p.id=json_extract(q.data,'$.product')) AS product_name,(SELECT json_extract(p.data,'$.sku') FROM before_rows p WHERE p.entity='products' AND p.id=json_extract(q.data,'$.product')) AS sku,json_extract(q.data,'$.requested_quantity') AS quote_quantity,json_extract(q.data,'$.required_delivery_date') AS quote_delivery_date,json_extract(q.data,'$.approved_unit_price_usd') AS approved_unit_price_usd,json_extract(q.data,'$.expiry_date') AS expiry_date,json_extract(q.data,'$.stage') AS quote_stage,CASE WHEN instr(r.body,'earlier quantity of 16')>0 THEN 16 END AS prior_quantity FROM revised r CROSS JOIN q"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

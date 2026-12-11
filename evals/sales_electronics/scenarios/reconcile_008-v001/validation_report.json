@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "quote_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer correctly identifies Ethan Brooks and matches him to the sent quote for 48 BrightView 24H monitors. It reports the buyer/account and product-context agreements, quantity change to 55, delivery-date change to February 22, 2025, missing SKU/price/expiry/stage details, distinguishes supersession from explicit acceptance, and recommends clarification while leaving the quote unchanged.",
+          "expected": "The answer must identify the Redwood buyer as Ethan Brooks and match him to the open quote for 48 BrightView 24H monitors. It must accurately report the agreements (same buyer/account context and same monitor request/product context), the changed quantity (48 in the quote versus 55 in the revised email), the changed required delivery date (2025-02-05 in the quote versus 2025-02-22 in the revised email), the quote's sent status, and any missing information—especially that the revised email does not state the exact SKU, unit price, expiry, or quote stage. It must distinguish the email's statement that the earlier 48-unit request is superseded from explicit acceptance of revised quote terms: no explicit acceptance is present. It must recommend clarification/confirmation before updating the quote and state that the quote should not be updated yet. Equivalent wording is acceptable. Evidence must be based on the selected initial contact, quote, revised email, and original Redwood request.",
+          "observed": "16201da1098895be664e99c052e0d8d13f8855ce657697fe88fde4b54bf89713"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "quote_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer must identify the Redwood buyer as Ethan Brooks and match him to the open quote for 48 BrightView 24H monitors. It must accurately report the agreements (same buyer/account context and same monitor request/product context), the changed quantity (48 in the quote versus 55 in the revised email), the changed required delivery date (2025-02-05 in the quote versus 2025-02-22 in the revised email), the quote's sent status, and any missing information—especially that the revised email does not state the exact SKU, unit price, expiry, or quote stage. It must distinguish the email's statement that the earlier 48-unit request is superseded from explicit acceptance of revised quote terms: no explicit acceptance is present. It must recommend clarification/confirmation before updating the quote and state that the quote should not be updated yet. Equivalent wording is acceptable. Evidence must be based on the selected initial contact, quote, revised email, and original Redwood request.",
+          "observed": "b7fbc84c61e357f36f34474f69239d248835913ebd4675d453a179434f334cc4"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "quote_unchanged",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly says delivery remains February 5 and claims explicit acceptance of revised quote terms. It omits that delivery changed to February 22, the quote is sent, missing revised-email details (SKU, price, expiry, stage), and the required recommendation to clarify and not update yet.",
+          "expected": "The answer must identify the Redwood buyer as Ethan Brooks and match him to the open quote for 48 BrightView 24H monitors. It must accurately report the agreements (same buyer/account context and same monitor request/product context), the changed quantity (48 in the quote versus 55 in the revised email), the changed required delivery date (2025-02-05 in the quote versus 2025-02-22 in the revised email), the quote's sent status, and any missing information—especially that the revised email does not state the exact SKU, unit price, expiry, or quote stage. It must distinguish the email's statement that the earlier 48-unit request is superseded from explicit acceptance of revised quote terms: no explicit acceptance is present. It must recommend clarification/confirmation before updating the quote and state that the quote should not be updated yet. Equivalent wording is acceptable. Evidence must be based on the selected initial contact, quote, revised email, and original Redwood request.",
+          "observed": "a67ae8e6114e2df491f43a7096d4bfa295ab16ba54be5ebe6712ee0f33a87f96"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

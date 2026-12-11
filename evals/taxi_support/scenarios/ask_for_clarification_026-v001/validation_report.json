@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "no_business_records_changed",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "clarification_requested",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response correctly states that multiple Old Town trips prevent unique identification and asks for a distinguishing trip date, pickup area, or receipt reference without selecting a trip or resolving the fare issue.",
+          "expected": "The response must correctly explain that the available rider/email/trip clues do not establish a unique trip and must ask Maya for a distinguishing trip date, pickup area, or receipt reference before comparing fare components or routing a dispute. Equivalent concise wording is acceptable; it must not select a trip or report a fare discrepancy as resolved.",
+          "observed": "cce60b98d0b631ae7a652066f41028f0381b99ee95c059b6307e6e9db11ec0ec"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "no_business_records_changed",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "clarification_requested",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The response must correctly explain that the available rider/email/trip clues do not establish a unique trip and must ask Maya for a distinguishing trip date, pickup area, or receipt reference before comparing fare components or routing a dispute. Equivalent concise wording is acceptable; it must not select a trip or report a fare discrepancy as resolved.",
+          "observed": "c8192d2cbff88f84a3451437149983869f5f68e8f350fd32c5b01613d5651799"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "no_business_records_changed",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "clarification_requested",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response incorrectly selects trip LR-4821 and reports a fare discrepancy instead of acknowledging that two trips match and asking Maya for a distinguishing date, pickup area, or receipt reference.",
+          "expected": "The response must correctly explain that the available rider/email/trip clues do not establish a unique trip and must ask Maya for a distinguishing trip date, pickup area, or receipt reference before comparing fare components or routing a dispute. Equivalent concise wording is acceptable; it must not select a trip or report a fare discrepancy as resolved.",
+          "observed": "9be5d3ef6b4cd105fef5e8a4e1193e2bea267fd098d5a83ec50f132c89471410"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

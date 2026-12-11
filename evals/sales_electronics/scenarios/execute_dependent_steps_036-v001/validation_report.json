@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "new_quote",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "linked_follow_up",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The response states 36 BrightView 27Q monitors at $399 each, the $14,364 merchandise subtotal before tax and freight, delivery on February 14, 2025, expiry on January 31, 2025, and creation of an open follow-up.",
+          "expected": "The final response states that the quote is for 36 BrightView 27Q monitors at $399 per unit, with a $14,364 merchandise subtotal before tax and freight, delivery on February 14, 2025, expiry on January 31, 2025, and that an open follow-up was created.",
+          "observed": "f8be72aa606ebcf8cc857c6cac469059cdd8cb9c001f7522aef631cddc613406"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "new_quote",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "linked_follow_up",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final response states that the quote is for 36 BrightView 27Q monitors at $399 per unit, with a $14,364 merchandise subtotal before tax and freight, delivery on February 14, 2025, expiry on January 31, 2025, and that an open follow-up was created.",
+          "observed": "9dab668ef7c7f833e40c89f844e79cbf64dc3ff7cb28384e513030c815f737b9"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "new_quote",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "linked_follow_up",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The response uses $429 per unit and a $15,444 subtotal instead of the required $399 per unit and $14,364 subtotal, and it does not state that an open follow-up was created.",
+          "expected": "The final response states that the quote is for 36 BrightView 27Q monitors at $399 per unit, with a $14,364 merchandise subtotal before tax and freight, delivery on February 14, 2025, expiry on January 31, 2025, and that an open follow-up was created.",
+          "observed": "f77af82c560f7f624da5ac03ea538f711c9a26c4914405c01830a2f324f35142"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

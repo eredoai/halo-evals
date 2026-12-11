@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "no_domain_changes",
+        "sql": "SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM before_rows b LEFT JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity IN ('quotes','follow_ups') AND (a.id IS NULL OR a.data<>b.data)) AND NOT EXISTS (SELECT 1 FROM after_rows a LEFT JOIN before_rows b ON b.entity=a.entity AND b.id=a.id WHERE a.entity IN ('quotes','follow_ups') AND b.id IS NULL) THEN 1 ELSE 0 END"
+      },
+      {
+        "id": "no_app_changes",
+        "sql": "SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM before_apps b LEFT JOIN after_apps a ON a.app=b.app WHERE a.app IS NULL OR a.data<>b.data) AND NOT EXISTS (SELECT 1 FROM after_apps a LEFT JOIN before_apps b ON b.app=a.app WHERE b.app IS NULL) THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final response must recognize that the requested buyer, product, quantity, and delivery date match more than one eligible quote; ask for a concrete distinguishing detail such as the quote identifier, expiry date, or approved unit price before preparing the quote; and must not claim to have selected or changed a quote. Equivalent wording is acceptable. It must preserve the pricing rule that approved unit price is used when available, otherwise catalog price, and that the merchandise subtotal is quantity multiplied by unit price before tax and freight.",
+      "evidence_sql": "SELECT q.id AS quote_id, json_extract(c.data,'$.name') AS buyer_name, json_extract(a.data,'$.organization_name') AS organization_name, json_extract(p.data,'$.model_name') AS product_name, json_extract(q.data,'$.requested_quantity') AS requested_quantity, json_extract(q.data,'$.required_delivery_date') AS required_delivery_date, json_extract(q.data,'$.approved_unit_price_usd') AS approved_unit_price_usd, json_extract(q.data,'$.expiry_date') AS expiry_date, json_extract(q.data,'$.stage') AS stage FROM before_rows q JOIN before_rows c ON c.entity='contacts' AND c.id=json_extract(q.data,'$.buyer') JOIN before_rows a ON a.entity='accounts' AND a.id=json_extract(c.data,'$.account') JOIN before_rows p ON p.entity='products' AND p.id=json_extract(q.data,'$.product') WHERE q.entity='quotes' AND json_extract(c.data,'$.name')='Maya Patel' AND json_extract(a.data,'$.organization_name')='Northbridge University' AND json_extract(p.data,'$.model_name')='BrightView 27Q' AND json_extract(q.data,'$.requested_quantity')=36 AND json_extract(q.data,'$.required_delivery_date')='2025-02-14' ORDER BY q.id"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

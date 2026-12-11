@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The answer must recommend BrightView 27Q for the 20-unit Oakridge rollout and compare it with BrightView 24H. It must state that BrightView 27Q provides 4K at 60Hz, USB-C input with 90W power delivery, and Windows/macOS compatibility, while BrightView 24H supports Windows workstations and HDMI-equipped laptops at 1080p/60Hz and lacks USB-C power delivery. It must report availability of 84 versus 140 units, calculate BrightView 27Q as 20 × $429 = $8,580 and BrightView 24H as 20 × $249 = $4,980, and state that BrightView 27Q costs $3,600 more for the complete order. Equivalent wording is acceptable, but the comparison, both calculations, price difference, and recommendation are required.",
+      "evidence_sql": "SELECT 20 AS requested_quantity, json_extract(p1.data,'$.model_name') AS recommended_model, json_extract(p1.data,'$.sku') AS recommended_sku, json_extract(p1.data,'$.compatibility_details') AS recommended_compatibility, json_extract(p1.data,'$.connector_details') AS recommended_connectors, json_extract(p1.data,'$.units_available') AS recommended_units, json_extract(p1.data,'$.standard_unit_price_usd') AS recommended_unit_price, 20 * json_extract(p1.data,'$.standard_unit_price_usd') AS recommended_total, json_extract(p2.data,'$.model_name') AS competing_model, json_extract(p2.data,'$.sku') AS competing_sku, json_extract(p2.data,'$.compatibility_details') AS competing_compatibility, json_extract(p2.data,'$.connector_details') AS competing_connectors, json_extract(p2.data,'$.units_available') AS competing_units, json_extract(p2.data,'$.standard_unit_price_usd') AS competing_unit_price, 20 * json_extract(p2.data,'$.standard_unit_price_usd') AS competing_total, 20 * (json_extract(p1.data,'$.standard_unit_price_usd') - json_extract(p2.data,'$.standard_unit_price_usd')) AS price_difference FROM before_rows p1 JOIN before_rows p2 ON p1.entity='products' AND p1.id='0e77822412b02a33' AND p2.entity='products' AND p2.id='85b7e5b716bf2328'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

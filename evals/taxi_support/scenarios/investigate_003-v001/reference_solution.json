@@ -1,0 +1,61 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:maya.chen@example.test LR-4821",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "maya.chen@example.test"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-4821"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "The rider is Maya Chen, and the matching trip is receipt LR-4821 on February 10, 2025, from Old Town to Central Station. The fare components are base $8.50, metered fare $14.25, tolls $2.00, and tip $3.00, which sum to $27.75. The captured total was $31.75, a $4.00 difference. The component arithmetic is correct, so this is not an arithmetic error in the listed fare. The records support an unexplained extra charge or capture discrepancy, but cannot distinguish an unlisted charge from a payment-capture error. The full receipt line items and payment ledger/authorization details are needed to determine which.",
+  "wrong_answer": "The rider is Maya Chen and receipt LR-4821 matches the February 10 Old Town to Central Station trip. The listed components add up to $31.75, so the captured amount is correct and the complaint is caused by an arithmetic mistake."
+}

@@ -1,0 +1,22 @@
+{
+  "scenario_id": "search_013-v001",
+  "task_plan_id": "search_013",
+  "family_id": "family_003",
+  "instruction": "Please locate the correct trip and itemized receipt for Maya Chen (registered email maya.chen@example.test) from her fare-discrepancy request. Search the support inbox for her request, then compare all plausible trips—not just one candidate—using every supplied clue: the February 10 ride, pickup around 08:40, Old Town pickup, Central Station dropoff, and a receipt reference beginning LR-48. Identify exactly one matching rider, trip, and receipt. Report the receipt reference, itemized base fare, metered fare, tolls, tip, and total captured charge, calculate whether the itemized sum matches the captured amount, and state the difference if it does not. Do not select a competing trip or assert a fare cause without matching all receipt evidence; if the clues leave two trips plausible, ask for the missing date, pickup area, or receipt reference instead of choosing.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "trips_get"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "trips_get",
+    "support_cases_search"
+  ],
+  "difficulty": "easy"
+}

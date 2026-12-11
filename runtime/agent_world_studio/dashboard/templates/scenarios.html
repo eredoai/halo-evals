@@ -1,0 +1,10 @@
+{% include "stage_heading.html" %}
+{% if manifest %}<a class="back" href="{{ link('evaluations', revision=manifest.bundle_revision) }}">Evaluation runs for this bundle →</a>{% endif %}
+{% include "report.html" %}
+{% if output and not manifest %}
+  <p class="note">This attempt has no published scenario bundle manifest.</p>
+{% endif %}
+{% if scenario %}
+  {% include "inspection.html" %}
+{% elif output %}
+  {{ empty('No materialized scenarios', 'The generation report contains the recorded outcomes for this attempt.') }}{% endif %}

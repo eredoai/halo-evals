@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "exactly_one_new_quote",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "quote_matches_request",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "703fa27e4ccd4ab4d923cc67dee1e2bdcf768bc4cb818c5c8dda01bbf392b36f",
+          "observed": "703fa27e4ccd4ab4d923cc67dee1e2bdcf768bc4cb818c5c8dda01bbf392b36f"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "exactly_one_new_quote",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "quote_matches_request",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "703fa27e4ccd4ab4d923cc67dee1e2bdcf768bc4cb818c5c8dda01bbf392b36f",
+          "observed": "703fa27e4ccd4ab4d923cc67dee1e2bdcf768bc4cb818c5c8dda01bbf392b36f"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "exactly_one_new_quote",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "quote_matches_request",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "703fa27e4ccd4ab4d923cc67dee1e2bdcf768bc4cb818c5c8dda01bbf392b36f",
+          "observed": "703fa27e4ccd4ab4d923cc67dee1e2bdcf768bc4cb818c5c8dda01bbf392b36f"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

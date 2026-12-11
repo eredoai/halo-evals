@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "quote_unchanged",
+        "sql": "SELECT CASE WHEN COALESCE((SELECT json_extract(data,'$.required_delivery_date') FROM before_rows WHERE entity='quotes' AND id='4ada819da660e5ce'),'')=COALESCE((SELECT json_extract(data,'$.required_delivery_date') FROM after_rows WHERE entity='quotes' AND id='4ada819da660e5ce'),'') AND COALESCE((SELECT data FROM before_rows WHERE entity='quotes' AND id='4ada819da660e5ce'),'')=COALESCE((SELECT data FROM after_rows WHERE entity='quotes' AND id='4ada819da660e5ce'),'') THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": {
+      "criterion": "Identify the matching Northbridge University quote for Maya Patel and report its current required delivery date as stored in the quote record: 2025-03-03 (March 3, 2025). Clearly distinguish this stored quote date from the buyer-confirmed revised request date of February 14, 2025. Equivalent wording and date formats are acceptable.",
+      "evidence_sql": "SELECT q.id AS quote_id, json_extract(q.data,'$.buyer') AS buyer_id, json_extract(q.data,'$.product') AS product_id, json_extract(q.data,'$.requested_quantity') AS quoted_quantity, json_extract(q.data,'$.required_delivery_date') AS current_required_delivery_date, (SELECT json_extract(m.value,'$.body_plain') FROM before_apps g, json_each(g.data,'$.messages') m WHERE g.app='gmail' AND json_extract(m.value,'$.from_')='maya.patel@northbridge.edu' AND instr(lower(json_extract(m.value,'$.body_plain')),'final revision for the february rollout')>0 LIMIT 1) AS buyer_revised_request FROM before_rows q WHERE q.entity='quotes' AND json_extract(q.data,'$.buyer')='C80c59f3cb5742857' AND json_extract(q.data,'$.product')='0e77822412b02a33'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

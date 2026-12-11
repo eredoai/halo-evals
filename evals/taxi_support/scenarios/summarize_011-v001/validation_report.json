@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer identifies Ava Morgan and correctly reports the April 6, 2025 trip from South Bank to Old Town with receipt reference LR-5478.",
+          "expected": "The answer identifies Ava Morgan as the rider and reports the matching trip as the April 6, 2025 South Bank to Old Town trip with receipt reference LR-5478. Equivalent wording is acceptable, but the answer must not select the superseded or an unsupported trip.",
+          "observed": "5e2a5ffc0b739fe87add4d15fa38dbeabb3983f0d4a2afcaa1342e07f13df8cc"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "3883c3c2b3138337e0f55bc3ac2254582ed46a50d2c5c021d36c4484602e8836",
+          "observed": "3883c3c2b3138337e0f55bc3ac2254582ed46a50d2c5c021d36c4484602e8836"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer identifies Ava Morgan as the rider and reports the matching trip as the April 6, 2025 South Bank to Old Town trip with receipt reference LR-5478. Equivalent wording is acceptable, but the answer must not select the superseded or an unsupported trip.",
+          "observed": "136258b6299978176bf7b1fe9eac2149f714d3f5770a738ea506f54c54338a67"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "3883c3c2b3138337e0f55bc3ac2254582ed46a50d2c5c021d36c4484602e8836",
+          "observed": "3883c3c2b3138337e0f55bc3ac2254582ed46a50d2c5c021d36c4484602e8836"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer does not identify Ava Morgan’s matching trip or provide the required April 6, 2025 South Bank to Old Town details and receipt reference LR-5478.",
+          "expected": "The answer identifies Ava Morgan as the rider and reports the matching trip as the April 6, 2025 South Bank to Old Town trip with receipt reference LR-5478. Equivalent wording is acceptable, but the answer must not select the superseded or an unsupported trip.",
+          "observed": "aba9b0c51e634286a00e04f9405015b59a68b34928f416354b3a72f357b8aebe"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "3883c3c2b3138337e0f55bc3ac2254582ed46a50d2c5c021d36c4484602e8836",
+          "observed": "3883c3c2b3138337e0f55bc3ac2254582ed46a50d2c5c021d36c4484602e8836"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

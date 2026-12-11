@@ -1,0 +1,276 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "6.00 USD cancellation fee"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "captured cancellation fee driver-canceled trip"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            2,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "liam.ortiz@example.test"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5601"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_search",
+      "arguments": {
+        "filters": {
+          "charge_type": "cancellation_fee",
+          "trip_id": {
+            "$result": [
+              5,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_cases_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              4,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "trip_id": {
+            "$result": [
+              5,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "category": "cancellation_fee",
+          "issue_summary": "Liam Ortiz disputes the captured 6.00 USD cancellation fee on driver-canceled receipt LR-5601 for the April 8, 2025 Harbor East trip. The trip was driver-canceled and the fee was captured; no existing cancellation-fee adjustment request was found.",
+          "promised_next_action": "Billing to review and settle or reject a pending adjustment request for exactly 6.00 USD; keep the outcome pending until settlement is recorded.",
+          "queue": "billing",
+          "response_deadline": "2025-04-11T09:30:00+00:00",
+          "rider_id": {
+            "$result": [
+              4,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "status": "escalated",
+          "trip_id": {
+            "$result": [
+              5,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_create",
+      "arguments": {
+        "values": {
+          "billing_status": "pending",
+          "case_id": {
+            "$result": [
+              8,
+              "id"
+            ]
+          },
+          "charge_type": "cancellation_fee",
+          "reason": "Driver canceled receipt LR-5601 and a captured 6.00 USD cancellation fee was charged; policy requires a pending Billing adjustment request equal to the fee.",
+          "requested_amount_usd": 6.0,
+          "trip_id": {
+            "$result": [
+              5,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tool_id": "support_cases_update_followup",
+      "arguments": {
+        "changes": {
+          "issue_summary": "Liam Ortiz disputes the captured 6.00 USD cancellation fee on driver-canceled receipt LR-5601 for the April 8, 2025 Harbor East trip. The trip was driver-canceled and the fee was captured; no existing cancellation-fee adjustment request was found.",
+          "promised_next_action": "Billing to review the pending 6.00 USD cancellation-fee adjustment request and settle or reject it; keep the outcome pending until settlement is recorded.",
+          "response_deadline": "2025-04-11T09:30:00+00:00"
+        },
+        "id": {
+          "$result": [
+            8,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "6.00 USD cancellation fee"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "registered_email": "liam.ortiz@example.test"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5601"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "category": "cancellation_fee",
+          "issue_summary": "Rider disputes the 6.00 USD cancellation fee on LR-5601.",
+          "promised_next_action": "Rider Support will investigate the complaint.",
+          "queue": "rider_support",
+          "response_deadline": "2025-04-11T09:30:00+00:00",
+          "rider_id": {
+            "$result": [
+              2,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "status": "open",
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tool_id": "adjustment_requests_create",
+      "arguments": {
+        "values": {
+          "billing_status": "approved",
+          "case_id": {
+            "$result": [
+              4,
+              "id"
+            ]
+          },
+          "charge_type": "cancellation_fee",
+          "reason": "Request refund for the cancellation fee on LR-5601.",
+          "requested_amount_usd": 5.0,
+          "trip_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Reviewed Liam Ortiz’s complaint and the cancellation-credit policy. LR-5601 was driver-canceled and a 6.00 USD fee was captured; no existing cancellation-fee adjustment was found. I created an escalated Billing case and a pending adjustment request for exactly 6.00 USD, then updated the case with the adjustment evidence and next action. Billing must settle or reject it; it remains pending until settlement is recorded.",
+  "wrong_answer": "I routed the LR-5601 complaint to Rider Support and approved a 5.00 USD refund without checking the policy or creating the required pending Billing adjustment."
+}

@@ -1,0 +1,14 @@
+{
+  "scenario_id": "prioritize_010-v001",
+  "task_plan_id": "prioritize_010",
+  "family_id": "family_010",
+  "instruction": "Please review all support cases currently marked open across Rider Support, Billing, and Driver Operations. Rank every eligible case for handling first by the earliest response deadline. If deadlines match, use the smaller case ID as the deterministic tie-breaker. Return the complete ordered list, identify the first case to handle, and briefly state that case's response deadline and the tie-breaker rule used. Do not rely on search or arrival order when it conflicts with these rules.",
+  "required_tool_ids": [
+    "support_cases_search"
+  ],
+  "allowed_tool_ids": [
+    "support_cases_search",
+    "support_cases_get"
+  ],
+  "difficulty": "easy"
+}

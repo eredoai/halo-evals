@@ -1,0 +1,119 @@
+{
+  "actions": [
+    {
+      "tool_id": "contacts_search",
+      "arguments": {
+        "filters": {
+          "work_email": "maya.patel@northbridge.edu"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "model_name": "BrightView 27Q"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "buyer": {
+            "$result": [
+              0,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "product": {
+            "$result": [
+              1,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "contacts_search",
+      "arguments": {
+        "filters": {
+          "work_email": "maya.patel@northbridge.edu"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "model_name": "BrightView 27Q"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "buyer": {
+            "$result": [
+              0,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "product": {
+            "$result": [
+              1,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "The matching Northbridge quote is for Maya Patel's 36 BrightView 27Q monitors. Its current required delivery date in the quote record is March 3, 2025. This is different from the buyer-confirmed revised request for delivery on February 14, 2025.",
+  "wrong_answer": "The matching Northbridge quote currently requires delivery on February 14, 2025; that is the date stored on the quote."
+}

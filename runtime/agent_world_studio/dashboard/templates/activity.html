@@ -1,0 +1,43 @@
+{% if stage=="worlds" %}
+  <header class="heading">
+    <p class="eyebrow">Generation monitor</p>
+    <h1>Activity</h1>
+    <p>Follow live generation stages, timing, and failures.</p>
+  </header>
+{% endif %}
+<nav class="tabs" aria-label="Generation stage">
+  {% for key,label in [('worlds','Worlds'),('plans','Task plans'),('scenarios','Scenarios')] %}
+    <a href="{{ link('activity',stage=key) }}"
+       {% if stage==key %}aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+{% if stage!="worlds" %}
+  {% include "stage_heading.html" %}
+  {% include "report.html" %}
+{% else %}
+  <section class="panel padded">
+    <div class="panel-head">
+      <h2>World generations</h2>
+      <a class="quiet"
+         href="{{ link(live='0' if query.get('live')!='0' else '1') }}">{{ 'Pause live updates' if query.get("live")!='0' else 'Resume live updates' }}</a>
+    </div>
+    <nav class="chips" aria-label="Generation status">
+      {% for s in ['','running','succeeded','failed','no status'] %}
+        <a href="{{ link(status=s) }}"
+           {% if query.get('status','')==s %}aria-current="true"{% endif %}>{{ s|capitalize or 'All runs' }}</a>
+      {% endfor %}
+    </nav>
+    <div id="runs">
+      {% if query.get('live') != '0' %}
+        <span hidden hx-get="{{ link() }}" hx-trigger="every 10s" hx-target="#runs"
+              hx-select="#runs" hx-swap="outerHTML show:none" hx-push-url="false"></span>
+      {% endif %}
+      {% for w in runs %}
+        <div class="run-row"><span><a href="{{ link('worlds',world=w.path.relative_to(root)) }}">{{ display_name(w) }}</a><small>{{ w.path.relative_to(root) }}</small></span><span>{{ w.run.stage|replace('_', ' ') if w.run else 'No generation recorded' }}<small>{{ duration(elapsed(w.run,now)) if w.run else '' }}</small></span>{{ badge(run_label(w)) }}</div>
+      {% else %}
+        {{ empty("No generations match this filter") }}{% endfor %}
+    </div>
+    {% for path,reason in unreadable.items() %}
+      {{ path_link(path.relative_to(root),link('worlds',world=path.relative_to(root)),reason) }}{% endfor %}
+  </section>
+{% endif %}

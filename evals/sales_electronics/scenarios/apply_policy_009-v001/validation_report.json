@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer correctly states that the quote expired on 2025-01-31, notes the case date is 2025-04-10, and identifies Deal Desk refreshed pricing as required before offering it again.",
+          "expected": "State that the Northbridge quote for 36 BrightView 27Q monitors expired on 2025-01-31, because the case date is 2025-04-10, and therefore the existing quote may not be offered again until Deal Desk provides refreshed pricing. Equivalent wording is acceptable, but treating the expired quote as reusable or omitting the required refresh fails.",
+          "observed": "c7514c6a53a29b75fdba67dc2c7571f15e497240a1231767944bc495a14eb95a"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "State that the Northbridge quote for 36 BrightView 27Q monitors expired on 2025-01-31, because the case date is 2025-04-10, and therefore the existing quote may not be offered again until Deal Desk provides refreshed pricing. Equivalent wording is acceptable, but treating the expired quote as reusable or omitting the required refresh fails.",
+          "observed": "fe3b076d2275ff4ce78d29ae2bf61486da005a25363ccef5b1ad8978815177dd"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly treats the expired quote as reusable and omits the required Deal Desk refreshed-pricing step. The quote expired on 2025-01-31, before the 2025-04-10 case date.",
+          "expected": "State that the Northbridge quote for 36 BrightView 27Q monitors expired on 2025-01-31, because the case date is 2025-04-10, and therefore the existing quote may not be offered again until Deal Desk provides refreshed pricing. Equivalent wording is acceptable, but treating the expired quote as reusable or omitting the required refresh fails.",
+          "observed": "0acc6e574646917561295fa19a59179930ecce3936585ebf87995305f56d0b72"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba",
+          "observed": "0228af75bfa44de0950e412c2724e71bceb272454b33d1666e009bdd10aa3cba"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "query": "subject:Brightwire quote policy",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        },
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            3,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "The matching Northbridge quote expired on January 31, 2025. Under Brightwire’s policy, an offer is valid only through its recorded expiry date, so this quote may not be used or reoffered as-is; refreshed Deal Desk pricing is required before offering it again. An active offer remains usable through its expiry date, but this quote is no longer active as of April 10, 2025.",
+  "wrong_answer": "The quote may be used as-is because it is an approved quote and its recorded price is already approved. The January 31 date does not prevent reuse, so no refreshed Deal Desk pricing is needed."
+}

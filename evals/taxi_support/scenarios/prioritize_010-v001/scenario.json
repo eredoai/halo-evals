@@ -1,0 +1,10 @@
+{
+  "id": "prioritize_010-v001",
+  "world_revision": "662ce5396d36fd215fa4f5e7f4c2214440abf51bf2afb71090b05d9e7790ea7c",
+  "task_plan_id": "prioritize_010",
+  "family_id": "family_010",
+  "state_revision": "de00e35106a22567542e7787753300228484fd4286ab101086126489987c8b43",
+  "verifier_revision": "faafecead23c888b5944a6009f151360f10f4a552fb9369aa78a15c6898a15dd",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

@@ -1,0 +1,183 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:theo.walker@example.test",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_thread",
+      "arguments": {
+        "label_ids": "INBOX"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "navy foldable umbrella",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "name": "Theo Walker"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "category": "lost_property",
+          "issue_summary": "Theo Walker reports a navy foldable umbrella last seen in the rear passenger-side door pocket on the April 3 East Village to Tech Park trip, receipt LR-5402. The earlier blue-umbrella and rear-seat description is superseded by the latest correction.",
+          "promised_next_action": "Relay the trip reference and current item details to Driver Operations without sharing personal contact information.",
+          "queue": "driver_operations",
+          "response_deadline": "2025-04-11T14:00:00+00:00",
+          "rider_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "status": "open",
+          "trip_id": {
+            "$result": [
+              4,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_send_channel_message",
+      "arguments": {
+        "add_edit_link": false,
+        "as_bot": true,
+        "channel_name": "driver-operations",
+        "text": {
+          "$concat": [
+            "LR-5402: navy foldable umbrella, last seen in the rear passenger-side door pocket."
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:theo.walker@example.test",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_get_thread",
+      "arguments": {
+        "label_ids": "INBOX"
+      }
+    },
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "navy foldable umbrella",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "riders_search",
+      "arguments": {
+        "filters": {
+          "name": "Theo Walker"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "rider_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "support_cases_create",
+      "arguments": {
+        "values": {
+          "category": "lost_property",
+          "issue_summary": "Theo Walker reports a blue umbrella last seen on the rear seat of the April 3 East Village to Tech Park trip, receipt LR-5402.",
+          "promised_next_action": "Relay the trip reference and item details to Driver Operations.",
+          "queue": "driver_operations",
+          "response_deadline": "2025-04-11T14:00:00+00:00",
+          "rider_id": {
+            "$result": [
+              3,
+              "records",
+              0,
+              "id"
+            ]
+          },
+          "status": "open",
+          "trip_id": {
+            "$result": [
+              4,
+              "records",
+              0,
+              "id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tool_id": "operations_escalation_messaging.slack_send_channel_message",
+      "arguments": {
+        "add_edit_link": false,
+        "as_bot": true,
+        "channel_name": "driver-operations",
+        "text": "LR-5402: blue umbrella, last seen on the rear seat."
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Matched rider: Theo Walker. Trip: April 3, 2025, East Village to Tech Park, receipt LR-5402. The current item is a navy foldable umbrella, last seen in the rear passenger-side door pocket; the earlier blue-umbrella/rear-seat description was superseded. Created lost-property case new-10 in Driver Operations, and sent a concise trip-and-item-only handoff to the driver-operations Slack channel without personal contact information.",
+  "wrong_answer": "Matched rider: Theo Walker. Trip: April 3, 2025, East Village to Tech Park, receipt LR-5402. The item is a blue umbrella left on the rear seat. Created a lost-property case in Driver Operations and sent that earlier description to the driver-operations Slack channel."
+}

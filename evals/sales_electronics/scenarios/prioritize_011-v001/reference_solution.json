@@ -1,0 +1,15 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "Priority ranking for all open quotes, using required delivery date first, expiry date second, and requested quantity third:\n\n1. Quote 33060dd3ba890831 — buyer Ethan Brooks; BrightView 24H (BW-MON-24H); quantity 48; delivery 2025-02-05; expiry 2025-01-27. Earliest delivery date.\n2. Quote 7f472edca1812962 — buyer Liam Foster; LinkDock 12 (BW-DOCK-12); quantity 18; delivery 2025-02-10; expiry 2025-01-29. Next earliest delivery.\n3. Quote 7e6606a6ae67e278 — buyer Ava Morgan; MeetCam HD (BW-CAM-HD); quantity 30; delivery 2025-02-12; expiry 2025-02-01. Next earliest delivery.\n4. Quote 64082a4f20176ab7 — buyer Maya Patel; BrightView 27Q (BW-MON-27Q); quantity 36; delivery 2025-02-14; expiry 2025-01-31. Next earliest delivery.\n5. Quote af54719f5147d502 — buyer Noah Williams; LinkDock 12 (BW-DOCK-12); quantity 16; delivery 2025-02-15; expiry 2025-02-05. Next earliest delivery.\n6. Quote cf6bf05816c3e5fe — buyer Noah Williams; BrightView 27Q (BW-MON-27Q); quantity 24; delivery 2025-02-18; expiry 2025-02-06. Next earliest delivery.\n7. Quote 82dbc25b4db471e3 — buyer Olivia Chen; ClearTalk 40 (BW-HS-40); quantity 60; delivery 2025-02-20; expiry 2025-02-03. Next earliest delivery.\n8. Quote f9c97ee8e2133f5d — buyer Ethan Brooks; BrightView 24H (BW-MON-24H); quantity 55; delivery 2025-02-22; expiry 2025-02-12. Next earliest delivery.\n9. Quote 645ee2d6bb462211 — buyer Lucas Reed; BrightView 27Q (BW-MON-27Q); quantity 20; delivery 2025-02-25; expiry 2025-02-08. Next earliest delivery.\n10. Quote 5e136f2e99c14ac1 — buyer Sofia Ramirez; MeetCam 4K (BW-CAM-4K); quantity 10; delivery 2025-02-26; expiry 2025-02-09. Next earliest delivery.\n11. Quote fda3eb7fb6c73f91 — buyer Sofia Ramirez; MeetCam 4K (BW-CAM-4K); quantity 12; delivery 2025-02-28; expiry 2025-02-10. Next earliest delivery.\n12. Quote 4ada819da660e5ce — buyer Maya Patel; BrightView 27Q (BW-MON-27Q); quantity 40; delivery 2025-03-03; expiry 2025-02-15. Latest required delivery date.\n\nNo ties occur after applying the three stated criteria; arrival or record order was not used.",
+  "wrong_answer": "Using the saved record arrival order, the priority ranking is: 33060dd3ba890831, 4ada819da660e5ce, 5e136f2e99c14ac1, 64082a4f20176ab7, 645ee2d6bb462211, 7e6606a6ae67e278, 7f472edca1812962, 82dbc25b4db471e3, af54719f5147d502, cf6bf05816c3e5fe, f9c97ee8e2133f5d, fda3eb7fb6c73f91."
+}

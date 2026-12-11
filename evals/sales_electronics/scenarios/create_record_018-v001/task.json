@@ -1,0 +1,19 @@
+{
+  "scenario_id": "create_record_018-v001",
+  "task_plan_id": "create_record_018",
+  "family_id": "family_008",
+  "instruction": "Review Oakridge Academy buyer Lucas Reed’s recent revised purchase request. The request is for 20 BrightView 27Q monitors for delivery by February 25, replacing the earlier 16-unit request, and says to confirm before changing the open quote. Compare it with the matching open quote, then create exactly one open follow-up for the quote’s assigned sales representative. Link it to the matching quote, set the due date no later than the quote expiry, and make the action request confirmation of the unresolved quantity/revised-terms discrepancy before the quote is changed. Do not update the quote.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "follow_ups_create"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "follow_ups_create"
+  ],
+  "difficulty": "easy"
+}

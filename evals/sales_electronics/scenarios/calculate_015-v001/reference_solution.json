@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "sku": "BW-DOCK-12"
+        }
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "The catalog match is LinkDock 12 (SKU BW-DOCK-12), a docking station. For 18 units at the standard catalog price of $289 USD each, the pre-tax, pre-freight merchandise subtotal is $5,202 USD (18 × $289).",
+  "wrong_answer": "The catalog match is LinkDock 12 (SKU BW-DOCK-12), a docking station. For 18 units at $289 USD each, the merchandise subtotal is $289 USD before tax and freight."
+}

@@ -1,0 +1,69 @@
+{
+  "actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:liam.ortiz@example.test LR-5012",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5012"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "support_email_inbox.gmail_find_email",
+      "arguments": {
+        "query": "from:liam.ortiz@example.test LR-5012",
+        "max_results": 10,
+        "format": "full"
+      }
+    },
+    {
+      "tool_id": "trips_search",
+      "arguments": {
+        "filters": {
+          "receipt_reference": "LR-5012"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "trips_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            1,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Receipt LR-5012 has an itemized fare of 31.25 USD (8.50 base fare + 15.75 metered fare + 3.00 tolls + 4.00 tip). The captured charge was 35.25 USD, so the itemized total and captured charge do not agree; the captured charge is 4.00 USD higher.",
+  "wrong_answer": "Receipt LR-5012 has an itemized fare of 35.25 USD, matching the captured charge of 35.25 USD."
+}

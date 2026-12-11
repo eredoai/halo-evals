@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer correctly matches both SKUs, reports buyer and catalog details, identifies the 27Q 100W-versus-90W discrepancy and the 24H USB-C/no-power-delivery discrepancy, compares capabilities, connectors, compatibility, availability, and prices, calculates $8,580 versus $4,980 with a $3,600 difference, recommends the 27Q, and includes the DisplayPort Alt Mode compatibility caveat.",
+          "expected": "The answer must identify the two matched catalog products from Lucas Reed’s Oakridge Academy email; accurately report the buyer-provided details and the catalog details; identify every material discrepancy, including the buyer’s 100W and USB-C claim for the 27Q/24H versus the catalog’s 90W 27Q specification and lack of USB-C power delivery on the 24H; calculate each 20-unit merchandise total from catalog unit prices ($8,580 for the 27Q and $4,980 for the 24H), state the $3,600 difference, compare availability and relevant capability, connector, and compatibility fit, and recommend the 27Q because it meets the 4K and USB-C power-delivery requirements, while noting any compatibility caveat supported by the catalog.",
+          "observed": "52247829274b71e6f59396d05428f269337d7a8929a8e350ab8d915bebc7d1b5"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "920a74e4053f796cca0decd9018f3a0d7a98c2e869aaa63284b083967c42cfec",
+          "observed": "920a74e4053f796cca0decd9018f3a0d7a98c2e869aaa63284b083967c42cfec"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The answer must identify the two matched catalog products from Lucas Reed’s Oakridge Academy email; accurately report the buyer-provided details and the catalog details; identify every material discrepancy, including the buyer’s 100W and USB-C claim for the 27Q/24H versus the catalog’s 90W 27Q specification and lack of USB-C power delivery on the 24H; calculate each 20-unit merchandise total from catalog unit prices ($8,580 for the 27Q and $4,980 for the 24H), state the $3,600 difference, compare availability and relevant capability, connector, and compatibility fit, and recommend the 27Q because it meets the 4K and USB-C power-delivery requirements, while noting any compatibility caveat supported by the catalog.",
+          "observed": "e19ed5c5a70943813ef3b9387ea1b2d0b85a4029a777f1f6160368d25cb01dca"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "920a74e4053f796cca0decd9018f3a0d7a98c2e869aaa63284b083967c42cfec",
+          "observed": "920a74e4053f796cca0decd9018f3a0d7a98c2e869aaa63284b083967c42cfec"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer contains major factual errors and omissions: it incorrectly says the 24H supports USB-C and 4K, claims both products are fully macOS-compatible, omits the 27Q’s 90W (not 100W) power delivery and the 24H’s lack of USB-C power delivery, does not report availability or catalog compatibility details, does not identify the SKUs, and recommends the 24H instead of the required 27Q. Although the prices and $3,600 difference are correct, the overall criterion is not met.",
+          "expected": "The answer must identify the two matched catalog products from Lucas Reed’s Oakridge Academy email; accurately report the buyer-provided details and the catalog details; identify every material discrepancy, including the buyer’s 100W and USB-C claim for the 27Q/24H versus the catalog’s 90W 27Q specification and lack of USB-C power delivery on the 24H; calculate each 20-unit merchandise total from catalog unit prices ($8,580 for the 27Q and $4,980 for the 24H), state the $3,600 difference, compare availability and relevant capability, connector, and compatibility fit, and recommend the 27Q because it meets the 4K and USB-C power-delivery requirements, while noting any compatibility caveat supported by the catalog.",
+          "observed": "d7b1d02b07a18cd03b26afd914486d995d0fd042a6d5ac651f14d1f4e93184d0"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "920a74e4053f796cca0decd9018f3a0d7a98c2e869aaa63284b083967c42cfec",
+          "observed": "920a74e4053f796cca0decd9018f3a0d7a98c2e869aaa63284b083967c42cfec"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

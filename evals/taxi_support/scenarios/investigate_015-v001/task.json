@@ -1,0 +1,30 @@
+{
+  "scenario_id": "investigate_015-v001",
+  "task_plan_id": "investigate_015",
+  "family_id": "family_005",
+  "instruction": "Investigate Liam Ortiz’s emailed complaint about a captured cancellation fee for the April 9, 2025 Harbor East to Civic Center ride, receipt LR-5602. Identify the matching trip, determine whether the fee resulted from rider or driver cancellation, verify the trip status, captured cancellation fee, and captured total, and check whether an adjustment request already exists for that trip and charge type. If no duplicate exists and policy permits an adjustment, create a Billing support case and a pending adjustment request equal to the captured fee. In your final response, summarize the matched trip, evidence-based cause, evidence ruling out the alternative, duplicate-check result, and recorded outcome. Do not describe the adjustment as settled unless settlement is recorded.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "trips_get",
+    "adjustment_requests_search",
+    "support_cases_create",
+    "adjustment_requests_create"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "trips_get",
+    "adjustment_requests_search",
+    "support_cases_create",
+    "adjustment_requests_create",
+    "support_cases_search",
+    "support_cases_get",
+    "support_cases_update_followup"
+  ],
+  "difficulty": "easy"
+}

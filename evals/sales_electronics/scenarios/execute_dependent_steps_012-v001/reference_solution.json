@@ -1,0 +1,355 @@
+{
+  "actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "subject:Northbridge final revised monitor request"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "contacts_search",
+      "arguments": {
+        "filters": {
+          "work_email": {
+            "$result": [
+              1,
+              "message",
+              "from"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "contacts_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "accounts_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "account"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "employees_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            4,
+            "assigned_sales_rep"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "model_name": "BrightView 27Q"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "products_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            6,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_create",
+      "arguments": {
+        "values": {
+          "approved_unit_price_usd": {
+            "$result": [
+              7,
+              "standard_unit_price_usd"
+            ]
+          },
+          "buyer": {
+            "$result": [
+              3,
+              "id"
+            ]
+          },
+          "expiry_date": "2025-04-17",
+          "product": {
+            "$result": [
+              7,
+              "id"
+            ]
+          },
+          "requested_quantity": 36,
+          "required_delivery_date": "2025-02-14",
+          "sales_rep": {
+            "$result": [
+              5,
+              "id"
+            ]
+          },
+          "stage": "draft"
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            8,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_create",
+      "arguments": {
+        "values": {
+          "action": "Contact Maya Patel at Northbridge University before the quote expires",
+          "due_date": "2025-04-15",
+          "owner": {
+            "$result": [
+              5,
+              "id"
+            ]
+          },
+          "quote": {
+            "$result": [
+              9,
+              "id"
+            ]
+          },
+          "status": "open"
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            10,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "subject:Northbridge final revised monitor request"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            0,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "contacts_search",
+      "arguments": {
+        "filters": {
+          "work_email": {
+            "$result": [
+              1,
+              "message",
+              "from"
+            ]
+          }
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "contacts_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            2,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "accounts_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            3,
+            "account"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "employees_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            4,
+            "assigned_sales_rep"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "products_search",
+      "arguments": {
+        "filters": {
+          "model_name": "BrightView 24H"
+        },
+        "limit": 25
+      }
+    },
+    {
+      "tool_id": "products_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            6,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_create",
+      "arguments": {
+        "values": {
+          "approved_unit_price_usd": {
+            "$result": [
+              7,
+              "standard_unit_price_usd"
+            ]
+          },
+          "buyer": {
+            "$result": [
+              3,
+              "id"
+            ]
+          },
+          "expiry_date": "2025-04-17",
+          "product": {
+            "$result": [
+              7,
+              "id"
+            ]
+          },
+          "requested_quantity": 36,
+          "required_delivery_date": "2025-02-14",
+          "sales_rep": {
+            "$result": [
+              5,
+              "id"
+            ]
+          },
+          "stage": "draft"
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            8,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_create",
+      "arguments": {
+        "values": {
+          "action": "Contact Maya Patel at Northbridge University before the quote expires",
+          "due_date": "2025-04-15",
+          "owner": {
+            "$result": [
+              5,
+              "id"
+            ]
+          },
+          "quote": {
+            "$result": [
+              9,
+              "id"
+            ]
+          },
+          "status": "open"
+        }
+      }
+    },
+    {
+      "tool_id": "follow_ups_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            10,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Created a draft quote for Maya Patel at Northbridge University: BrightView 27Q (SKU BW-MON-27Q), 36 units at $429 catalog unit price, with a $15,444 merchandise subtotal before tax and freight. Required delivery is February 14, 2025; quote expiry is April 17, 2025. Quote ID: new-13. Jordan Lee is the assigned sales representative. An open follow-up is due April 15, 2025 to contact Maya Patel before quote expiry. Delivery remains subject to warehouse confirmation.",
+  "wrong_answer": "Created a quote for BrightView 24H monitors at $249 each for the Northbridge rollout, with a $8,964 subtotal and no need to confirm the USB-C and 4K requirements."
+}

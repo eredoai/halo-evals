@@ -1,0 +1,29 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "deal-desk-escalation",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_apps s, json_each(json_extract(s.data,'$.channels')) c, json_each(json_extract(s.data,'$.messages')) m WHERE s.app='slack' AND json_extract(c.value,'$.channel_type')='dm' AND EXISTS (SELECT 1 FROM json_each(json_extract(c.value,'$.member_ids')) u WHERE u.value='U5e2038174efdc6d7') AND json_extract(m.value,'$.channel_id')=json_extract(c.value,'$.id') AND instr(lower(json_extract(m.value,'$.text')),'olivia chen')>0 AND instr(lower(json_extract(m.value,'$.text')),'harborview')>0 AND instr(lower(json_extract(m.value,'$.text')),'cleartalk 40')>0 AND instr(lower(json_extract(m.value,'$.text')),'60')>0 AND instr(lower(json_extract(m.value,'$.text')),'$99')>0 AND instr(lower(json_extract(m.value,'$.text')),'february 20')>0 AND instr(lower(json_extract(m.value,'$.text')),'february 3')>0 AND instr(lower(json_extract(m.value,'$.text')),'deal desk')>0 AND instr(lower(json_extract(m.value,'$.text')),'approval')>0 AND instr(lower(json_extract(m.value,'$.text')),'pending')>0) THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "quotes-remain-unchanged",
+        "sql": "SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM before_rows b LEFT JOIN after_rows a ON a.entity=b.entity AND a.id=b.id WHERE b.entity='quotes' AND (a.id IS NULL OR a.data<>b.data)) AND NOT EXISTS (SELECT 1 FROM after_rows a LEFT JOIN before_rows b ON b.entity=a.entity AND b.id=a.id WHERE a.entity='quotes' AND b.id IS NULL) THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": null,
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": [],
+    "slack_dms": [
+      {
+        "recipient_id": "U5e2038174efdc6d7",
+        "max_count": 1
+      }
+    ]
+  }
+}

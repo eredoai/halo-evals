@@ -1,0 +1,24 @@
+{
+  "scenario_id": "escalate_021-v001",
+  "task_plan_id": "escalate_021",
+  "family_id": "family_001",
+  "instruction": "As of April 10, 2025, please review Maya Chen's recent email requesting her Old Town Lantern Ride receipt. She says she cannot tell whether it was the February 10 or March 2 Old Town trip and does not provide a receipt reference or pickup time. Search the rider and trip records to identify every plausible match. Then escalate the unresolved ambiguity by Slack direct message to the responsible Rider Support lead or Shift Coordinator. Include Maya's request context and email clues, every plausible trip with its trip ID, receipt reference, pickup area, and pickup time, and state that trip identification remains pending. Do not confirm one trip or issue a receipt until the ambiguity is resolved.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "trips_search",
+    "operations_escalation_messaging.slack_find_user_by_name",
+    "operations_escalation_messaging.slack_send_direct_message"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "trips_search",
+    "operations_escalation_messaging.slack_find_user_by_name",
+    "operations_escalation_messaging.slack_send_direct_message",
+    "riders_search",
+    "trips_get",
+    "operations_escalation_messaging.slack_find_message"
+  ],
+  "difficulty": "easy"
+}

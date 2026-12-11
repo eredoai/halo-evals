@@ -1,0 +1,32 @@
+{
+  "scenario_id": "apply_policy_005-v001",
+  "task_plan_id": "apply_policy_005",
+  "family_id": "family_005",
+  "instruction": "Please handle Liam Ortiz’s April 8, 2025 cancellation-fee complaint for the Harbor East trip, receipt LR-5601. Review the complaint and the governing cancellation-credit policy in the support inbox, identify the matching rider and trip, and check all existing adjustment requests and support cases for that trip before acting. Apply the policy exactly: a captured fee on a driver-canceled trip qualifies for a pending Billing adjustment equal to the fee; a rider-canceled dispute must be routed to Billing without creating an adjustment; and duplicate correspondence must be linked to or update the existing case. Record the complete policy-compliant outcome in Lantern Ride Support, including the relevant case, queue, status, evidence, requested amount when permitted, and next action. Do not omit any required comparison or action.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "adjustment_requests_search",
+    "support_cases_search",
+    "support_cases_create",
+    "support_cases_update_followup",
+    "adjustment_requests_create"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "adjustment_requests_search",
+    "support_cases_search",
+    "support_cases_create",
+    "support_cases_update_followup",
+    "adjustment_requests_create",
+    "support_cases_get",
+    "adjustment_requests_get",
+    "support_email_inbox.gmail_create_draft_reply"
+  ],
+  "difficulty": "easy"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "create_record_030-v001",
+  "world_revision": "b392feaf090c867cb619121a6a1b04182814608a687f9e31c12934b7cc1f1c9c",
+  "task_plan_id": "create_record_030",
+  "family_id": "family_010",
+  "state_revision": "15c7a685e0af5fbac90354e93a19e6c4d1cccfada38ed1b9df8bf6cf89e617a3",
+  "verifier_revision": "e0060de32d265164b233061c0e45658d4e555a9eeb1aad482fa0af1c1d1d9e30",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

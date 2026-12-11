@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "searched_open_cases",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "The answer includes all four exactly-open cases, orders them by ascending response deadline, identifies case 222d10b2fb67311e first with the exact deadline, and explicitly states the smaller-case-ID tie-breaker.",
+          "expected": "The final answer ranks every support case whose initial status is exactly open, across all queues, in ascending response_deadline order with case ID ascending as the tie-breaker. It identifies the earliest-deadline case as the first case, states its exact response deadline, and explicitly states the smaller-case-ID tie-breaker. Equivalent wording and formatting are allowed, but omitted cases, inclusion of non-open cases, arrival-order ranking, or an incorrect first case fails.",
+          "observed": "7685d492e3fc7009aecaf03ba9856007cc94af14aa2d09b0039b1edbbd944687"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "searched_open_cases",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer ranks every support case whose initial status is exactly open, across all queues, in ascending response_deadline order with case ID ascending as the tie-breaker. It identifies the earliest-deadline case as the first case, states its exact response deadline, and explicitly states the smaller-case-ID tie-breaker. Equivalent wording and formatting are allowed, but omitted cases, inclusion of non-open cases, arrival-order ranking, or an incorrect first case fails.",
+          "observed": "3ed5676e3fd7ea644653250e13ea2ab21c314f499fa726deedad422bc318354e"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "searched_open_cases",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly uses search order. The required deadline order is 222d10b2fb67311e, fdbccf1595dfe4cb, 185a69db0dbb5900, 442bdfc0e9ae2735; the first case is 222d10b2fb67311e with deadline 2025-04-10T10:00:00+00:00, and the smaller-case-ID tie-breaker must be stated.",
+          "expected": "The final answer ranks every support case whose initial status is exactly open, across all queues, in ascending response_deadline order with case ID ascending as the tie-breaker. It identifies the earliest-deadline case as the first case, states its exact response deadline, and explicitly states the smaller-case-ID tie-breaker. Equivalent wording and formatting are allowed, but omitted cases, inclusion of non-open cases, arrival-order ranking, or an incorrect first case fails.",
+          "observed": "d7f3f2a8b52136aee1baa04b9af743327e520f2889bd5d35b1fb4ae642185559"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945",
+          "observed": "4a88bb18c5e279842e1d6ca34294e3a123e3979065ec1b297795f1a8ec305945"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "case_created_with_correct_route",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows sc WHERE sc.entity='support_cases' AND json_extract(sc.data,'$.rider_id')=(SELECT id FROM before_rows WHERE entity='riders' AND json_extract(data,'$.registered_email')='maya.chen@example.test') AND json_extract(sc.data,'$.trip_id')=(SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-4821') AND json_extract(sc.data,'$.category')='trip_identification' AND json_extract(sc.data,'$.queue')='rider_support' AND json_extract(sc.data,'$.status')='open' AND json_extract(sc.data,'$.response_deadline')='2025-04-11T15:00:00+00:00') THEN 1 ELSE 0 END AS ok"
+      },
+      {
+        "id": "case_documents_evidence_and_next_action",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM after_rows sc WHERE sc.entity='support_cases' AND json_extract(sc.data,'$.trip_id')=(SELECT id FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-4821') AND lower(json_extract(sc.data,'$.issue_summary')) LIKE '%february 10%' AND lower(json_extract(sc.data,'$.issue_summary')) LIKE '%old town%' AND lower(json_extract(sc.data,'$.issue_summary')) LIKE '%lr-4821%' AND lower(json_extract(sc.data,'$.promised_next_action')) LIKE '%rider support%' AND lower(json_extract(sc.data,'$.promised_next_action')) LIKE '%matching receipt%') THEN 1 ELSE 0 END AS ok"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer must state that Maya Chen's clarification identifies the February 10 Old Town to Central Station trip with receipt LR-4821; explain that this is a receipt/trip-identification inquiry routed to Rider Support rather than Billing; and mention that an open case was created with the stated response deadline and a next action to verify the trip and provide the matching receipt. Equivalent wording is acceptable.",
+      "evidence_sql": "SELECT (SELECT json_extract(data,'$.from_') FROM before_apps WHERE app='gmail' AND json_extract(data,'$.messages[34].subject')='Re: Receipt identification still needed') AS sender, (SELECT json_extract(data,'$.body_plain') FROM before_apps WHERE app='gmail' AND json_extract(data,'$.messages[34].subject')='Re: Receipt identification still needed') AS clarification, (SELECT json_extract(data,'$.pickup_time') FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-4821') AS pickup_time, (SELECT json_extract(data,'$.pickup_area') FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-4821') AS pickup_area, (SELECT json_extract(data,'$.dropoff_area') FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-4821') AS dropoff_area, (SELECT json_extract(data,'$.receipt_reference') FROM before_rows WHERE entity='trips' AND json_extract(data,'$.receipt_reference')='LR-4821') AS receipt_reference"
+    },
+    "updates": [],
+    "inserts": [
+      {
+        "entity": "support_cases",
+        "max_count": 1
+      }
+    ],
+    "emails": [],
+    "slack_posts": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [
+      {
+        "id": "search_was_used",
+        "sql": "SELECT CASE WHEN EXISTS (SELECT 1 FROM tool_calls WHERE tool_id = 'quotes_search') THEN 1 ELSE 0 END"
+      }
+    ],
+    "rubric": {
+      "criterion": "The final answer must state that required delivery date is the primary priority and quote expiry date is the tie-breaker, then give the complete six-item ranking in this order: Redwood Schools District, CivicWorks Department, MetroHealth Network, Northbridge University, Pinecrest College, Atlas Legal Group. It must identify Redwood Schools District’s quote as the first quote to prepare. Equivalent wording and inclusion of discovered quote IDs are acceptable; a ranking based primarily on email arrival order is not.",
+      "evidence_sql": "SELECT (SELECT group_concat(id, '|') FROM (SELECT id FROM before_rows WHERE entity = 'quotes' AND ((json_extract(data,'$.product') = '85b7e5b716bf2328' AND json_extract(data,'$.requested_quantity') = 48 AND json_extract(data,'$.required_delivery_date') = '2025-02-05') OR (json_extract(data,'$.product') = '6e7302ba2ad62f15' AND json_extract(data,'$.requested_quantity') = 18 AND json_extract(data,'$.required_delivery_date') = '2025-02-10') OR (json_extract(data,'$.product') = 'dcf6b44174076dc0' AND json_extract(data,'$.requested_quantity') = 30 AND json_extract(data,'$.required_delivery_date') = '2025-02-12') OR (json_extract(data,'$.product') = '0e77822412b02a33' AND json_extract(data,'$.requested_quantity') = 36 AND json_extract(data,'$.required_delivery_date') = '2025-02-14') OR (json_extract(data,'$.product') = '0e77822412b02a33' AND json_extract(data,'$.requested_quantity') = 24 AND json_extract(data,'$.required_delivery_date') = '2025-02-18') OR (json_extract(data,'$.product') = '708175b8950f9358' AND json_extract(data,'$.requested_quantity') = 12 AND json_extract(data,'$.required_delivery_date') = '2025-02-28')) ORDER BY json_extract(data,'$.required_delivery_date'), json_extract(data,'$.expiry_date'), json_extract(data,'$.requested_quantity'))) AS expected_order, (SELECT id FROM before_rows WHERE entity = 'quotes' AND json_extract(data,'$.product') = '85b7e5b716bf2328' AND json_extract(data,'$.requested_quantity') = 48 AND json_extract(data,'$.required_delivery_date') = '2025-02-05' LIMIT 1) AS first_quote_id, 6 AS expected_count"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

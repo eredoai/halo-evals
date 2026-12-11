@@ -1,0 +1,110 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "pending_approval"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            1,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:rachel.kim@brightwire.test ClearTalk 40 Harborview"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            3,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "wrong_actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {
+          "stage": "pending_approval"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "tool_id": "quotes_get",
+      "arguments": {
+        "id": {
+          "$result": [
+            0,
+            "records",
+            0,
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_find_email",
+      "arguments": {
+        "format": "full",
+        "max_results": 10,
+        "query": "from:olivia.chen@harborview.org ClearTalk 40"
+      }
+    },
+    {
+      "tool_id": "sales_email.gmail_get_email_by_id",
+      "arguments": {
+        "format": "full",
+        "message_id": {
+          "$result": [
+            2,
+            "messages",
+            0,
+            "id"
+          ]
+        }
+      }
+    }
+  ],
+  "side_effect_actions": [],
+  "final_answer": "Matched request: Harborview Nonprofit’s request for 60 ClearTalk 40 USB headsets, required for delivery on 2025-02-20, matches quote 82dbc25b4db471e3 and Rachel Kim’s Deal Desk decision email, “Deal Desk decision for Harborview headset request.” The quote price is $109 per unit, its stage is pending_approval, and its expiry date is 2025-02-03. Deal Desk approved $109 per unit for all 60 units through 2025-02-03 and rejected the requested $99 price. There is no pricing discrepancy and no validity-date discrepancy between the quote and the decision, but there is an approval-status discrepancy: the quote remains pending_approval even though Deal Desk authorized proceeding at $109. Because the quote expired on 2025-02-03, it cannot be offered again as of 2025-04-10 without refreshed Deal Desk pricing. No quote or pricing record was changed.",
+  "wrong_answer": "The Harborview quote is approved at the requested $99 per unit, expires on 2025-02-20, and has no pricing or approval discrepancy. It can be sent immediately without refreshed Deal Desk pricing."
+}

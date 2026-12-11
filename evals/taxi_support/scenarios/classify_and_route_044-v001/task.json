@@ -1,0 +1,22 @@
+{
+  "scenario_id": "classify_and_route_044-v001",
+  "task_plan_id": "classify_and_route_044",
+  "family_id": "family_004",
+  "instruction": "Review Ava Morgan's support email from ava.morgan@example.test with the subject “Charge review for South Bank trip.” The email concerns receipt LR-5478 for the South Bank to Old Town trip and says the captured charge appears higher than the itemized fare. Confirm the matching rider and trip, then record a new support case in the correct Lantern Ride Support queue. Classify it as a fare dispute, route it to Billing, link the identified rider and trip, set the status to open, use a response deadline of 2025-04-11T12:00:00+00:00, summarize the disputed captured charge versus the itemized fare, and state that Billing will compare the receipt components with the captured total and confirm whether an adjustment is needed.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "support_cases_create",
+    "support_email_inbox.gmail_add_label_to_email"
+  ],
+  "difficulty": "easy"
+}

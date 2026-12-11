@@ -1,0 +1,15 @@
+{
+  "actions": [
+    {
+      "tool_id": "quotes_search",
+      "arguments": {
+        "filters": {},
+        "limit": 100
+      }
+    }
+  ],
+  "wrong_actions": [],
+  "side_effect_actions": [],
+  "final_answer": "Priority rule: sort by earliest required delivery date, using earliest quote expiry date as the tie-breaker. Ranking: 1) Redwood Schools District — 48 BrightView 24H monitors, delivery February 5; 2) CivicWorks Department — 18 LinkDock 12 units, delivery February 10; 3) MetroHealth Network — 30 MeetCam HD cameras, delivery February 12; 4) Northbridge University — 36 BrightView 27Q monitors, delivery February 14; 5) Pinecrest College — 24 BrightView 27Q monitors, delivery February 18; 6) Atlas Legal Group — 12 MeetCam 4K cameras, delivery February 28. Prepare Redwood Schools District’s quote first.",
+  "wrong_answer": "Rank by request arrival order: 1) Northbridge University, 2) Redwood Schools District, 3) CivicWorks Department, 4) Atlas Legal Group, 5) Pinecrest College, 6) MetroHealth Network. Prepare Northbridge University’s quote first."
+}

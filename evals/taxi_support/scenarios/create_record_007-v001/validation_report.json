@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "new_lost_property_case",
+          "passed": true,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 1
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "3e669ac2299e3a64d4200c400c684b092626cd542bd090b0da1f65e3cf747d1e",
+          "observed": "3e669ac2299e3a64d4200c400c684b092626cd542bd090b0da1f65e3cf747d1e"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "new_lost_property_case",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "3e669ac2299e3a64d4200c400c684b092626cd542bd090b0da1f65e3cf747d1e",
+          "observed": "3e669ac2299e3a64d4200c400c684b092626cd542bd090b0da1f65e3cf747d1e"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "new_lost_property_case",
+          "passed": false,
+          "evidence": "Read-only query over the attempt.",
+          "expected": true,
+          "observed": 0
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "3e669ac2299e3a64d4200c400c684b092626cd542bd090b0da1f65e3cf747d1e",
+          "observed": "3e669ac2299e3a64d4200c400c684b092626cd542bd090b0da1f65e3cf747d1e"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

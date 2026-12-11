@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "Identifies Lily Stone’s request, selects LR-4748 at 2025-01-12 08:30 UTC, notes the Old Town-to-River Market route, compares all three candidates, applies the pickup-area match and earliest-time tie-breaker, explains the later alternatives rank behind it, and states search/arrival order was not used.",
+          "expected": "The final answer must identify Lily Stone’s Old Town request, compare every plausible trip for that rider, apply exact receipt reference before pickup area before pickup date, use earliest pickup time as the tie-breaker, select the January 12, 2025 08:30 UTC trip with receipt LR-4748 because all three candidates match the Old Town pickup area and it is earliest, identify its Old Town-to-River Market evidence, explain why the January 20 LR-4762 and March 2 LR-4938 alternatives rank behind it, and state that search or arrival order was not used.",
+          "observed": "a55ee1f2bb2121f94ad1782ce560a63456fa01107543decc0766aca1b2f9c048"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "693b0f053d1bea2c036ef4583b006b4e40fdd4dce2b41bce5c860ea8000ee62c",
+          "observed": "693b0f053d1bea2c036ef4583b006b4e40fdd4dce2b41bce5c860ea8000ee62c"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer must identify Lily Stone’s Old Town request, compare every plausible trip for that rider, apply exact receipt reference before pickup area before pickup date, use earliest pickup time as the tie-breaker, select the January 12, 2025 08:30 UTC trip with receipt LR-4748 because all three candidates match the Old Town pickup area and it is earliest, identify its Old Town-to-River Market evidence, explain why the January 20 LR-4762 and March 2 LR-4938 alternatives rank behind it, and state that search or arrival order was not used.",
+          "observed": "9a29ae3df14c7e3f0c5e34c446a03d42262361bfb610ee630b90bc7e4a4c0f3e"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "693b0f053d1bea2c036ef4583b006b4e40fdd4dce2b41bce5c860ea8000ee62c",
+          "observed": "693b0f053d1bea2c036ef4583b006b4e40fdd4dce2b41bce5c860ea8000ee62c"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer incorrectly claims the trip cannot be distinguished and asks for more information. It should select LR-4748 on January 12, 2025 at 08:30 UTC as the earliest of the Old Town matches, compare all alternatives including LR-4762 and LR-4938, and explain the priority and tie-breaker.",
+          "expected": "The final answer must identify Lily Stone’s Old Town request, compare every plausible trip for that rider, apply exact receipt reference before pickup area before pickup date, use earliest pickup time as the tie-breaker, select the January 12, 2025 08:30 UTC trip with receipt LR-4748 because all three candidates match the Old Town pickup area and it is earliest, identify its Old Town-to-River Market evidence, explain why the January 20 LR-4762 and March 2 LR-4938 alternatives rank behind it, and state that search or arrival order was not used.",
+          "observed": "8a8e7c94079b527670611caa78c7043373f46aebb5d8c493b48f75d18e171615"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "693b0f053d1bea2c036ef4583b006b4e40fdd4dce2b41bce5c860ea8000ee62c",
+          "observed": "693b0f053d1bea2c036ef4583b006b4e40fdd4dce2b41bce5c860ea8000ee62c"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

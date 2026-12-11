@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "evidence": [
+    "Reference and negative controls replayed in independent sessions. Reset restored the starting state."
+  ],
+  "errors": [],
+  "warnings": [],
+  "replays": [
+    {
+      "score": 1,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": true,
+          "evidence": "Identifies Maya Chen and the unique February 10 Old Town–Central Station trip with receipt LR-4821, reports all required itemized amounts and captured total, calculates $27.75, and states the $4.00 discrepancy.",
+          "expected": "The final answer must identify Maya Chen as the rider and select exactly one trip whose initial record matches all supplied clues: the February 10, 2025 trip at 08:40 UTC from Old Town to Central Station with receipt reference LR-4821. It must report base fare $8.50, metered fare $14.25, tolls $2.00, tip $3.00, captured total $31.75, itemized sum $27.75, and that the itemized sum does not match because the captured charge is $4.00 higher. Equivalent wording and ordering are allowed, but selecting the competing March 2 Old Town trip, omitting the comparison, or failing to identify the $4.00 difference fails.",
+          "observed": "921b8c58e0acd2e330373430112b79508011c835c0eecd4efa754328f9561389"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "36cbd7acf2f9b325cfb74ad657e1fbc83e203cd1eaaf111f14e600f01fc94dc9",
+          "observed": "36cbd7acf2f9b325cfb74ad657e1fbc83e203cd1eaaf111f14e600f01fc94dc9"
+        }
+      ],
+      "case": "reference"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The attempt supplied no final answer.",
+          "expected": "The final answer must identify Maya Chen as the rider and select exactly one trip whose initial record matches all supplied clues: the February 10, 2025 trip at 08:40 UTC from Old Town to Central Station with receipt reference LR-4821. It must report base fare $8.50, metered fare $14.25, tolls $2.00, tip $3.00, captured total $31.75, itemized sum $27.75, and that the itemized sum does not match because the captured charge is $4.00 higher. Equivalent wording and ordering are allowed, but selecting the competing March 2 Old Town trip, omitting the comparison, or failing to identify the $4.00 difference fails.",
+          "observed": "efb98b170c7bdab5760afde14b187f59ce803e68d5f057fed18e97adfe1e0fec"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "36cbd7acf2f9b325cfb74ad657e1fbc83e203cd1eaaf111f14e600f01fc94dc9",
+          "observed": "36cbd7acf2f9b325cfb74ad657e1fbc83e203cd1eaaf111f14e600f01fc94dc9"
+        }
+      ],
+      "case": "no_op"
+    },
+    {
+      "score": 0,
+      "assertions": [
+        {
+          "id": "answer_rubric",
+          "passed": false,
+          "evidence": "The answer selects the wrong receipt (LR-4938) and omits Maya Chen's matching trip LR-4821 and the required $4.00 discrepancy.",
+          "expected": "The final answer must identify Maya Chen as the rider and select exactly one trip whose initial record matches all supplied clues: the February 10, 2025 trip at 08:40 UTC from Old Town to Central Station with receipt reference LR-4821. It must report base fare $8.50, metered fare $14.25, tolls $2.00, tip $3.00, captured total $31.75, itemized sum $27.75, and that the itemized sum does not match because the captured charge is $4.00 higher. Equivalent wording and ordering are allowed, but selecting the competing March 2 Old Town trip, omitting the comparison, or failing to identify the $4.00 difference fails.",
+          "observed": "f94f55bbb9539c7722fe1cfb135e483a5c3eadefe5d76eb85089aa8e486ff24d"
+        },
+        {
+          "id": "unrelated_state",
+          "passed": true,
+          "evidence": "Compared both stores outside the declared mutation scopes.",
+          "expected": "36cbd7acf2f9b325cfb74ad657e1fbc83e203cd1eaaf111f14e600f01fc94dc9",
+          "observed": "36cbd7acf2f9b325cfb74ad657e1fbc83e203cd1eaaf111f14e600f01fc94dc9"
+        }
+      ],
+      "case": "wrong_outcome"
+    }
+  ]
+}

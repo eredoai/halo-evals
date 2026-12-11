@@ -1,0 +1,16 @@
+{
+  "scenario_id": "reconcile_006-v001",
+  "task_plan_id": "reconcile_006",
+  "family_id": "family_006",
+  "instruction": "Please reconcile the fare receipt in Maya Chen’s support email with the corresponding trip record. Find the email about the February 10 Old Town to Central Station ride that asks for a fare review, use its receipt reference to locate the matching trip, and reply in this chat with the matched trip details plus the base fare, metered fare, tolls, tip, calculated itemized total, captured trip total, and every discrepancy. Do not report discrepancies where the records agree.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "trips_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "trips_search",
+    "trips_get"
+  ],
+  "difficulty": "easy"
+}

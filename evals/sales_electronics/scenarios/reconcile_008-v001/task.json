@@ -1,0 +1,21 @@
+{
+  "scenario_id": "reconcile_008-v001",
+  "task_plan_id": "reconcile_008",
+  "family_id": "family_008",
+  "instruction": "Please reconcile Redwood Schools District buyer Ethan Brooks's revised classroom-monitor request with the company's open quote. Find the relevant sales email using Ethan Brooks's work email and the Redwood classroom-monitor context, then match it to the buyer's open quote. Return a written reconciliation identifying the matched buyer and quote, every field that agrees, differs, or is missing between the revised email and the quote, whether the buyer explicitly accepted the revised quote terms, and whether the quote may be updated or requires clarification. Do not change the quote.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "contacts_search",
+    "quotes_search"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "contacts_search",
+    "quotes_search",
+    "contacts_get",
+    "quotes_get"
+  ],
+  "difficulty": "easy"
+}

@@ -1,0 +1,549 @@
+{
+  "meta": {
+    "current_time": "2025-04-10T09:30:00+00:00"
+  },
+  "gmail": {
+    "messages": [
+      {
+        "id": "40597cc6870847dc",
+        "thread_id": "d91d487cc0f052cf",
+        "from_": "maya.patel@northbridge.edu",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Northbridge monitor rollout request",
+        "body_plain": "Please quote 36 monitors for our February 14 rollout. We need USB-C input, at least 90W laptop charging, 4K at 60Hz, and compatibility with Windows and macOS. Our budget is about $15,000 before freight. Please include quote expiry.",
+        "date": "2025-01-10T10:00:00Z",
+        "internal_date": "2025-01-10T10:00:00Z"
+      },
+      {
+        "id": "9ebc0df419d022ed",
+        "thread_id": "d91d487cc0f052cf",
+        "from_": "dispatch@example.test",
+        "to": [
+          "maya.patel@northbridge.edu"
+        ],
+        "subject": "Re: Northbridge monitor rollout request",
+        "body_plain": "We are reviewing the USB-C, power-delivery, and 4K requirements and will confirm the compatible catalog model and delivery availability.",
+        "date": "2025-01-10T10:15:00Z",
+        "internal_date": "2025-01-10T10:15:00Z"
+      },
+      {
+        "id": "ec6a64c2bef0cd58",
+        "thread_id": "122d32c314cb604d",
+        "from_": "ethan.brooks@redwoodschools.edu",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Redwood classroom monitors",
+        "body_plain": "Please quote 48 BrightView 24H monitors for delivery by February 5. HDMI and DisplayPort are required for our Windows classrooms. Please hold the quote through January 27.",
+        "date": "2025-01-10T11:00:00Z",
+        "internal_date": "2025-01-10T11:00:00Z"
+      },
+      {
+        "id": "204c82d8a4d9427c",
+        "thread_id": "16f09a7e83c44cdb",
+        "from_": "olivia.chen@harborview.org",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Headset pricing request",
+        "body_plain": "We need 60 USB headsets for delivery by February 20. Can Brightwire offer ClearTalk 40 at $99 per unit? Please send the request to Deal Desk if approval is needed.",
+        "date": "2025-01-10T11:30:00Z",
+        "internal_date": "2025-01-10T11:30:00Z"
+      },
+      {
+        "id": "579174d7dbff76ae",
+        "thread_id": "839ab0bbbfed322b",
+        "from_": "liam.foster@civicworks.gov",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Docking station quote",
+        "body_plain": "Please quote 18 LinkDock 12 units for delivery February 10. Our laptops use Thunderbolt 3 and need dual-display support.",
+        "date": "2025-01-11T09:00:00Z",
+        "internal_date": "2025-01-11T09:00:00Z"
+      },
+      {
+        "id": "035ce6f750ea8d6b",
+        "thread_id": "18a98999cb56bbd4",
+        "from_": "sofia.ramirez@atlaslegal.com",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Conference room camera purchase",
+        "body_plain": "Please quote 12 MeetCam 4K cameras for delivery by February 28. We use Teams and Zoom rooms and require USB-C connectivity.",
+        "date": "2025-01-11T10:00:00Z",
+        "internal_date": "2025-01-11T10:00:00Z"
+      },
+      {
+        "id": "4fec4fb1eb2e54e1",
+        "thread_id": "4307ea0099156430",
+        "from_": "noah.williams@pinecrest.edu",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Pinecrest monitor order",
+        "body_plain": "Please quote 24 BrightView 27Q monitors for delivery February 18. Standard catalog pricing is acceptable.",
+        "date": "2025-01-11T11:00:00Z",
+        "internal_date": "2025-01-11T11:00:00Z"
+      },
+      {
+        "id": "78c764dab65613cd",
+        "thread_id": "36d5eb819f13d277",
+        "from_": "ava.morgan@metrohealth.org",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Meeting room camera request",
+        "body_plain": "We need 30 MeetCam HD cameras delivered by February 12 for Teams rooms. Please confirm current stock and expiry.",
+        "date": "2025-01-12T09:00:00Z",
+        "internal_date": "2025-01-12T09:00:00Z"
+      },
+      {
+        "id": "8ca66dd5a7cc2487",
+        "thread_id": "5cc8a60549a8dc3c",
+        "from_": "lucas.reed@oakridge.edu",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Revised Oakridge monitor request",
+        "body_plain": "Please revise our monitor request to 20 BrightView 27Q units for February 25. This replaces our earlier quantity of 16. Please confirm before changing the open quote.",
+        "date": "2025-01-12T10:00:00Z",
+        "internal_date": "2025-01-12T10:00:00Z"
+      },
+      {
+        "id": "d633b9390f314150",
+        "thread_id": "5ad77409ecb3b9df",
+        "from_": "maya.patel@northbridge.edu",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Northbridge alternative monitor discussion",
+        "body_plain": "Separately, could you quote 40 monitors for a March pilot? This is not the February rollout request.",
+        "date": "2025-01-12T11:00:00Z",
+        "internal_date": "2025-01-12T11:00:00Z"
+      },
+      {
+        "id": "855e66ff44ad0aff",
+        "thread_id": "62badcd838b1cc51",
+        "from_": "maya.patel@northbridge.edu",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Northbridge final revised monitor request",
+        "body_plain": "Final revision for the February rollout: please quote 36 BrightView 27Q monitors, USB-C with 90W charging, 4K at 60Hz, for delivery February 14. We confirm this quantity and these requirements.",
+        "date": "2025-01-13T09:00:00Z",
+        "internal_date": "2025-01-13T09:00:00Z"
+      },
+      {
+        "id": "7ffa9b16ba9bb9e3",
+        "thread_id": "62badcd838b1cc51",
+        "from_": "dispatch@example.test",
+        "to": [
+          "maya.patel@northbridge.edu"
+        ],
+        "subject": "Re: Northbridge final revised monitor request",
+        "body_plain": "Thank you. We are matching the requirements to the catalog and will verify stock before making a delivery commitment.",
+        "date": "2025-01-13T10:30:00Z",
+        "internal_date": "2025-01-13T10:30:00Z"
+      },
+      {
+        "id": "36a9fe5fa039a838",
+        "thread_id": "775600ad242087cd",
+        "from_": "rachel.kim@brightwire.test",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Deal Desk decision for Harborview headset request",
+        "body_plain": "Deal Desk approves ClearTalk 40 at $109 per unit for Harborview, quantity 60, quote q03. Approval is valid through February 3. Sales may proceed at the approved price.",
+        "date": "2025-01-13T11:00:00Z",
+        "internal_date": "2025-01-13T11:00:00Z"
+      },
+      {
+        "id": "058e41a56f1b8af1",
+        "thread_id": "4130005a39f49912",
+        "from_": "dispatch@example.test",
+        "to": [
+          "maya.patel@northbridge.edu"
+        ],
+        "subject": "Brightwire quote policy",
+        "body_plain": "Brightwire policy: an offer is valid through its expiry date. Before an expired quote is offered again, Sales must obtain refreshed pricing from Deal Desk. Approved unit pricing is used instead of catalog pricing; merchandise subtotal is quantity multiplied by unit price before tax and freight.",
+        "date": "2025-01-14T10:00:00Z",
+        "internal_date": "2025-01-14T10:00:00Z"
+      },
+      {
+        "id": "70447c1a32565193",
+        "thread_id": "a2497fffb9869891",
+        "from_": "maya.patel@northbridge.edu",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Northbridge monitor request missing connector detail",
+        "body_plain": "Please recommend a 36-monitor rollout for February 14. We need high-resolution displays for Windows and macOS, but I did not specify whether the laptops use USB-C or HDMI.",
+        "date": "2025-01-15T09:00:00Z",
+        "internal_date": "2025-01-15T09:00:00Z"
+      },
+      {
+        "id": "6ace9d15d407bc00",
+        "thread_id": "be0de44ca825dbf4",
+        "from_": "olivia.chen@harborview.org",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Harborview revised headset quantity",
+        "body_plain": "Please revise the headset quantity from 60 to 72 for the same February 20 delivery. We accept the ClearTalk 40 model, but please confirm the current approved unit price.",
+        "date": "2025-01-18T09:00:00Z",
+        "internal_date": "2025-01-18T09:00:00Z"
+      },
+      {
+        "id": "547082569a65760f",
+        "thread_id": "f0bd4b9ff2ec15eb",
+        "from_": "ethan.brooks@redwoodschools.edu",
+        "to": [
+          "dispatch@example.test"
+        ],
+        "subject": "Redwood revised quantity",
+        "body_plain": "Please revise the Redwood classroom monitor quantity to 55 units for February 22. The earlier 48-unit request is superseded.",
+        "date": "2025-01-20T09:00:00Z",
+        "internal_date": "2025-01-20T09:00:00Z"
+      }
+    ]
+  },
+  "slack": {
+    "users": [
+      {
+        "id": "UDISPATCH",
+        "name": "Dispatcher",
+        "email": "dispatch@example.test"
+      },
+      {
+        "id": "U4f7e7ff670078343",
+        "name": "Jordan Lee",
+        "email": "jordan.lee@brightwire.test"
+      },
+      {
+        "id": "U43b8d251ba4707f0",
+        "name": "Priya Shah",
+        "email": "priya.shah@brightwire.test"
+      },
+      {
+        "id": "U51c56e636e9044b5",
+        "name": "Marcus Green",
+        "email": "marcus.green@brightwire.test"
+      },
+      {
+        "id": "Uf7cc4050def0d23c",
+        "name": "Nina Kovacs",
+        "email": "nina.kovacs@brightwire.test"
+      },
+      {
+        "id": "U53c534aff7e77f00",
+        "name": "Owen Price",
+        "email": "owen.price@brightwire.test"
+      },
+      {
+        "id": "Ubcb082cadf9fee9f",
+        "name": "Samantha Reyes",
+        "email": "samantha.reyes@brightwire.test"
+      },
+      {
+        "id": "U2e3054760386dc1c",
+        "name": "Theo Grant",
+        "email": "theo.grant@brightwire.test"
+      },
+      {
+        "id": "U5e2038174efdc6d7",
+        "name": "Rachel Kim",
+        "email": "rachel.kim@brightwire.test"
+      },
+      {
+        "id": "Ub43c907b673a042f",
+        "name": "Caleb Stone",
+        "email": "caleb.stone@brightwire.test"
+      },
+      {
+        "id": "U38c45bce70b4a10a",
+        "name": "Fatima Hassan",
+        "email": "fatima.hassan@brightwire.test"
+      },
+      {
+        "id": "U9dd908f5e3efe510",
+        "name": "Victor Morris",
+        "email": "victor.morris@brightwire.test"
+      },
+      {
+        "id": "U025bd873ba7f87b6",
+        "name": "Laura Bennett",
+        "email": "laura.bennett@brightwire.test"
+      }
+    ],
+    "channels": [
+      {
+        "id": "C3436b10b6a79ca0e",
+        "name": "warehouse-confirmations",
+        "member_ids": [
+          "U4f7e7ff670078343",
+          "U53c534aff7e77f00",
+          "U2e3054760386dc1c",
+          "Ubcb082cadf9fee9f",
+          "UDISPATCH"
+        ]
+      },
+      {
+        "id": "Cee3f20c28a0f9eb8",
+        "name": "product-operations",
+        "member_ids": [
+          "U4f7e7ff670078343",
+          "U51c56e636e9044b5",
+          "U9dd908f5e3efe510",
+          "UDISPATCH"
+        ]
+      },
+      {
+        "id": "C26d0dd691850b4a3",
+        "name": "deal-desk",
+        "member_ids": [
+          "U4f7e7ff670078343",
+          "U5e2038174efdc6d7",
+          "UDISPATCH",
+          "Ub43c907b673a042f"
+        ]
+      },
+      {
+        "id": "C51f1d7890aeb2534",
+        "name": "sales-priority",
+        "member_ids": [
+          "U43b8d251ba4707f0",
+          "UDISPATCH",
+          "U025bd873ba7f87b6",
+          "U4f7e7ff670078343"
+        ]
+      },
+      {
+        "id": "Ce8275ec4d02c1e56",
+        "name": "sales-queue",
+        "member_ids": [
+          "U4f7e7ff670078343",
+          "UDISPATCH",
+          "U025bd873ba7f87b6"
+        ]
+      },
+      {
+        "id": "C4da1fcf0e9b214db",
+        "name": "customer-accounts",
+        "member_ids": [
+          "U38c45bce70b4a10a",
+          "UDISPATCH"
+        ]
+      },
+      {
+        "id": "Ca4c3b8aa9e4edb6f",
+        "name": "conversation-a4c3b8aa",
+        "member_ids": [
+          "U4f7e7ff670078343",
+          "U51c56e636e9044b5"
+        ]
+      }
+    ],
+    "messages": [
+      {
+        "id": "066aee2c09500e57",
+        "ts": "1737363600.000000",
+        "channel_id": "C3436b10b6a79ca0e",
+        "user_id": "U4f7e7ff670078343",
+        "text": "Please confirm BrightView 27Q SKU BW-MON-27Q, quantity 36, for delivery February 14. Do not promise the buyer until SKU, quantity, and date are confirmed.",
+        "created_at": "2025-01-20T09:00:00Z"
+      },
+      {
+        "id": "360ce9ec22770ec4",
+        "ts": "1737364500.000000",
+        "channel_id": "C3436b10b6a79ca0e",
+        "user_id": "U53c534aff7e77f00",
+        "text": "We have 84 units available, so quantity 36 is in stock. Delivery February 14 is pending route confirmation.",
+        "created_at": "2025-01-20T09:15:00Z",
+        "thread_ts": "1737363600.000000"
+      },
+      {
+        "id": "6de284c262eac921",
+        "ts": "1737367200.000000",
+        "channel_id": "Cee3f20c28a0f9eb8",
+        "user_id": "U4f7e7ff670078343",
+        "text": "Please resolve whether BW-MON-27Q supports Northbridge USB-C laptops with 90W charging and 4K at 60Hz. Buyer needs 36 units by February 14. Sales will keep recommendation and delivery commitment pending.",
+        "created_at": "2025-01-20T10:00:00Z"
+      },
+      {
+        "id": "02a1e61de7c6e74b",
+        "ts": "1737369000.000000",
+        "channel_id": "Cee3f20c28a0f9eb8",
+        "user_id": "U51c56e636e9044b5",
+        "text": "BW-MON-27Q supports USB-C 90W power delivery and 4K at 60Hz on Windows and macOS. I am confirming the buyer laptop generation before final compatibility approval.",
+        "created_at": "2025-01-20T10:30:00Z",
+        "thread_ts": "1737367200.000000"
+      },
+      {
+        "id": "f03db06bcb194d2e",
+        "ts": "1737450000.000000",
+        "channel_id": "C26d0dd691850b4a3",
+        "user_id": "U4f7e7ff670078343",
+        "text": "Please review quote q03 for Harborview: ClearTalk 40, quantity 60, requested $99 per unit, required delivery February 20, current quote price $109, expiry February 3. Sales cannot authorize the exception.",
+        "created_at": "2025-01-21T09:00:00Z"
+      },
+      {
+        "id": "c3073c93a2c0a7a7",
+        "ts": "1737451800.000000",
+        "channel_id": "C26d0dd691850b4a3",
+        "user_id": "U5e2038174efdc6d7",
+        "text": "The $99 request is rejected. The authorized price remains $109 per unit under the approval email. Keep q03 pending until the buyer accepts the approved price.",
+        "created_at": "2025-01-21T09:30:00Z",
+        "thread_ts": "1737450000.000000"
+      },
+      {
+        "id": "8d6f9b6a2f56a7a8",
+        "ts": "1737453600.000000",
+        "channel_id": "C3436b10b6a79ca0e",
+        "user_id": "U4f7e7ff670078343",
+        "text": "Please confirm BW-MON-27Q quantity 20 for Oakridge delivery February 25. If stock or date cannot be confirmed, report a compatible alternative or split shipment.",
+        "created_at": "2025-01-21T10:00:00Z"
+      },
+      {
+        "id": "3f576e1fc5fca9f6",
+        "ts": "1737455400.000000",
+        "channel_id": "C3436b10b6a79ca0e",
+        "user_id": "U2e3054760386dc1c",
+        "text": "Quantity 20 is available from current stock. February 25 is a tentative route date until dispatch confirms the booking.",
+        "created_at": "2025-01-21T10:30:00Z",
+        "thread_ts": "1737453600.000000"
+      },
+      {
+        "id": "c0db46afe8497d4f",
+        "ts": "1737536400.000000",
+        "channel_id": "C51f1d7890aeb2534",
+        "user_id": "U43b8d251ba4707f0",
+        "text": "Rank eligible open quotes by earliest required delivery date, then earliest expiry date, then lowest requested quantity. Do not use email arrival order.",
+        "created_at": "2025-01-22T09:00:00Z"
+      },
+      {
+        "id": "7f42fa2ac2d0ed4a",
+        "ts": "1737538200.000000",
+        "channel_id": "C51f1d7890aeb2534",
+        "user_id": "U025bd873ba7f87b6",
+        "text": "For open quote revisions, rank earliest quote expiry first, then nearest required delivery date, then highest revised quantity. Message arrival is only the final tie-breaker.",
+        "created_at": "2025-01-22T09:30:00Z"
+      },
+      {
+        "id": "c29ca45e69e30568",
+        "ts": "1737622800.000000",
+        "channel_id": "C3436b10b6a79ca0e",
+        "user_id": "Ubcb082cadf9fee9f",
+        "text": "Warehouse confirms BW-MON-27Q quantity 36 is available and can ship for delivery February 14. This date is confirmed, not a restock estimate.",
+        "created_at": "2025-01-23T09:00:00Z"
+      },
+      {
+        "id": "268577049f25ec9f",
+        "ts": "1737624600.000000",
+        "channel_id": "Ce8275ec4d02c1e56",
+        "user_id": "U4f7e7ff670078343",
+        "text": "Use catalog product BW-MON-27Q at standard price $429 unless Deal Desk approval changes it. Requested quantity is 36, confirmed delivery February 14, quote expiry January 31. Merchandise subtotal at catalog price is $15,444.",
+        "created_at": "2025-01-23T09:30:00Z"
+      },
+      {
+        "id": "1a99cf1cb8f8d5a2",
+        "ts": "1737709200.000000",
+        "channel_id": "Cee3f20c28a0f9eb8",
+        "user_id": "U9dd908f5e3efe510",
+        "text": "Compare BW-MON-27Q and BW-MON-24H for Oakridge's 20-unit rollout. Consider USB-C power delivery, resolution, compatibility, availability, and total merchandise price.",
+        "created_at": "2025-01-24T09:00:00Z"
+      },
+      {
+        "id": "618c8780cc783fd5",
+        "ts": "1737711000.000000",
+        "channel_id": "Cee3f20c28a0f9eb8",
+        "user_id": "U51c56e636e9044b5",
+        "text": "For 20 units, BW-MON-27Q totals $8,580 and provides USB-C 90W plus 4K; BW-MON-24H totals $4,980 but lacks USB-C power delivery and is limited to 1080p. BW-MON-27Q is the stronger fit if the laptop connector requirement is confirmed.",
+        "created_at": "2025-01-24T09:30:00Z",
+        "thread_ts": "1737709200.000000"
+      },
+      {
+        "id": "9d98d707a5b7d14d",
+        "ts": "1737882000.000000",
+        "channel_id": "C4da1fcf0e9b214db",
+        "user_id": "U38c45bce70b4a10a",
+        "text": "Northbridge University is account a01 in the Northeast region and is assigned to Jordan Lee. Oakridge Academy is account a08 in the West region and is assigned to Victor Morris.",
+        "created_at": "2025-01-26T09:00:00Z"
+      },
+      {
+        "id": "02caecff00beb993",
+        "ts": "1737968400.000000",
+        "channel_id": "C26d0dd691850b4a3",
+        "user_id": "Ub43c907b673a042f",
+        "text": "Offers remain valid through their recorded expiry date. Any expired offer requires refreshed Deal Desk pricing before Sales may offer it again.",
+        "created_at": "2025-01-27T09:00:00Z"
+      },
+      {
+        "id": "76b0087485a306a5",
+        "ts": "1738054800.000000",
+        "channel_id": "Ce8275ec4d02c1e56",
+        "user_id": "U4f7e7ff670078343",
+        "text": "Quote q01: buyer Maya Patel, product BW-MON-27Q, quantity 36, approved unit price $399, subtotal $14,364 before tax and freight, required delivery February 14, expiry January 31, stage approved.",
+        "created_at": "2025-01-28T09:00:00Z"
+      },
+      {
+        "id": "f13e41c648127269",
+        "ts": "1738141200.000000",
+        "channel_id": "C3436b10b6a79ca0e",
+        "user_id": "U53c534aff7e77f00",
+        "text": "BW-MON-24H has 140 units available. Quantity 55 for Redwood is in stock; delivery February 22 is subject to route confirmation.",
+        "created_at": "2025-01-29T09:00:00Z"
+      },
+      {
+        "id": "9076074ccdba5f63",
+        "ts": "1738400400.000000",
+        "channel_id": "C26d0dd691850b4a3",
+        "user_id": "U5e2038174efdc6d7",
+        "text": "The final Deal Desk decision for q03 is approval at $109 per ClearTalk 40, quantity 60, valid through February 3. The earlier $99 request was rejected.",
+        "created_at": "2025-02-01T09:00:00Z"
+      },
+      {
+        "id": "bdde1c501635d56e",
+        "ts": "1738486800.000000",
+        "channel_id": "C51f1d7890aeb2534",
+        "user_id": "U4f7e7ff670078343",
+        "text": "For delivery priority, q02 is due February 5, q04 February 10, q07 February 12, q01 February 14, q06 February 18, and q05 February 28. Apply delivery date first, then expiry, then quantity.",
+        "created_at": "2025-02-02T09:00:00Z"
+      },
+      {
+        "id": "0d3ca221c4d8dbd2",
+        "ts": "1738573200.000000",
+        "channel_id": "Ce8275ec4d02c1e56",
+        "user_id": "U025bd873ba7f87b6",
+        "text": "Oakridge's revised request changes quantity from 16 to 20 but does not authorize changing quote q08 until the buyer confirms the revised quote terms.",
+        "created_at": "2025-02-03T09:00:00Z"
+      },
+      {
+        "id": "5a75ace0421c5514",
+        "ts": "1738659600.000000",
+        "channel_id": "Cee3f20c28a0f9eb8",
+        "user_id": "U51c56e636e9044b5",
+        "text": "The Northbridge request is compatible with BW-MON-27Q provided the laptops support USB-C DisplayPort Alt Mode. This remains the recommendation-critical specification to confirm.",
+        "created_at": "2025-02-04T09:00:00Z"
+      },
+      {
+        "id": "3c726d0c895b9b2b",
+        "ts": "1738663200.000000",
+        "channel_id": "Ca4c3b8aa9e4edb6f",
+        "user_id": "U4f7e7ff670078343",
+        "text": "U51c56e636e9044b5 Please resolve the unresolved compatibility issue for Northbridge University's final revised request: 36 BrightView 27Q monitors, USB-C input with 90W laptop charging, 4K at 60Hz, Windows and macOS compatibility, required for delivery February 14. The recommendation depends on confirming that the buyer laptops support USB-C DisplayPort Alt Mode and that BW-MON-27Q is compatible. Please provide the compatibility decision so Sales can proceed. No quote or delivery commitment should be issued until this is resolved.",
+        "created_at": "2025-02-04T10:00:00Z"
+      },
+      {
+        "id": "00e68390d7b8d91d",
+        "ts": "1738746000.000000",
+        "channel_id": "C3436b10b6a79ca0e",
+        "user_id": "U2e3054760386dc1c",
+        "text": "Warehouse confirmation must cover the exact SKU, quantity, and delivery date. A restock estimate or tentative route date does not authorize a firm delivery promise.",
+        "created_at": "2025-02-05T09:00:00Z"
+      }
+    ]
+  }
+}

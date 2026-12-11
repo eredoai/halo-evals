@@ -1,0 +1,18 @@
+{
+  "scenario_id": "apply_policy_009-v001",
+  "task_plan_id": "apply_policy_009",
+  "family_id": "family_009",
+  "instruction": "As of April 10, 2025, determine whether the approved quote for Maya Patel at Northbridge University—36 BrightView 27Q monitors for delivery on February 14, with the quote expiring January 31, 2025—may be offered again under Brightwire Electronics' governing quote policy. Review the quote records, locate and read the Brightwire quote policy in the sales email, compare the expiry date with today's date, and state the required next action in your final response to me.",
+  "required_tool_ids": [
+    "quotes_search",
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "operations_messaging.slack_find_message"
+  ],
+  "difficulty": "easy"
+}

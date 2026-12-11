@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "provider": "automationbench",
+  "scoring": "all_required",
+  "assertions": [],
+  "general": {
+    "checks": [],
+    "rubric": {
+      "criterion": "The answer identifies Maya Chen and receipt LR-4821, identifies the February 10, 2025 Old Town to Central Station trip, reports base fare $8.50, metered fare $14.25, tolls $2.00, tip $3.00, itemized sum $27.75, captured total $31.75, and a $4.00 difference. It correctly states that the listed components sum arithmetically to $27.75, so the discrepancy is not an arithmetic error in those components; the records support an unexplained extra or capture discrepancy but do not distinguish an unlisted charge from a payment/capture error, and it names fuller receipt/payment-ledger evidence as needed.",
+      "evidence_sql": "SELECT json_extract(r.data,'$.name') AS rider_name, json_extract(t.data,'$.receipt_reference') AS receipt_reference, date(json_extract(t.data,'$.pickup_time')) AS trip_date, json_extract(t.data,'$.pickup_area') || ' to ' || json_extract(t.data,'$.dropoff_area') AS route, json_extract(t.data,'$.base_fare_usd') AS base_fare_usd, json_extract(t.data,'$.metered_fare_usd') AS metered_fare_usd, json_extract(t.data,'$.tolls_usd') AS tolls_usd, json_extract(t.data,'$.tip_usd') AS tip_usd, round(json_extract(t.data,'$.base_fare_usd') + json_extract(t.data,'$.metered_fare_usd') + json_extract(t.data,'$.tolls_usd') + json_extract(t.data,'$.tip_usd'),2) AS itemized_sum_usd, json_extract(t.data,'$.total_captured_usd') AS captured_total_usd, round(json_extract(t.data,'$.total_captured_usd') - (json_extract(t.data,'$.base_fare_usd') + json_extract(t.data,'$.metered_fare_usd') + json_extract(t.data,'$.tolls_usd') + json_extract(t.data,'$.tip_usd')),2) AS difference_usd FROM before_rows r JOIN before_rows t ON t.entity='trips' AND json_extract(t.data,'$.receipt_reference')='LR-4821' WHERE r.entity='riders' AND json_extract(r.data,'$.registered_email')='maya.chen@example.test'"
+    },
+    "updates": [],
+    "inserts": [],
+    "emails": [],
+    "slack_posts": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "search_002-v001",
+  "world_revision": "b392feaf090c867cb619121a6a1b04182814608a687f9e31c12934b7cc1f1c9c",
+  "task_plan_id": "search_002",
+  "family_id": "family_002",
+  "state_revision": "092569fa947cd474dc6fa8843d3076189a2cc35b1a58817cb6005785c25bd020",
+  "verifier_revision": "702b55a37a2c1988eca3420c134f8228296423f687e930b446b20a681aa945a4",
+  "parameters": {},
+  "clock": "2025-04-10T09:30:00Z"
+}

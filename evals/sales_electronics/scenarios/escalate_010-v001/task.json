@@ -1,0 +1,26 @@
+{
+  "scenario_id": "escalate_010-v001",
+  "task_plan_id": "escalate_010",
+  "family_id": "family_010",
+  "instruction": "Please escalate Olivia Chen’s Harborview Nonprofit special-pricing request to the appropriate Deal Desk contact through a Slack direct message. The request is for 60 ClearTalk 40 headsets at the buyer-requested $99 per unit, with delivery required by February 20, while the current approved quote price is $109 per unit and the quote expires February 3. Include the quote, buyer, product, quantity, requested and current prices, delivery requirement, expiry date, and why Sales authority is insufficient. Leave the quote pending pricing review and do not change its price, stage, or any other quote field.",
+  "required_tool_ids": [
+    "quotes_search",
+    "quotes_get",
+    "contacts_get",
+    "products_get",
+    "employees_search",
+    "operations_messaging.slack_find_user_by_email",
+    "operations_messaging.slack_send_direct_message"
+  ],
+  "allowed_tool_ids": [
+    "quotes_search",
+    "quotes_get",
+    "contacts_get",
+    "products_get",
+    "employees_search",
+    "operations_messaging.slack_find_user_by_email",
+    "operations_messaging.slack_send_direct_message",
+    "employees_get"
+  ],
+  "difficulty": "easy"
+}

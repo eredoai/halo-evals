@@ -1,0 +1,20 @@
+{
+  "scenario_id": "ask_for_clarification_017-v001",
+  "task_plan_id": "ask_for_clarification_017",
+  "family_id": "family_007",
+  "instruction": "Review Maya Patel’s separate request for 40 monitors for a March pilot; she said it is not the February rollout request. Find her request in the sales mailbox, compare it with all open monitor quotes for Northbridge University, and determine whether it uniquely identifies one quote. If multiple quotes remain plausible, email Maya at the address found in the mailbox asking for one specific distinguishing detail, such as the quote reference, original requested quantity, or required delivery date. Do not change any quote while awaiting clarification. Report what you found and what you requested.",
+  "required_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "sales_email.gmail_send_email"
+  ],
+  "allowed_tool_ids": [
+    "sales_email.gmail_find_email",
+    "sales_email.gmail_get_email_by_id",
+    "quotes_search",
+    "sales_email.gmail_send_email",
+    "quotes_get"
+  ],
+  "difficulty": "easy"
+}

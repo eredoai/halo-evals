@@ -1,0 +1,26 @@
+{
+  "scenario_id": "summarize_035-v001",
+  "task_plan_id": "summarize_035",
+  "family_id": "family_005",
+  "instruction": "As of April 10, 2025, prepare a concise handoff for Billing about the rider email stating that a trip was canceled by the driver but a cancellation fee was charged. Identify the single matching trip, summarize the complaint evidence, distinguish any superseded update from the latest update, report any matching cancellation-fee adjustment request and its current status, include the related support-case status and promised next action, and state the permitted current outcome under the cancellation-fee process. Do not treat a pending request as settled.",
+  "required_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "adjustment_requests_search",
+    "support_cases_search"
+  ],
+  "allowed_tool_ids": [
+    "support_email_inbox.gmail_find_email",
+    "support_email_inbox.gmail_get_email_by_id",
+    "riders_search",
+    "trips_search",
+    "adjustment_requests_search",
+    "support_cases_search",
+    "trips_get",
+    "adjustment_requests_get",
+    "support_cases_get"
+  ],
+  "difficulty": "easy"
+}
